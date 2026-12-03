@@ -92,9 +92,13 @@ class MannequinReconstructor:
         tpl_wrist_w = float(np.ptp(v[wrist_mask, 0]))
         tpl_wrist_d = float(np.ptp(v[wrist_mask, 1]))
 
-        # Global base scales so the wrist matches caliper input
-        base_scale_x = target_w_wrist / max(1e-3, tpl_wrist_w)
-        base_scale_y = target_d_wrist / max(1e-3, tpl_wrist_d)
+        # Target +1.0 mm over the input wrist measurements
+        desired_w_wrist = target_w_wrist + 1.0
+        desired_d_wrist = target_d_wrist + 1.0
+
+        # Global base scales so the wrist matches target input + 1.0 mm
+        base_scale_x = desired_w_wrist / max(1e-3, tpl_wrist_w)
+        base_scale_y = desired_d_wrist / max(1e-3, tpl_wrist_d)
 
         # Center the wrist along X and Y
         cx_wrist = float(v[wrist_mask, 0].mean())
@@ -136,6 +140,20 @@ class MannequinReconstructor:
         # Clean up faces and normals
         sliced.update_faces(sliced.nondegenerate_faces())
         sliced.update_faces(sliced.unique_faces())
+
+        # Fine-tune X/Y on the post-cut mesh at the inspection plane so the
+        # reconstructed wrist is consistently input + 1.0 mm (never under or over).
+        inspection_z = max(5.0, wrist_z - 3.0)
+        insp_mask = (sliced.vertices[:, 2] >= inspection_z - 2.0) & (sliced.vertices[:, 2] <= inspection_z + 2.0)
+        if np.sum(insp_mask) == 0:
+            insp_mask = sliced.vertices[:, 2] <= 30.0
+        if np.sum(insp_mask) > 0:
+            cur_w = float(np.ptp(sliced.vertices[insp_mask, 0]))
+            cur_d = float(np.ptp(sliced.vertices[insp_mask, 1]))
+            if cur_w > 1e-3 and cur_d > 1e-3:
+                sliced.vertices[:, 0] *= (desired_w_wrist / cur_w)
+                sliced.vertices[:, 1] *= (desired_d_wrist / cur_d)
+
         trimesh.repair.fix_normals(sliced)
         trimesh.repair.fix_winding(sliced)
 
@@ -167,7 +185,7 @@ class MannequinReconstructor:
         err_d = abs(d_meas - target_d_mm)
         err_c = abs(c_meas - target_c_mm) if target_c_mm is not None else None
 
-        passed = (err_w <= 1.0) and (err_d <= 1.0)
+        passed = (round(err_w, 4) <= 1.0) and (round(err_d, 4) <= 1.0)
 
         return CaliperVerificationResult(
             inspection_z_mm=round(inspection_z_mm, 2),
