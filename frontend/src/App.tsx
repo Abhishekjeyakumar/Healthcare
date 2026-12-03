@@ -140,7 +140,7 @@ export default function App() {
     // Multi-step progress animations
     setCurrentStep('Step 1: Anchoring metric millimeter scale...');
     const t1 = setTimeout(() => setCurrentStep('Step 2: Slicing 111 metric cross-sections...'), 600);
-    const t2 = setTimeout(() => setCurrentStep('Step 3: Lofts 3D mannequin mesh & smooths...'), 1200);
+    const t2 = setTimeout(() => setCurrentStep('Step 3: 3D Reconstruction mesh lofting & smoothing...'), 1200);
     const t3 = setTimeout(() => setCurrentStep('Step 4: Precision planar cut & watertight audit...'), 1800);
 
     try {
@@ -190,7 +190,7 @@ export default function App() {
                 1mm Strict Accuracy
               </span>
             </div>
-            <p className="text-xs text-gray-400">2D Bi-Planar Radiographs to Watertight Mannequin STL</p>
+            <p className="text-xs text-gray-400">2D Bi-Planar Radiographs to Watertight 3D Reconstruction STL</p>
           </div>
         </div>
 
@@ -372,12 +372,12 @@ export default function App() {
               {loading ? (
                 <>
                   <RotateCw className="h-4 w-4 animate-spin text-white" />
-                  <span>{currentStep || 'Reconstructing 3D Mannequin Hand...'}</span>
+                  <span>{currentStep || 'Running 3D Reconstruction...'}</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="h-4 w-4" />
-                  <span>Reconstruct 3D Mannequin Hand</span>
+                  <span>3D Reconstruction</span>
                 </>
               )}
             </button>
@@ -412,7 +412,7 @@ export default function App() {
                 <>
                   <a
                     href={`${API_BASE}/api/download/stl`}
-                    download="mannequin_hand_production.stl"
+                    download="3d_reconstruction_hand.stl"
                     className="flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition shadow-sm"
                   >
                     <Download className="h-3.5 w-3.5" />
@@ -420,7 +420,7 @@ export default function App() {
                   </a>
                   <a
                     href={`${API_BASE}/api/download/3mf`}
-                    download="mannequin_hand_production.3mf"
+                    download="3d_reconstruction_hand.3mf"
                     className="flex items-center gap-1.5 rounded-lg border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-gray-800 transition"
                   >
                     <Download className="h-3.5 w-3.5" />

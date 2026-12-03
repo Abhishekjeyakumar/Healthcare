@@ -466,11 +466,11 @@ export default function Viewer3D({
           </svg>
         </div>
         <h4 className="text-base font-semibold text-gray-200">
-          Interactive 3D Mannequin View
+          Interactive 3D Reconstruction View
         </h4>
         <p className="text-sm text-gray-400 mt-1 max-w-sm">
           Upload AP &amp; Lateral images with wrist measurements, then click
-          "Reconstruct 3D" to view the 1mm accurate model here.
+          "3D Reconstruction" to view the 1mm accurate model here.
         </p>
       </div>
     );
