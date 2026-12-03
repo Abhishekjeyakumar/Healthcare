@@ -3,6 +3,10 @@ uvicorn
 python-multipart
 numpy
 scikit-image
-opencv-python
+opencv-python-headless
 scipy
 trimesh
+matplotlib
+lxml
+shapely
+networkx
