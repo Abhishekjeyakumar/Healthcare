@@ -218,7 +218,7 @@ def download_stl():
     return FileResponse(
         path=str(stl_path),
         media_type="application/sla",
-        filename="mannequin_hand_production.stl"
+        filename="reconstructed_3d_hand.stl"
     )
 
 
@@ -230,7 +230,7 @@ def download_3mf():
     return FileResponse(
         path=str(three_mf_path),
         media_type="application/vnd.ms-package.3dmanufacturing-3dmodel+xml",
-        filename="mannequin_hand_production.3mf"
+        filename="reconstructed_3d_hand.3mf"
     )
 
 

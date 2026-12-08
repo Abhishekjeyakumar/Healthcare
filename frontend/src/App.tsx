@@ -408,7 +408,7 @@ export default function App() {
                 <>
                   <a
                     href={`${API_BASE}/api/download/stl`}
-                    download="3d_reconstruction_hand.stl"
+                    download="reconstructed_3d_hand.stl"
                     className="flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition shadow-sm"
                   >
                     <Download className="h-3.5 w-3.5" />
@@ -416,7 +416,7 @@ export default function App() {
                   </a>
                   <a
                     href={`${API_BASE}/api/download/3mf`}
-                    download="3d_reconstruction_hand.3mf"
+                    download="reconstructed_3d_hand.3mf"
                     className="flex items-center gap-1.5 rounded-lg border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs font-medium text-gray-200 hover:bg-gray-800 transition"
                   >
                     <Download className="h-3.5 w-3.5" />
