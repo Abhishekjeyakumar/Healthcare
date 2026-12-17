@@ -63,18 +63,17 @@ class MannequinReconstructor:
     @classmethod
     def _compute_arm_lengths(cls, wrist_z: float, target_h: float, desired_w_wrist: float) -> Tuple[float, float]:
         """
-        Returns (forearm_len_mm, hand_len_mm) matching Image 1's elbow-to-fingertip
-        mannequin proportions when only a wrist X-ray is given, or using the
-        calibrated forearm length when a full-forearm X-ray is provided.
+        Returns (forearm_len_mm, hand_len_mm) matching the input X-ray extent:
+        - Full forearm X-rays (wrist_z > 50 mm): full elbow-to-wrist forearm + hand.
+        - Short wrist-only X-rays (wrist_z <= 50 mm): short wrist cuff + hand only.
         """
         natural_hand_len = min(210.0, max(160.0, desired_w_wrist * 3.42))
+        raw_hand_len = max(140.0, target_h - wrist_z)
+        hand_len = float(np.clip(raw_hand_len, 0.90 * natural_hand_len, 1.05 * natural_hand_len))
         if cls._is_full_forearm(wrist_z, target_h):
             forearm_len = float(wrist_z)
-            raw_hand_len = max(140.0, target_h - wrist_z)
-            hand_len = float(np.clip(raw_hand_len, 0.90 * natural_hand_len, 1.05 * natural_hand_len))
         else:
-            hand_len = float(natural_hand_len)
-            forearm_len = float(1.27 * hand_len)
+            forearm_len = float(max(21.0, wrist_z))
         return forearm_len, hand_len
 
     @staticmethod
@@ -169,18 +168,29 @@ class MannequinReconstructor:
         v[:, 0] -= cx_wrist
         v[:, 1] -= cy_wrist
 
-        # Piece-wise linear Z mapping preserving exact continuity at wrist_z
-        lower_mask = v[:, 2] <= tpl_wrist_z
-        upper_mask = ~lower_mask
-        v[lower_mask, 2] = (v[lower_mask, 2] / tpl_wrist_z) * forearm_len
-        v[upper_mask, 2] = forearm_len + ((v[upper_mask, 2] - tpl_wrist_z) / (raw_h - tpl_wrist_z)) * hand_len
+        is_forearm = self._is_full_forearm(wrist_z, target_h)
 
         # Global base X/Y scale locked to desired_w_wrist x desired_d_wrist
         v[:, 0] *= (desired_w_wrist / tpl_wrist_w)
         v[:, 1] *= (desired_d_wrist / tpl_wrist_d)
 
+        if is_forearm:
+            # Piece-wise linear Z mapping preserving exact continuity at wrist_z
+            lower_mask = v[:, 2] <= tpl_wrist_z
+            upper_mask = ~lower_mask
+            v[lower_mask, 2] = (v[lower_mask, 2] / tpl_wrist_z) * forearm_len
+            v[upper_mask, 2] = forearm_len + ((v[upper_mask, 2] - tpl_wrist_z) / (raw_h - tpl_wrist_z)) * hand_len
+        else:
+            # Short wrist-only X-ray: scale uniformly in Z by hand_len / tpl_hand_h,
+            # then slice away the lower forearm so only the short wrist cuff remains.
+            tpl_hand_h = max(1e-3, raw_h - tpl_wrist_z)
+            z_scale = hand_len / tpl_hand_h
+            v[:, 2] *= z_scale
+            scaled_wrist_z = tpl_wrist_z * z_scale
+            z_cut_mm = max(0.0, scaled_wrist_z - forearm_len)
+
         # If full-forearm X-ray slices are available, gently blend patient forearm taper
-        if self._is_full_forearm(wrist_z, target_h) and slices_data:
+        if is_forearm and slices_data:
             forearm_slices = [s for s in slices_data if s["z_mm"] <= wrist_z + 1.0]
             if len(forearm_slices) >= 4:
                 z_s = np.array([float(s["z_mm"]) for s in forearm_slices], dtype=np.float64)
@@ -235,6 +245,54 @@ class MannequinReconstructor:
             f = f[:, [0, 2, 1]]
 
         morphed_mesh = trimesh.Trimesh(vertices=v, faces=f, process=True)
+
+        if not is_forearm and z_cut_mm > 0.5:
+            open_short = trimesh.intersections.slice_mesh_plane(
+                mesh=morphed_mesh,
+                plane_origin=[0.0, 0.0, z_cut_mm],
+                plane_normal=[0.0, 0.0, 1.0],
+                cap=False
+            )
+            open_short.merge_vertices()
+            open_short.apply_translation([0.0, 0.0, -z_cut_mm])
+
+            # Cap the flat bottom boundary loop with a center fan (no external earcut needed)
+            edges = open_short.edges_sorted
+            ue, cnt = np.unique(edges, axis=0, return_counts=True)
+            be = ue[cnt == 1]
+            if len(be) >= 3:
+                adj: Dict[int, List[int]] = {}
+                for a, b in be:
+                    adj.setdefault(int(a), []).append(int(b))
+                    adj.setdefault(int(b), []).append(int(a))
+                start = int(be[0][0])
+                loop = [start]
+                prev_idx: Optional[int] = None
+                curr_idx = start
+                for _ in range(len(be) + 5):
+                    nbrs = [n for n in adj[curr_idx] if n != prev_idx]
+                    if not nbrs or nbrs[0] == start:
+                        break
+                    loop.append(nbrs[0])
+                    prev_idx, curr_idx = curr_idx, nbrs[0]
+
+                sv = open_short.vertices.tolist()
+                sf = open_short.faces.tolist()
+                lxy = open_short.vertices[loop, :2]
+                if np.sum(lxy[:, 0] * np.roll(lxy[:, 1], -1) - np.roll(lxy[:, 0], -1) * lxy[:, 1]) < 0:
+                    loop = loop[::-1]
+                cx_bot = float(lxy[:, 0].mean())
+                cy_bot = float(lxy[:, 1].mean())
+                center_idx = len(sv)
+                sv.append([cx_bot, cy_bot, 0.0])
+                n_lp = len(loop)
+                for k in range(n_lp):
+                    kn = (k + 1) % n_lp
+                    sf.append([center_idx, loop[kn], loop[k]])
+                morphed_mesh = trimesh.Trimesh(vertices=np.array(sv), faces=np.array(sf), process=True)
+            else:
+                morphed_mesh = open_short
+
         morphed_mesh.update_faces(morphed_mesh.nondegenerate_faces())
         morphed_mesh.update_faces(morphed_mesh.unique_faces())
 

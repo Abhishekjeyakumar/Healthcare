@@ -65,7 +65,7 @@
   "output_files": {
     "ap_annotated_image": "D:\\3ddemo\\wrist_reconstruction\\output\\step1_annotated_ap.png",
     "lat_annotated_image": "D:\\3ddemo\\wrist_reconstruction\\output\\step1_annotated_lat.png",
-    "ap_effective_image": "D:\\3ddemo\\wrist_reconstruction\\temp_uploads\\upload_ap_1797507463890.jpg",
+    "ap_effective_image": "D:\\3ddemo\\wrist_reconstruction\\temp_uploads\\upload_ap_1797509466086.jpg",
     "lat_effective_image": "D:\\3ddemo\\wrist_reconstruction\\output\\step1_aligned_lat.png",
     "ap_aligned_mask": null,
     "lat_aligned_mask": "D:\\3ddemo\\wrist_reconstruction\\output\\step1_aligned_lat_mask.png"
