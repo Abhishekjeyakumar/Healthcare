@@ -84,6 +84,168 @@ class ViewCalibration:
     sub_millimeter_capable: bool        # True if resolution < 1.0 mm/pixel
 
 
+def segment_arm_mask(img_gray: np.ndarray, view_name: str = "AP") -> np.ndarray:
+    """
+    Segments the hand/forearm soft-tissue silhouette from clean radiographs,
+    inverted scans, or monitor-captured X-ray images (with collimator borders).
+    """
+    h, w = img_gray.shape
+    blurred = cv2.bilateralFilter(img_gray, 7, 50, 50)
+
+    c_patches = [
+        blurred[0:20, 0:20],
+        blurred[0:20, -20:],
+        blurred[-20:, 0:20],
+        blurred[-20:, -20:],
+    ]
+    corner_meds = [float(np.median(c)) for c in c_patches]
+
+    # Detect pure-black padding corners from rotated images so Otsu runs only on valid pixels
+    has_zero_padding = (min(corner_meds) <= 2.0) and (np.count_nonzero(blurred == 0) > 0.04 * blurred.size)
+
+    # Handle light/inverted backgrounds
+    if not has_zero_padding and float(np.median(corner_meds)) > 155.0 and (max(corner_meds) - min(corner_meds) < 40.0):
+        blurred = 255 - blurred
+        c_patches = [
+            blurred[0:20, 0:20],
+            blurred[0:20, -20:],
+            blurred[-20:, 0:20],
+            blurred[-20:, -20:],
+        ]
+        corner_meds = [float(np.median(c)) for c in c_patches]
+
+    is_clean_bg = (not has_zero_padding) and (max(corner_meds) < 90.0) and (max(corner_meds) - min(corner_meds) < 40.0)
+
+    if is_clean_bg:
+        corner_top = np.concatenate([blurred[0:25, 0:35].flatten(), blurred[0:25, -35:].flatten()])
+        corner_bot = np.concatenate([blurred[-25:, 0:35].flatten(), blurred[-25:, -35:].flatten()])
+        bg_top = float(np.median(corner_top))
+        bg_bot = float(np.median(corner_bot))
+
+        offset = 12.0 if view_name == "AP" else 15.0
+        t_top = bg_top + offset
+        t_bot = bg_bot + offset + (5.0 if view_name == "AP" else 0.0)
+
+        thresh_map = np.tile(np.linspace(t_top, t_bot, h)[:, np.newaxis], (1, w))
+        thresh = np.where(blurred >= thresh_map, 255, 0).astype(np.uint8)
+        close_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
+        cleaned = cv2.morphologyEx(thresh, cv2.MORPH_CLOSE, close_kernel)
+    else:
+        valid_pixels = blurred[blurred > 0].reshape(-1, 1) if (has_zero_padding and np.any(blurred > 0)) else blurred
+        otsu_val, _ = cv2.threshold(valid_pixels, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+        thresh = np.where(blurred >= otsu_val, 255, 0).astype(np.uint8)
+        open_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
+        close_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
+        cleaned = cv2.morphologyEx(thresh, cv2.MORPH_OPEN, open_kernel)
+        cleaned = cv2.morphologyEx(cleaned, cv2.MORPH_CLOSE, close_kernel)
+
+    num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(cleaned)
+    if num_labels <= 1:
+        return cleaned
+
+    hand_idx = None
+    if is_clean_bg:
+        max_area = 0
+        for idx in range(1, num_labels):
+            area = stats[idx, cv2.CC_STAT_AREA]
+            y_bot = stats[idx, cv2.CC_STAT_TOP] + stats[idx, cv2.CC_STAT_HEIGHT]
+            if y_bot >= h - 10 and area > max_area:
+                max_area = area
+                hand_idx = idx
+
+    if hand_idx is None:
+        hand_idx = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+
+    mask = np.where(labels == hand_idx, 255, 0).astype(np.uint8)
+
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    solid_mask = np.zeros_like(mask)
+    if contours:
+        largest_c = max(contours, key=cv2.contourArea)
+        cv2.drawContours(solid_mask, [largest_c], -1, 255, -1)
+    else:
+        solid_mask = mask
+
+    return solid_mask
+
+
+def deskew_image_and_mask(
+    img: np.ndarray,
+    mask: np.ndarray,
+    min_angle_deg: float = 6.0
+) -> Tuple[np.ndarray, np.ndarray, float]:
+    """
+    Rotates a tilted arm/hand X-ray upright (fingertips at top, forearm at bottom)
+    when the principal axis tilt exceeds `min_angle_deg`.
+    """
+    ys, xs = np.where(mask > 0)
+    if len(xs) < 50:
+        return img, mask, 0.0
+
+    pts = np.column_stack([xs, ys]).astype(np.float32)
+    mean = pts.mean(axis=0)
+    cov = np.cov((pts - mean).T)
+    eigvals, eigvecs = np.linalg.eigh(cov)
+    principal = eigvecs[:, int(np.argmax(eigvals))]
+    if principal[1] > 0:
+        principal = -principal
+
+    angle_deg = float(np.degrees(np.arctan2(principal[0], -principal[1])))
+    if abs(angle_deg) <= min_angle_deg:
+        return img, mask, 0.0
+
+    h, w = img.shape[:2]
+    M = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), angle_deg, 1.0)
+    cos_a, sin_a = abs(M[0, 0]), abs(M[0, 1])
+    nw, nh = int(round(h * sin_a + w * cos_a)), int(round(h * cos_a + w * sin_a))
+    M[0, 2] += nw / 2.0 - w / 2.0
+    M[1, 2] += nh / 2.0 - h / 2.0
+
+    rot_img = cv2.warpAffine(img, M, (nw, nh))
+    rot_mask = cv2.warpAffine(mask, M, (nw, nh), flags=cv2.INTER_NEAREST)
+
+    return rot_img, rot_mask, round(angle_deg, 2)
+
+
+def find_wrist_crease_row(mask: np.ndarray) -> Tuple[int, int, int]:
+    """
+    Locates the anatomical wrist neck (narrowest solid cross-section below the
+    widest palm region), working for both wrist-only and full-forearm X-rays.
+    Returns (wrist_y, left_x, right_x).
+    """
+    h, w = mask.shape
+    ys_fg = np.where(np.any(mask > 0, axis=1))[0]
+    if len(ys_fg) == 0:
+        mid_y = int(h * 0.75)
+        return mid_y, int(w * 0.25), int(w * 0.75)
+
+    y0, y1 = int(ys_fg[0]), int(ys_fg[-1])
+    span = max(1, y1 - y0)
+
+    solid_rows = []
+    for y in range(y0 + int(0.22 * span), y1 - int(0.03 * span)):
+        cols = np.where(mask[y, :] > 0)[0]
+        if len(cols) > 10 and np.sum(np.diff(cols) > 3) == 0:
+            left_x, right_x = int(cols[0]), int(cols[-1])
+            solid_rows.append((y, left_x, right_x, right_x - left_x))
+
+    if not solid_rows:
+        mid_y = int(h * 0.75)
+        return mid_y, int(w * 0.25), int(w * 0.75)
+
+    palm_cands = [r for r in solid_rows if r[0] <= y0 + int(0.78 * span)]
+    if not palm_cands:
+        palm_cands = solid_rows
+    y_palm = max(palm_cands, key=lambda r: r[3])[0]
+
+    wrist_cands = [r for r in solid_rows if y_palm < r[0] <= y0 + int(0.95 * span)]
+    if not wrist_cands:
+        wrist_cands = [r for r in solid_rows if r[0] >= y_palm]
+
+    wrist_row = min(wrist_cands, key=lambda r: r[3])
+    return wrist_row[0], wrist_row[1], wrist_row[2]
+
+
 class MeasurementAnchorEngine:
     """
     Orchestrates the 1mm measurement anchoring pipeline for AP and Lateral views.
@@ -100,98 +262,79 @@ class MeasurementAnchorEngine:
     def euclidean_distance(p1: Tuple[int, int], p2: Tuple[int, int]) -> float:
         return float(math.hypot(p2[0] - p1[0], p2[1] - p1[1]))
 
+    def detect_and_align_wrist(
+        self,
+        image_path: Path,
+        view_name: str = "AP",
+        aligned_output_path: Optional[Path] = None,
+        aligned_mask_output_path: Optional[Path] = None
+    ) -> Tuple[Tuple[int, int], Tuple[int, int], Path, Optional[Path]]:
+        """
+        Detects the narrowest anatomical wrist neck across the soft-tissue
+        silhouette, auto-deskewing tilted scans so the measurement stays horizontal.
+        Returns ((x1, y), (x2, y), effective_image_path, effective_mask_path).
+        """
+        img_color = cv2.imread(str(image_path))
+        if img_color is None:
+            raise FileNotFoundError(f"Cannot load image at {image_path}")
+
+        img_gray = cv2.cvtColor(img_color, cv2.COLOR_BGR2GRAY) if len(img_color.shape) == 3 else img_color
+        mask = segment_arm_mask(img_gray, view_name=view_name)
+        aligned_color, aligned_mask, angle_deg = deskew_image_and_mask(img_color, mask)
+
+        effective_path = image_path
+        effective_mask_path: Optional[Path] = None
+        if abs(angle_deg) > 0.0 and aligned_output_path is not None:
+            aligned_output_path.parent.mkdir(parents=True, exist_ok=True)
+            cv2.imwrite(str(aligned_output_path), aligned_color)
+            effective_path = aligned_output_path
+            if aligned_mask_output_path is not None:
+                cv2.imwrite(str(aligned_mask_output_path), aligned_mask)
+                effective_mask_path = aligned_mask_output_path
+
+        wrist_y, left_x, right_x = find_wrist_crease_row(aligned_mask)
+        return (left_x, wrist_y), (right_x, wrist_y), effective_path, effective_mask_path
+
     def auto_detect_wrist_line(
         self,
         image_path: Path,
-        search_band_y_pct: Tuple[float, float] = (0.65, 0.95)
+        view_name: str = "AP"
     ) -> Tuple[Tuple[int, int], Tuple[int, int]]:
         """
-        Locates the narrowest anatomical wrist neck across the full soft-tissue
-        silhouette envelope in the lower region of the image.
+        Backward-compatible helper returning ((x1, y), (x2, y)).
         """
-        img = cv2.imread(str(image_path), cv2.IMREAD_GRAYSCALE)
-        if img is None:
-            raise FileNotFoundError(f"Cannot load image at {image_path}")
-
-        h, w = img.shape
-        blurred = cv2.bilateralFilter(img, 7, 50, 50)
-        
-        # Sample borders to find background noise level
-        bg_sample = np.concatenate([blurred[0:15, :].flatten(), blurred[:, 0:15].flatten(), blurred[:, -15:].flatten()])
-        bg_level = float(np.percentile(bg_sample, 50))
-
-        # Dynamic vertical threshold to capture full soft tissue boundary
-        t_top = bg_level + 12.0
-        t_bot = bg_level + 20.0
-        thresh_map = np.tile(np.linspace(t_top, t_bot, h)[:, np.newaxis], (1, w))
-        thresh = np.where(blurred >= thresh_map, 255, 0).astype(np.uint8)
-
-        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
-        closed = cv2.morphologyEx(thresh, cv2.MORPH_CLOSE, kernel)
-
-        # Select the hand component connecting to the lower forearm
-        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(closed)
-        hand_idx = None
-        max_area = 0
-        for idx in range(1, num_labels):
-            area = stats[idx, cv2.CC_STAT_AREA]
-            y_bot = stats[idx, cv2.CC_STAT_TOP] + stats[idx, cv2.CC_STAT_HEIGHT]
-            if y_bot >= h - 10 and area > max_area:
-                max_area = area
-                hand_idx = idx
-
-        if hand_idx is None:
-            hand_idx = 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
-
-        mask = np.where(labels == hand_idx, 255, 0).astype(np.uint8)
-
-        y_start = int(h * search_band_y_pct[0])
-        y_end = int(h * search_band_y_pct[1])
-
-        min_width = float("inf")
-        best_p1 = (0, 0)
-        best_p2 = (0, 0)
-
-        for y in range(y_start, y_end):
-            row = mask[y, :]
-            foreground_indices = np.where(row > 0)[0]
-            if len(foreground_indices) > 20:
-                left_x = int(foreground_indices[0])
-                right_x = int(foreground_indices[-1])
-                width = right_x - left_x
-                if width < min_width:
-                    min_width = width
-                    best_p1 = (left_x, y)
-                    best_p2 = (right_x, y)
-
-        if min_width == float("inf"):
-            mid_y = int(h * 0.75)
-            best_p1 = (int(w * 0.25), mid_y)
-            best_p2 = (int(w * 0.75), mid_y)
-
-        return best_p1, best_p2
+        p1, p2, _, _ = self.detect_and_align_wrist(image_path=image_path, view_name=view_name)
+        return p1, p2
 
     def calibrate_view(
         self,
         image_path: Path,
         view_name: str,
         physical_length_mm: float,
-        manual_coords: Optional[Tuple[Tuple[int, int], Tuple[int, int]]] = None
-    ) -> ViewCalibration:
+        manual_coords: Optional[Tuple[Tuple[int, int], Tuple[int, int]]] = None,
+        aligned_output_path: Optional[Path] = None,
+        aligned_mask_output_path: Optional[Path] = None
+    ) -> Tuple[ViewCalibration, Path, Optional[Path]]:
         """
         Calibrates a single view (AP or Lateral) against its ground-truth physical dimension.
         """
-        img = cv2.imread(str(image_path))
-        if img is None:
-            raise FileNotFoundError(f"Image not found at {image_path}")
-
-        h, w = img.shape[:2]
-
+        effective_path = image_path
+        effective_mask_path: Optional[Path] = None
         if manual_coords is not None:
             p1, p2 = manual_coords
         else:
-            p1, p2 = self.auto_detect_wrist_line(image_path)
+            p1, p2, effective_path, effective_mask_path = self.detect_and_align_wrist(
+                image_path=image_path,
+                view_name=view_name,
+                aligned_output_path=aligned_output_path,
+                aligned_mask_output_path=aligned_mask_output_path
+            )
 
+        img = cv2.imread(str(effective_path))
+        if img is None:
+            raise FileNotFoundError(f"Image not found at {effective_path}")
+
+        h, w = img.shape[:2]
         pixel_length = self.euclidean_distance(p1, p2)
         if pixel_length < 1e-3:
             raise ValueError(f"Measurement points for {view_name} coincide (0 pixel distance).")
@@ -200,7 +343,7 @@ class MeasurementAnchorEngine:
         scale_px_per_mm = pixel_length / physical_length_mm
         sub_mm = scale_mm_per_px < 1.0
 
-        return ViewCalibration(
+        calib = ViewCalibration(
             view_name=view_name,
             image_width_px=w,
             image_height_px=h,
@@ -213,6 +356,7 @@ class MeasurementAnchorEngine:
             spatial_resolution_mm=round(scale_mm_per_px, 4),
             sub_millimeter_capable=sub_mm
         )
+        return calib, effective_path, effective_mask_path
 
     def draw_caliper_annotation(
         self,
@@ -312,27 +456,35 @@ class MeasurementAnchorEngine:
         # 1. Validate physical inputs
         validation_report = measurements.validate()
 
-        # 2. Calibrate AP view
-        ap_calib = self.calibrate_view(
+        # 2. Calibrate AP view (auto-deskews if tilted)
+        ap_aligned_path = output_dir / "step1_aligned_ap.png"
+        ap_aligned_mask_path = output_dir / "step1_aligned_ap_mask.png"
+        ap_calib, ap_effective_path, ap_effective_mask = self.calibrate_view(
             image_path=ap_image_path,
             view_name="AP",
             physical_length_mm=measurements.wrist_width_mm,
-            manual_coords=ap_manual_coords
+            manual_coords=ap_manual_coords,
+            aligned_output_path=ap_aligned_path,
+            aligned_mask_output_path=ap_aligned_mask_path
         )
 
-        # 3. Calibrate Lateral view
-        lat_calib = self.calibrate_view(
+        # 3. Calibrate Lateral view (auto-deskews if tilted)
+        lat_aligned_path = output_dir / "step1_aligned_lat.png"
+        lat_aligned_mask_path = output_dir / "step1_aligned_lat_mask.png"
+        lat_calib, lat_effective_path, lat_effective_mask = self.calibrate_view(
             image_path=lat_image_path,
             view_name="Lateral",
             physical_length_mm=measurements.wrist_depth_mm,
-            manual_coords=lat_manual_coords
+            manual_coords=lat_manual_coords,
+            aligned_output_path=lat_aligned_path,
+            aligned_mask_output_path=lat_aligned_mask_path
         )
 
         # 4. Generate visual caliper annotations
         ap_annotated = output_dir / "step1_annotated_ap.png"
         lat_annotated = output_dir / "step1_annotated_lat.png"
-        self.draw_caliper_annotation(ap_image_path, ap_calib, ap_annotated)
-        self.draw_caliper_annotation(lat_image_path, lat_calib, lat_annotated)
+        self.draw_caliper_annotation(ap_effective_path, ap_calib, ap_annotated)
+        self.draw_caliper_annotation(lat_effective_path, lat_calib, lat_annotated)
 
         # 5. Build canonical manifest
         manifest = {
@@ -353,7 +505,11 @@ class MeasurementAnchorEngine:
             },
             "output_files": {
                 "ap_annotated_image": str(ap_annotated),
-                "lat_annotated_image": str(lat_annotated)
+                "lat_annotated_image": str(lat_annotated),
+                "ap_effective_image": str(ap_effective_path),
+                "lat_effective_image": str(lat_effective_path),
+                "ap_aligned_mask": str(ap_effective_mask) if ap_effective_mask else None,
+                "lat_aligned_mask": str(lat_effective_mask) if lat_effective_mask else None
             }
         }
 

@@ -19,6 +19,7 @@ from typing import Dict, List, Optional, Tuple, Any
 
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.ndimage import gaussian_filter1d
 import trimesh
 
 
@@ -53,6 +54,70 @@ class MannequinReconstructor:
             raise FileNotFoundError(f"Template hand not found at {self.template_path}")
         return trimesh.load_mesh(str(self.template_path))
 
+    TPL_WRIST_FRAC = 0.5595
+
+    @staticmethod
+    def _is_full_forearm(wrist_z: float, target_h: float) -> bool:
+        return wrist_z > 50.0
+
+    @classmethod
+    def _compute_arm_lengths(cls, wrist_z: float, target_h: float, desired_w_wrist: float) -> Tuple[float, float]:
+        """
+        Returns (forearm_len_mm, hand_len_mm) matching Image 1's elbow-to-fingertip
+        mannequin proportions when only a wrist X-ray is given, or using the
+        calibrated forearm length when a full-forearm X-ray is provided.
+        """
+        natural_hand_len = min(210.0, max(160.0, desired_w_wrist * 3.42))
+        if cls._is_full_forearm(wrist_z, target_h):
+            forearm_len = float(wrist_z)
+            raw_hand_len = max(140.0, target_h - wrist_z)
+            hand_len = float(np.clip(raw_hand_len, 0.90 * natural_hand_len, 1.05 * natural_hand_len))
+        else:
+            hand_len = float(natural_hand_len)
+            forearm_len = float(1.27 * hand_len)
+        return forearm_len, hand_len
+
+    @staticmethod
+    def _apply_tucked_thumb(v: np.ndarray, raw_h: float) -> np.ndarray:
+        """
+        Adducts and shapes the thumb in canonical RIGHT-hand template coordinates
+        (Z shifted to [0, raw_h]) when the input radiograph shows a tucked/upright thumb.
+        """
+        s_ref = raw_h / 3.3415
+        x_p, z_p = 0.28 * s_ref, 2.22 * s_ref
+        z_vals, x_vals = v[:, 2], v[:, 0]
+
+        x_bound = np.where(
+            z_vals >= 2.48 * s_ref,
+            0.315 * s_ref,
+            (0.22 + 0.095 * np.clip((z_vals - 2.10 * s_ref) / (0.38 * s_ref), 0.0, 1.0)) * s_ref,
+        )
+        wx = np.clip((x_vals - x_bound) / (0.09 * s_ref), 0.0, 1.0)
+        wz = np.clip((z_vals - 2.08 * s_ref) / (0.22 * s_ref), 0.0, 1.0)
+        wx = wx * wx * (3.0 - 2.0 * wx)
+        wz = wz * wz * (3.0 - 2.0 * wz)
+        w = wx * wz
+
+        dx, dz = x_vals - x_p, z_vals - z_p
+        s = np.clip((dx * 0.55 + dz * 0.835) / (0.72 * s_ref), 0.0, 1.0)
+
+        theta = np.radians(15.8) * w
+        cos_t, sin_t = np.cos(theta), np.sin(theta)
+        new_x = x_p + dx * cos_t - dz * sin_t
+        new_z = z_p + dx * sin_t + dz * cos_t
+
+        knuckle_bump = (0.036 * s_ref) * np.exp(-((s - 0.52) / 0.15) ** 2) * w
+        tip_hook = -(0.044 * s_ref) * (np.clip((s - 0.60) / 0.40, 0.0, 1.0) ** 1.6) * w
+        new_x = new_x + knuckle_bump + tip_hook
+        new_z = new_z + (0.025 * s_ref) * (s ** 1.3) * w
+        new_y = v[:, 1] + (0.035 * s_ref) * s * w
+
+        out = v.copy()
+        out[:, 0] = new_x
+        out[:, 1] = new_y
+        out[:, 2] = new_z
+        return out
+
     def morph_hand_template(
         self,
         template_mesh: trimesh.Trimesh,
@@ -60,104 +125,131 @@ class MannequinReconstructor:
         landmarks: Dict[str, float],
         target_w_wrist: float,
         target_d_wrist: float,
-        target_h_total: float
+        target_h_total: float,
+        handedness: str = "RIGHT",
+        thumb_posture: str = "SPLAYED"
     ) -> trimesh.Trimesh:
         """
-        Applies non-rigid anatomical deformation to the template hand so that:
-        1. Height matches radiograph hand length.
-        2. Wrist dimensions lock strictly to caliper targets (56mm x 38mm).
-        3. Palm and each individual finger (thumb, index, middle, ring, little)
-           scale proportionately while remaining distinct and anatomically separated.
+        Morphs the full-arm mannequin template (elbow -> wrist -> 5 fingers) so that:
+        1. Total height covers full forearm (elbow base at Z=0) + hand.
+        2. Wrist dimensions lock consistently to caliper inputs + 1.0 mm.
+        3. Forearm taper adapts smoothly when full-forearm X-ray slices are provided,
+           with zero visible wrist seam and guaranteed watertight geometry.
         """
+        wrist_z = float(landmarks.get("wrist_crease_z_mm", 24.0))
+        target_h = max(180.0, float(target_h_total))
+        desired_w_wrist = float(target_w_wrist) + 1.0
+        desired_d_wrist = float(target_d_wrist) + 1.0
+
+        forearm_len, hand_len = self._compute_arm_lengths(wrist_z, target_h, desired_w_wrist)
+
         v = template_mesh.vertices.copy()
         f = template_mesh.faces.copy()
 
-        # Shift Z so the lowest wrist vertices sit at Z = 0.0
-        z_raw_min = v[:, 2].min()
-        v[:, 2] -= z_raw_min
-        raw_h = v[:, 2].max()
+        # Shift Z so the flat elbow base sits at Z = 0.0
+        v[:, 2] -= v[:, 2].min()
+        raw_h = max(1e-3, float(v[:, 2].max()))
+        if str(thumb_posture).upper() == "TUCKED":
+            v = self._apply_tucked_thumb(v, raw_h)
+            raw_h = max(1e-3, float(v[:, 2].max()))
+        tpl_wrist_z = self.TPL_WRIST_FRAC * raw_h
 
-        wrist_z = landmarks.get("wrist_crease_z_mm", 24.0)
-        target_h = max(180.0, target_h_total)
-
-        # 1. Scale Z to total target height
-        scale_z = target_h / raw_h
-        v[:, 2] *= scale_z
-
-        # 2. Measure template wrist dimensions around wrist_z (± 3mm)
-        wrist_mask = (v[:, 2] >= wrist_z - 3.5) & (v[:, 2] <= wrist_z + 3.5)
+        # Measure template wrist dimensions around the template wrist crease
+        band = 0.015 * raw_h
+        wrist_mask = (v[:, 2] >= tpl_wrist_z - band) & (v[:, 2] <= tpl_wrist_z + band)
         if np.sum(wrist_mask) < 20:
-            wrist_mask = v[:, 2] <= 0.15 * target_h
+            wrist_mask = (v[:, 2] >= 0.50 * raw_h) & (v[:, 2] <= 0.62 * raw_h)
 
-        tpl_wrist_w = float(np.ptp(v[wrist_mask, 0]))
-        tpl_wrist_d = float(np.ptp(v[wrist_mask, 1]))
+        tpl_wrist_w = max(1e-3, float(np.ptp(v[wrist_mask, 0])))
+        tpl_wrist_d = max(1e-3, float(np.ptp(v[wrist_mask, 1])))
 
-        # Target +1.0 mm over the input wrist measurements
-        desired_w_wrist = target_w_wrist + 1.0
-        desired_d_wrist = target_d_wrist + 1.0
-
-        # Global base scales so the wrist matches target input + 1.0 mm
-        base_scale_x = desired_w_wrist / max(1e-3, tpl_wrist_w)
-        base_scale_y = desired_d_wrist / max(1e-3, tpl_wrist_d)
-
-        # Center the wrist along X and Y
+        # Center X/Y around the template wrist center
         cx_wrist = float(v[wrist_mask, 0].mean())
         cy_wrist = float(v[wrist_mask, 1].mean())
         v[:, 0] -= cx_wrist
         v[:, 1] -= cy_wrist
 
-        # 3. Progressive Anatomical Scaling along Z:
-        # - Wrist zone (Z < 40mm): exact 1.0x factor matching caliper targets.
-        # - Palm & Finger zone (Z > 40mm): respects the relative anatomical width/depth of each digit.
-        z_norm = np.clip(v[:, 2] / target_h, 0.0, 1.0)
+        # Piece-wise linear Z mapping preserving exact continuity at wrist_z
+        lower_mask = v[:, 2] <= tpl_wrist_z
+        upper_mask = ~lower_mask
+        v[lower_mask, 2] = (v[lower_mask, 2] / tpl_wrist_z) * forearm_len
+        v[upper_mask, 2] = forearm_len + ((v[upper_mask, 2] - tpl_wrist_z) / (raw_h - tpl_wrist_z)) * hand_len
 
-        # Smooth non-linear taper factor
-        scale_mod_x = np.ones_like(z_norm)
-        scale_mod_y = np.ones_like(z_norm)
+        # Global base X/Y scale locked to desired_w_wrist x desired_d_wrist
+        v[:, 0] *= (desired_w_wrist / tpl_wrist_w)
+        v[:, 1] *= (desired_d_wrist / tpl_wrist_d)
 
-        # Apply base scaling
-        v[:, 0] *= (base_scale_x * scale_mod_x)
-        v[:, 1] *= (base_scale_y * scale_mod_y)
+        # If full-forearm X-ray slices are available, gently blend patient forearm taper
+        if self._is_full_forearm(wrist_z, target_h) and slices_data:
+            forearm_slices = [s for s in slices_data if s["z_mm"] <= wrist_z + 1.0]
+            if len(forearm_slices) >= 4:
+                z_s = np.array([float(s["z_mm"]) for s in forearm_slices], dtype=np.float64)
+                fw = np.array([float(s["width_mm"]) for s in forearm_slices], dtype=np.float64)
+                fd = np.array([float(s["depth_mm"]) for s in forearm_slices], dtype=np.float64)
 
-        # 4. Construct watertight mesh
+                stable_idx = max(1, int(0.08 * len(z_s)))
+                if fw[0] < 0.90 * fw[stable_idx]:
+                    fw[:stable_idx] = fw[stable_idx]
+                if fd[0] < 0.90 * fd[stable_idx]:
+                    fd[:stable_idx] = fd[stable_idx]
+
+                fw = gaussian_filter1d(fw, sigma=4.0, mode="nearest")
+                fd = gaussian_filter1d(fd, sigma=4.0, mode="nearest")
+
+                xr_w_ratio = np.clip(fw / max(1e-3, fw[-1]), 0.98, 1.65)
+                xr_d_ratio = np.clip(fd / max(1e-3, fd[-1]), 0.98, 1.75)
+
+                # Sample current template forearm ratios along Z
+                z_grid = np.linspace(0.0, forearm_len, 40)
+                tpl_w_grid = np.ones_like(z_grid)
+                tpl_d_grid = np.ones_like(z_grid)
+                for gi, zg in enumerate(z_grid):
+                    gm = np.abs(v[:, 2] - zg) <= (forearm_len / 25.0)
+                    if np.sum(gm) >= 10:
+                        tpl_w_grid[gi] = max(1e-3, float(np.ptp(v[gm, 0])) / desired_w_wrist)
+                        tpl_d_grid[gi] = max(1e-3, float(np.ptp(v[gm, 1])) / desired_d_wrist)
+
+                # Smoothly modulate forearm vertices toward 50/50 blend of X-ray and clean mannequin taper
+                f_mask = v[:, 2] < forearm_len
+                zf = v[f_mask, 2]
+                xr_w_v = np.interp(zf, z_s, xr_w_ratio)
+                xr_d_v = np.interp(zf, z_s, xr_d_ratio)
+                tpl_w_v = np.interp(zf, z_grid, tpl_w_grid)
+                tpl_d_v = np.interp(zf, z_grid, tpl_d_grid)
+
+                # Fade modulation smoothly to 1.0 near wrist so hand transition stays seamless
+                fade = 1.0 - np.clip((zf / forearm_len - 0.75) / 0.25, 0.0, 1.0)
+                fade = fade * fade * (3.0 - 2.0 * fade)
+
+                target_w_v = (0.5 * xr_w_v + 0.5 * tpl_w_v)
+                target_d_v = (0.5 * xr_d_v + 0.5 * tpl_d_v)
+                mod_x = 1.0 + fade * ((target_w_v / np.maximum(0.5, tpl_w_v)) - 1.0)
+                mod_y = 1.0 + fade * ((target_d_v / np.maximum(0.5, tpl_d_v)) - 1.0)
+
+                v[f_mask, 0] *= mod_x
+                v[f_mask, 1] *= mod_y
+
+        # Mirror X and flip triangle winding when the input radiograph is a LEFT hand
+        if str(handedness).upper() == "LEFT":
+            v[:, 0] = -v[:, 0]
+            f = f[:, [0, 2, 1]]
+
         morphed_mesh = trimesh.Trimesh(vertices=v, faces=f, process=True)
+        morphed_mesh.update_faces(morphed_mesh.nondegenerate_faces())
+        morphed_mesh.update_faces(morphed_mesh.unique_faces())
 
-        # 5. Planar Pedestal Cut at Z = 3.0 mm for a clean, stable flat base
-        plane_origin = [0.0, 0.0, 3.0]
-        plane_normal = [0.0, 0.0, 1.0]
-
-        try:
-            sliced = trimesh.intersections.slice_mesh_plane(
-                mesh=morphed_mesh,
-                plane_origin=plane_origin,
-                plane_normal=plane_normal,
-                cap=True
-            )
-            sliced.apply_translation([0.0, 0.0, -3.0])
-        except Exception:
-            sliced = morphed_mesh
-
-        # Clean up faces and normals
-        sliced.update_faces(sliced.nondegenerate_faces())
-        sliced.update_faces(sliced.unique_faces())
-
-        # Fine-tune X/Y on the post-cut mesh at the inspection plane so the
-        # reconstructed wrist is consistently input + 1.0 mm (never under or over).
-        inspection_z = max(5.0, wrist_z - 3.0)
-        insp_mask = (sliced.vertices[:, 2] >= inspection_z - 2.0) & (sliced.vertices[:, 2] <= inspection_z + 2.0)
-        if np.sum(insp_mask) == 0:
-            insp_mask = sliced.vertices[:, 2] <= 30.0
+        # Fine-tune X/Y at the wrist inspection plane so wrist width/depth equal input + 1.0 mm
+        insp_mask = (morphed_mesh.vertices[:, 2] >= forearm_len - 2.0) & (morphed_mesh.vertices[:, 2] <= forearm_len + 2.0)
         if np.sum(insp_mask) > 0:
-            cur_w = float(np.ptp(sliced.vertices[insp_mask, 0]))
-            cur_d = float(np.ptp(sliced.vertices[insp_mask, 1]))
+            cur_w = float(np.ptp(morphed_mesh.vertices[insp_mask, 0]))
+            cur_d = float(np.ptp(morphed_mesh.vertices[insp_mask, 1]))
             if cur_w > 1e-3 and cur_d > 1e-3:
-                sliced.vertices[:, 0] *= (desired_w_wrist / cur_w)
-                sliced.vertices[:, 1] *= (desired_d_wrist / cur_d)
+                morphed_mesh.vertices[:, 0] *= (desired_w_wrist / cur_w)
+                morphed_mesh.vertices[:, 1] *= (desired_d_wrist / cur_d)
 
-        trimesh.repair.fix_normals(sliced)
-        trimesh.repair.fix_winding(sliced)
-
-        return sliced
+        trimesh.repair.fix_normals(morphed_mesh)
+        trimesh.repair.fix_winding(morphed_mesh)
+        return morphed_mesh
 
     def verify_caliper_accuracy(
         self,
@@ -292,6 +384,8 @@ class MannequinReconstructor:
 
         slices = slices_data["slices"]
         landmarks = slices_data["landmarks_mm"]
+        handedness = str(slices_data.get("handedness", "RIGHT")).upper()
+        thumb_posture = str(slices_data.get("thumb_posture", "SPLAYED")).upper()
         phys = calib_data["physical_measurements_mm"]
 
         wrist_z = landmarks["wrist_crease_z_mm"]
@@ -303,18 +397,21 @@ class MannequinReconstructor:
         # 1. Load template hand mesh
         template_mesh = self.load_template()
 
-        # 2. Morph template into anatomical patient mesh
+        # 2. Morph template into anatomical patient mesh (matching LEFT/RIGHT handedness & thumb posture)
         morphed_mesh = self.morph_hand_template(
             template_mesh=template_mesh,
             slices_data=slices,
             landmarks=landmarks,
             target_w_wrist=target_w,
             target_d_wrist=target_d,
-            target_h_total=target_h
+            target_h_total=target_h,
+            handedness=handedness,
+            thumb_posture=thumb_posture
         )
 
-        # 3. Virtual Caliper Inspection
-        adjusted_wrist_z = max(5.0, wrist_z - 3.0)
+        # 3. Virtual Caliper Inspection at the reconstructed wrist crease plane
+        forearm_len, _ = self._compute_arm_lengths(wrist_z, target_h, target_w + 1.0)
+        adjusted_wrist_z = round(forearm_len, 2)
         caliper_res = self.verify_caliper_accuracy(
             mesh=morphed_mesh,
             inspection_z_mm=adjusted_wrist_z,
@@ -350,7 +447,9 @@ class MannequinReconstructor:
 
         report = {
             "step": "Step 3: Anatomical Mannequin 3D Reconstruction",
-            "model_type": "Watertight Anatomical Mannequin Hand (5 Separate Digits)",
+            "handedness": handedness,
+            "thumb_posture": thumb_posture,
+            "model_type": f"Watertight Anatomical {handedness.title()} Hand & Forearm (5 Separate Digits)",
             "format": "STL (Binary)",
             "output_stl_path": str(stl_path),
             "output_obj_path": str(obj_path),

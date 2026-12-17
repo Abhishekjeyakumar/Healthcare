@@ -8,32 +8,32 @@
   "mannequin_cut_parameters": {
     "cut_level_from_raw_base_mm": 6.0,
     "standing_base_plane": "Z = 0.0 mm (Flush Planar Cap)",
-    "adjusted_wrist_crease_z_mm": 36.0
+    "adjusted_wrist_crease_z_mm": 312.3
   },
   "mesh_quality_audit": {
-    "vertex_count": 6607,
-    "triangle_count": 13210,
+    "vertex_count": 13739,
+    "triangle_count": 27474,
     "is_watertight": true,
     "is_winding_consistent": true,
     "non_manifold_edges": 0,
     "bounding_box_mm": [
-      164.86,
-      45.09,
-      344.93
+      138.52,
+      85.01,
+      516.99
     ]
   },
   "3d_printing_slicer_audit": {
-    "volume_solid_cm3": 478.3,
-    "volume_15pct_infill_cm3": 215.23,
+    "volume_solid_cm3": 1421.88,
+    "volume_15pct_infill_cm3": 639.85,
     "material_weights_grams": {
-      "PLA": 266.9,
-      "PETG": 273.3,
-      "TPU_Flexible": 260.4,
-      "SLA_Resin": 247.5
+      "PLA": 793.4,
+      "PETG": 812.6,
+      "TPU_Flexible": 774.2,
+      "SLA_Resin": 735.8
     },
-    "estimated_print_time_hours": 15.4,
+    "estimated_print_time_hours": 45.7,
     "recommended_layer_height_mm": 0.16,
-    "max_overhang_angle_deg": 4.3,
-    "support_needed_percentage": 2.54
+    "max_overhang_angle_deg": 0.0,
+    "support_needed_percentage": 0.41
   }
 }

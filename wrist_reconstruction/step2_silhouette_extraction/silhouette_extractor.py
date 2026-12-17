@@ -11,6 +11,7 @@ and maps patient-specific contours into physical millimeter space.
 
 import json
 import math
+import sys
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Any
@@ -18,6 +19,12 @@ from typing import Dict, List, Optional, Tuple, Any
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+
+try:
+    from measurement_anchor import segment_arm_mask, deskew_image_and_mask, find_wrist_crease_row
+except ImportError:
+    sys.path.append(str(Path(__file__).resolve().parent.parent / "step1_measurement_anchoring"))
+    from measurement_anchor import segment_arm_mask, deskew_image_and_mask, find_wrist_crease_row
 
 
 @dataclass
@@ -60,72 +67,85 @@ class SilhouetteExtractor:
 
     def segment_hand(self, image_path: Path, view_name: str) -> np.ndarray:
         """
-        Performs artifact-resistant segmentation of the hand/wrist envelope.
-        Uses adaptive vertical illumination gradient thresholding to capture
-        delicate distal finger phalanges (including ring and little finger tips)
-        while cleanly isolating the forearm and eliminating external markers ('R').
+        Performs artifact-resistant segmentation of the hand/forearm envelope
+        using the shared segmentation engine.
         """
         img = cv2.imread(str(image_path), cv2.IMREAD_GRAYSCALE)
         if img is None:
             raise FileNotFoundError(f"Cannot load image at {image_path}")
+        return segment_arm_mask(img, view_name=view_name)
 
-        h, w = img.shape
-        blurred = cv2.bilateralFilter(img, 7, 50, 50)
+    @staticmethod
+    def detect_handedness(ap_mask: np.ndarray) -> str:
+        """
+        Determines whether the AP/PA hand radiograph is 'LEFT' or 'RIGHT'
+        by measuring which side of the wrist-to-fingers axis has the thumb protrusion.
+        In standard dorsal/PA hand radiographs:
+          - Thumb on left  -> RIGHT hand
+          - Thumb on right -> LEFT hand
+        """
+        ys_fg = np.where(np.any(ap_mask > 0, axis=1))[0]
+        if len(ys_fg) == 0:
+            return "RIGHT"
 
-        # Check for light background (e.g. inverted scan or photographic document)
-        corner_samples = np.concatenate([
-            blurred[0:20, 0:20].flatten(),
-            blurred[0:20, -20:].flatten(),
-            blurred[-20:, 0:20].flatten(),
-            blurred[-20:, -20:].flatten()
-        ])
-        if float(np.median(corner_samples)) > 140:
-            blurred = 255 - blurred
+        y_top = int(ys_fg[0])
+        wrist_y, wx1, wx2 = find_wrist_crease_row(ap_mask)
+        wrist_cx = (wx1 + wx2) / 2.0
+        hand_h = max(1, wrist_y - y_top)
 
-        # Dynamic vertical exposure gradient estimation from top and bottom corners
-        corner_top = np.concatenate([blurred[0:25, 0:35].flatten(), blurred[0:25, -35:].flatten()])
-        corner_bot = np.concatenate([blurred[-25:, 0:35].flatten(), blurred[-25:, -35:].flatten()])
-        bg_top = float(np.median(corner_top))
-        bg_bot = float(np.median(corner_bot))
+        y_top_lo = max(y_top, int(wrist_y - 0.94 * hand_h))
+        y_top_hi = max(y_top + 1, int(wrist_y - 0.76 * hand_h))
+        top_ys, top_xs = np.where(ap_mask[y_top_lo:y_top_hi, :] > 0)
+        top_cx = float(np.mean(top_xs)) if len(top_xs) > 0 else wrist_cx
+        top_cy = float(np.mean(top_ys + y_top_lo)) if len(top_ys) > 0 else (wrist_y - 0.85 * hand_h)
 
-        offset = 12.0 if view_name == "AP" else 15.0
-        t_top = bg_top + offset
-        t_bot = bg_bot + offset + (5.0 if view_name == "AP" else 0.0)
+        dx_axis = top_cx - wrist_cx
+        dy_axis = top_cy - wrist_y
+        norm_len = max(1e-3, float(np.hypot(dx_axis, dy_axis)))
+        nx = -(dy_axis / norm_len)
+        ny = dx_axis / norm_len
 
-        thresh_map = np.tile(np.linspace(t_top, t_bot, h)[:, np.newaxis], (1, w))
-        thresh = np.where(blurred >= thresh_map, 255, 0).astype(np.uint8)
+        y_mid_lo = max(y_top, int(wrist_y - 0.62 * hand_h))
+        y_mid_hi = max(y_top + 1, int(wrist_y - 0.22 * hand_h))
+        mid_ys, mid_xs = np.where(ap_mask[y_mid_lo:y_mid_hi, :] > 0)
+        if len(mid_xs) == 0:
+            return "RIGHT"
 
-        # Morphological closing to seal internal joint cavities
-        close_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
-        closed = cv2.morphologyEx(thresh, cv2.MORPH_CLOSE, close_kernel)
+        signed_lat = (mid_xs - wrist_cx) * nx + ((mid_ys + y_mid_lo) - wrist_y) * ny
+        right_extent = float(np.percentile(signed_lat, 99.5))
+        left_extent = float(-np.percentile(signed_lat, 0.5))
+        return "LEFT" if right_extent > left_extent else "RIGHT"
 
-        # Connected components: select the component connecting to the forearm base
-        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(closed)
-        hand_idx = None
-        max_area = 0
-        for idx in range(1, num_labels):
-            area = stats[idx, cv2.CC_STAT_AREA]
-            y_bot = stats[idx, cv2.CC_STAT_TOP] + stats[idx, cv2.CC_STAT_HEIGHT]
-            if y_bot >= h - 10:
-                if area > max_area:
-                    max_area = area
-                    hand_idx = idx
+    @staticmethod
+    def detect_thumb_posture(ap_mask: np.ndarray, handedness: str) -> str:
+        """
+        Detects whether the AP radiograph shows a tucked/adducted thumb
+        (curving inward close to the index finger) vs a splayed/open thumb.
+        """
+        ys_fg = np.where(np.any(ap_mask > 0, axis=1))[0]
+        if len(ys_fg) == 0:
+            return "SPLAYED"
 
-        if hand_idx is None:
-            hand_idx = 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
+        y_top = int(ys_fg[0])
+        wy, wx1, wx2 = find_wrist_crease_row(ap_mask)
+        w_px = max(1.0, float(wx2 - wx1))
+        w_cx = (wx1 + wx2) / 2.0
+        hand_h = max(1.0, float(wy - y_top))
 
-        mask = np.where(labels == hand_idx, 255, 0).astype(np.uint8)
+        reaches: Dict[float, float] = {}
+        for f in (0.42, 0.48, 0.54, 0.60, 0.65):
+            y = max(y_top, min(wy - 1, int(round(wy - f * hand_h))))
+            cols = np.where(ap_mask[y, :] > 0)[0]
+            if len(cols) == 0:
+                reaches[f] = 0.0
+                continue
+            outer = float(cols[-1] if handedness == "LEFT" else cols[0])
+            reaches[f] = ((outer - w_cx) if handedness == "LEFT" else (w_cx - outer)) / w_px
 
-        # Fill interior cavities to ensure a solid volume
-        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        solid_mask = np.zeros_like(mask)
-        if contours:
-            largest_c = max(contours, key=cv2.contourArea)
-            cv2.drawContours(solid_mask, [largest_c], -1, 255, -1)
-        else:
-            solid_mask = mask
-
-        return solid_mask
+        peak_reach = max(reaches.values())
+        inward_hook = (reaches[0.65] > 1.15) and (reaches[0.65] < reaches[0.54]) and (peak_reach <= 1.60)
+        tight_adduct = (peak_reach <= 1.48) and (reaches[0.60] >= 1.15)
+        return "TUCKED" if (inward_hook or tight_adduct) else "SPLAYED"
 
     def extract_smooth_contour(self, mask: np.ndarray, epsilon: float = 1.2) -> np.ndarray:
         """
@@ -160,45 +180,49 @@ class SilhouetteExtractor:
         lat_scale: float
     ) -> Tuple[List[MetricSlice], AnatomicalLandmarks]:
         """
-        Computes metric cross-sectional slices along the hand from the forearm base
-        to the fingertips, normalizing the physical height Z across both views.
+        Computes metric cross-sectional slices along the arm/hand from forearm base
+        to fingertips, aligning both views at the detected wrist crease landmark.
         """
-        # Find vertical extents in pixels
         ap_y_fg = np.where(np.any(ap_mask > 0, axis=1))[0]
         lat_y_fg = np.where(np.any(lat_mask > 0, axis=1))[0]
 
         ap_y_top, ap_y_bot = int(ap_y_fg[0]), int(ap_y_fg[-1])
         lat_y_top, lat_y_bot = int(lat_y_fg[0]), int(lat_y_fg[-1])
 
-        # Physical heights in mm
-        ap_total_mm = (ap_y_bot - ap_y_top) * ap_scale
-        lat_total_mm = (lat_y_bot - lat_y_top) * lat_scale
+        ap_wrist_y, _, _ = find_wrist_crease_row(ap_mask)
+        lat_wrist_y, _, _ = find_wrist_crease_row(lat_mask)
 
-        # Canonical height: average of the two views
-        total_length_mm = (ap_total_mm + lat_total_mm) / 2.0
+        ap_forearm_mm = max(2.0, (ap_y_bot - ap_wrist_y) * ap_scale)
+        lat_forearm_mm = max(2.0, (lat_y_bot - lat_wrist_y) * lat_scale)
+        wrist_crease_z = (ap_forearm_mm + lat_forearm_mm) / 2.0
+
+        ap_hand_mm = max(20.0, (ap_wrist_y - ap_y_top) * ap_scale)
+        lat_hand_mm = max(20.0, (lat_wrist_y - lat_y_top) * lat_scale)
+        hand_length_mm = (ap_hand_mm + lat_hand_mm) / 2.0
+
+        total_length_mm = wrist_crease_z + hand_length_mm
 
         slices: List[MetricSlice] = []
         z_values = np.arange(0.0, total_length_mm, self.slice_step_mm)
 
-        # Baseline centroids (at forearm base)
-        base_ap_bounds = self.get_row_bounds(ap_mask, ap_y_bot - 2)
-        base_lat_bounds = self.get_row_bounds(lat_mask, lat_y_bot - 2)
-        base_ap_cx = base_ap_bounds[2] if base_ap_bounds else (ap_mask.shape[1] / 2.0)
-        base_lat_cx = base_lat_bounds[2] if base_lat_bounds else (lat_mask.shape[1] / 2.0)
+        # Baseline centroids at the wrist crease so forearm curvature stays centered at the wrist
+        ap_wrist_bounds = self.get_row_bounds(ap_mask, ap_wrist_y)
+        lat_wrist_bounds = self.get_row_bounds(lat_mask, lat_wrist_y)
+        base_ap_cx = ap_wrist_bounds[2] if ap_wrist_bounds else (ap_mask.shape[1] / 2.0)
+        base_lat_cx = lat_wrist_bounds[2] if lat_wrist_bounds else (lat_mask.shape[1] / 2.0)
 
-        # Locate wrist crease (narrowest neck in lower region: 10% - 35% from base)
-        min_width_mm = float("inf")
-        wrist_crease_z = 0.0
-
-        # Locate palm maximum width (40% - 65% from base)
         max_palm_mm = 0.0
-        palm_max_z = 0.0
+        palm_max_z = wrist_crease_z + 0.35 * hand_length_mm
 
         for z in z_values:
-            # Map physical height z (from bottom=0 to top=total_length_mm) to image y rows
-            norm_pos = z / total_length_mm  # 0.0 (base) to 1.0 (apex)
-            ap_y = int(round(ap_y_bot - norm_pos * (ap_y_bot - ap_y_top)))
-            lat_y = int(round(lat_y_bot - norm_pos * (lat_y_bot - lat_y_top)))
+            if z <= wrist_crease_z:
+                t = z / max(1e-3, wrist_crease_z)
+                ap_y = int(round(ap_y_bot - t * (ap_y_bot - ap_wrist_y)))
+                lat_y = int(round(lat_y_bot - t * (lat_y_bot - lat_wrist_y)))
+            else:
+                t = (z - wrist_crease_z) / max(1e-3, hand_length_mm)
+                ap_y = int(round(ap_wrist_y - t * (ap_wrist_y - ap_y_top)))
+                lat_y = int(round(lat_wrist_y - t * (lat_wrist_y - lat_y_top)))
 
             ap_bounds = self.get_row_bounds(ap_mask, ap_y)
             lat_bounds = self.get_row_bounds(lat_mask, lat_y)
@@ -213,7 +237,6 @@ class SilhouetteExtractor:
                 offset_x_mm = (ap_bounds[2] - base_ap_cx) * ap_scale
                 offset_y_mm = (lat_bounds[2] - base_lat_cx) * lat_scale
 
-                # Ramanujan perimeter
                 a = w_mm / 2.0
                 b = d_mm / 2.0
                 h = ((a - b) ** 2) / ((a + b) ** 2) if (a + b) > 0 else 0
@@ -230,14 +253,8 @@ class SilhouetteExtractor:
                     area_est_mm2=round(float(area_mm2), 2)
                 ))
 
-                # Track landmarks
-                rel_height = z / total_length_mm
-                if 0.10 <= rel_height <= 0.35:
-                    if w_mm < min_width_mm:
-                        min_width_mm = w_mm
-                        wrist_crease_z = float(z)
-
-                if 0.35 <= rel_height <= 0.65:
+                # Track palm maximum in the palm region above the wrist
+                if wrist_crease_z < z <= wrist_crease_z + 0.55 * hand_length_mm:
                     if w_mm > max_palm_mm:
                         max_palm_mm = w_mm
                         palm_max_z = float(z)
@@ -362,9 +379,27 @@ class SilhouetteExtractor:
         ap_scale = calib_data["calibrations"]["AP"]["scale_mm_per_pixel"]
         lat_scale = calib_data["calibrations"]["Lateral"]["scale_mm_per_pixel"]
 
-        # 2. Segment silhouettes
-        ap_mask = self.segment_hand(ap_image_path, "AP")
-        lat_mask = self.segment_hand(lat_image_path, "Lateral")
+        # Use Step 1 aligned images if available (from auto-deskewing tilted scans)
+        out_files = calib_data.get("output_files", {})
+        eff_ap_path = Path(out_files.get("ap_effective_image", ap_image_path))
+        eff_lat_path = Path(out_files.get("lat_effective_image", lat_image_path))
+        if not eff_ap_path.exists():
+            eff_ap_path = ap_image_path
+        if not eff_lat_path.exists():
+            eff_lat_path = lat_image_path
+
+        # 2. Segment silhouettes (reuse Step 1 aligned masks when available for rotated scans)
+        ap_mask_override = out_files.get("ap_aligned_mask")
+        lat_mask_override = out_files.get("lat_aligned_mask")
+        if ap_mask_override and Path(ap_mask_override).exists():
+            ap_mask = cv2.imread(str(ap_mask_override), cv2.IMREAD_GRAYSCALE)
+        else:
+            ap_mask = self.segment_hand(eff_ap_path, "AP")
+
+        if lat_mask_override and Path(lat_mask_override).exists():
+            lat_mask = cv2.imread(str(lat_mask_override), cv2.IMREAD_GRAYSCALE)
+        else:
+            lat_mask = self.segment_hand(eff_lat_path, "Lateral")
 
         # Save masks
         ap_mask_path = output_dir / "step2_ap_mask.png"
@@ -376,7 +411,9 @@ class SilhouetteExtractor:
         ap_contour = self.extract_smooth_contour(ap_mask)
         lat_contour = self.extract_smooth_contour(lat_mask)
 
-        # 4. Compute metric slices and landmarks
+        # 4. Compute metric slices, landmarks, handedness, and thumb posture
+        handedness = self.detect_handedness(ap_mask)
+        thumb_posture = self.detect_thumb_posture(ap_mask, handedness)
         slices, landmarks = self.compute_metric_slices(
             ap_mask=ap_mask,
             lat_mask=lat_mask,
@@ -389,13 +426,15 @@ class SilhouetteExtractor:
         lat_overlay_path = output_dir / "step2_lat_contour_overlay.png"
         profile_plot_path = output_dir / "step2_metric_profiles.png"
 
-        self.draw_contour_overlay(ap_image_path, ap_mask, ap_contour, "AP", ap_scale, ap_overlay_path)
-        self.draw_contour_overlay(lat_image_path, lat_mask, lat_contour, "Lateral", lat_scale, lat_overlay_path)
+        self.draw_contour_overlay(eff_ap_path, ap_mask, ap_contour, "AP", ap_scale, ap_overlay_path)
+        self.draw_contour_overlay(eff_lat_path, lat_mask, lat_contour, "Lateral", lat_scale, lat_overlay_path)
         self.plot_metric_profiles(slices, landmarks, profile_plot_path)
 
         # 6. Export metric slices manifest
         slices_manifest = {
             "step": "Step 2: 2D Silhouette & Metric Contour Extraction",
+            "handedness": handedness,
+            "thumb_posture": thumb_posture,
             "landmarks_mm": asdict(landmarks),
             "slice_step_mm": self.slice_step_mm,
             "total_slices": len(slices),

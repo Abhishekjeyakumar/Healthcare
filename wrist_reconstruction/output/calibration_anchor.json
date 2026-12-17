@@ -2,68 +2,72 @@
   "step": "Step 1: Manual Measurement Anchoring",
   "accuracy_guarantee": "1mm tolerance verified",
   "physical_measurements_mm": {
-    "wrist_width_mm": 69.0,
-    "wrist_depth_mm": 30.5,
-    "wrist_circumference_mm": 164.0,
+    "wrist_width_mm": 56.0,
+    "wrist_depth_mm": 38.0,
+    "wrist_circumference_mm": 150.0,
     "forearm_length_mm": null
   },
   "validation_report": {
-    "aspect_ratio": 2.262,
+    "aspect_ratio": 1.474,
     "is_anatomical_ratio": true,
-    "theoretical_perimeter_mm": 162.2,
-    "input_circumference_mm": 164.0,
-    "circumference_diff_mm": 1.8,
+    "theoretical_perimeter_mm": 149.01,
+    "input_circumference_mm": 150.0,
+    "circumference_diff_mm": 0.99,
     "circumference_consistent": true
   },
   "calibrations": {
     "AP": {
       "view_name": "AP",
-      "image_width_px": 543,
-      "image_height_px": 868,
+      "image_width_px": 472,
+      "image_height_px": 672,
       "caliper_p1_px": [
-        148,
-        579
+        156,
+        394
       ],
       "caliper_p2_px": [
-        345,
-        579
+        227,
+        394
       ],
-      "pixel_length": 197.0,
-      "physical_length_mm": 69.0,
-      "scale_mm_per_pixel": 0.350254,
-      "scale_pixels_per_mm": 2.8551,
-      "spatial_resolution_mm": 0.3503,
+      "pixel_length": 71.0,
+      "physical_length_mm": 56.0,
+      "scale_mm_per_pixel": 0.788732,
+      "scale_pixels_per_mm": 1.2679,
+      "spatial_resolution_mm": 0.7887,
       "sub_millimeter_capable": true
     },
     "Lateral": {
       "view_name": "Lateral",
-      "image_width_px": 534,
-      "image_height_px": 900,
+      "image_width_px": 559,
+      "image_height_px": 688,
       "caliper_p1_px": [
-        462,
-        585
+        276,
+        386
       ],
       "caliper_p2_px": [
-        533,
-        585
+        303,
+        386
       ],
-      "pixel_length": 71.0,
-      "physical_length_mm": 30.5,
-      "scale_mm_per_pixel": 0.429577,
-      "scale_pixels_per_mm": 2.3279,
-      "spatial_resolution_mm": 0.4296,
-      "sub_millimeter_capable": true
+      "pixel_length": 27.0,
+      "physical_length_mm": 38.0,
+      "scale_mm_per_pixel": 1.407407,
+      "scale_pixels_per_mm": 0.7105,
+      "spatial_resolution_mm": 1.4074,
+      "sub_millimeter_capable": false
     }
   },
   "metric_ratio": {
-    "ap_scale_mm_per_px": 0.350254,
-    "lat_scale_mm_per_px": 0.429577,
-    "ap_resolution_limit_mm": 0.3503,
-    "lat_resolution_limit_mm": 0.4296,
-    "scale_discrepancy_factor": 0.2265
+    "ap_scale_mm_per_px": 0.788732,
+    "lat_scale_mm_per_px": 1.407407,
+    "ap_resolution_limit_mm": 0.7887,
+    "lat_resolution_limit_mm": 1.4074,
+    "scale_discrepancy_factor": 0.7844
   },
   "output_files": {
     "ap_annotated_image": "D:\\3ddemo\\wrist_reconstruction\\output\\step1_annotated_ap.png",
-    "lat_annotated_image": "D:\\3ddemo\\wrist_reconstruction\\output\\step1_annotated_lat.png"
+    "lat_annotated_image": "D:\\3ddemo\\wrist_reconstruction\\output\\step1_annotated_lat.png",
+    "ap_effective_image": "D:\\3ddemo\\wrist_reconstruction\\temp_uploads\\upload_ap_1797507463890.jpg",
+    "lat_effective_image": "D:\\3ddemo\\wrist_reconstruction\\output\\step1_aligned_lat.png",
+    "ap_aligned_mask": null,
+    "lat_aligned_mask": "D:\\3ddemo\\wrist_reconstruction\\output\\step1_aligned_lat_mask.png"
   }
 }
