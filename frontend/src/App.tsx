@@ -26,6 +26,8 @@ interface AccuracyReport {
   depth_error_mm: number;
   verdict_1mm: string;
   inspection_plane_z_mm: number;
+  inspection_plane_ratio?: number;
+  handedness?: 'LEFT' | 'RIGHT';
 }
 
 interface SlicerEstimates {

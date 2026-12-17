@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Optional
 
 import cv2
+import matplotlib
+matplotlib.use("Agg")
 import numpy as np
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -179,8 +181,10 @@ async def reconstruct_wrist_endpoint(
                 "target_depth_mm": step3_calip["target_depth_mm"],
                 "mesh_depth_mm": step3_calip["mesh_depth_mm"],
                 "depth_error_mm": step3_calip["depth_error_mm"],
-                "verdict_1mm": "PASSED (< 1 mm Error)" if (step3_calip["width_error_mm"] <= 1.0 and step3_calip["depth_error_mm"] <= 1.0) else "FAILED",
-                "inspection_plane_z_mm": step3_calip["inspection_level_z_mm"]
+                "verdict_1mm": "PASSED (< 1 mm Error)" if (round(step3_calip["width_error_mm"], 4) <= 1.0 and round(step3_calip["depth_error_mm"], 4) <= 1.0) else "FAILED",
+                "inspection_plane_z_mm": step3_calip["inspection_level_z_mm"],
+                "inspection_plane_ratio": round(step3_calip["inspection_level_z_mm"] / max(1.0, mesh_stats["bounding_box_mm"][2]), 4),
+                "handedness": step3_res["report"].get("handedness", "RIGHT")
             },
             "mesh_statistics": {
                 "vertex_count": mesh_stats["vertex_count"],
@@ -236,4 +240,10 @@ def download_3mf():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=True,
+        reload_dirs=[str(Path(__file__).resolve().parent), str(WRIST_DIR)]
+    )

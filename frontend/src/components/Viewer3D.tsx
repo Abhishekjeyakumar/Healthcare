@@ -18,6 +18,8 @@ export interface CaliperData {
   depth_error_mm: number;
   verdict_1mm: string;
   inspection_plane_z_mm: number;
+  inspection_plane_ratio?: number;
+  handedness?: 'LEFT' | 'RIGHT';
 }
 
 interface Viewer3DProps {
@@ -429,23 +431,24 @@ export default function Viewer3D({
         }
       });
 
-      // The inspection plane should be roughly at the lower portion of the model
-      // (wrist crease area). We estimate it as ~15% above the bottom of the bounding box.
-      const inspectionY = finalBbox.min.y + finalSize.y * 0.15;
+      const wristRatio = caliperData?.inspection_plane_ratio ?? 0.15;
+      const inspectionY = finalBbox.min.y + finalSize.y * wristRatio;
+      const halfW = caliperData ? (caliperData.mesh_width_mm * sf) / 2 : finalSize.x / 2;
+      const halfD = caliperData ? (caliperData.mesh_depth_mm * sf) / 2 : finalSize.z / 2;
 
       return {
         parsedObj: parsed,
         meshBounds: {
           centerY: inspectionY,
-          halfW: finalSize.x / 2,
-          halfD: finalSize.z / 2,
+          halfW,
+          halfD,
         },
       };
     } catch (e) {
       console.error('Error parsing OBJ:', e);
       return { parsedObj: null, meshBounds: null };
     }
-  }, [objString, wireframe]);
+  }, [objString, wireframe, caliperData]);
 
   if (!parsedObj) {
     return (
@@ -525,7 +528,7 @@ export default function Viewer3D({
                 1mm ACCURACY: {caliperData.verdict_1mm}
               </span>
               <span className="text-[10px] text-gray-400 font-mono">
-                Inspection Plane Z = {caliperData.inspection_plane_z_mm.toFixed(1)} mm
+                {caliperData.handedness ? `${caliperData.handedness} HAND · ` : ''}Inspection Z = {caliperData.inspection_plane_z_mm.toFixed(1)} mm
               </span>
             </div>
           </div>
