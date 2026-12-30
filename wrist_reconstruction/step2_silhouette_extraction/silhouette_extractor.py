@@ -147,6 +147,42 @@ class SilhouetteExtractor:
         tight_adduct = (peak_reach <= 1.48) and (reaches[0.60] >= 1.15)
         return "TUCKED" if (inward_hook or tight_adduct) else "SPLAYED"
 
+    @staticmethod
+    def detect_palm_width_mm(ap_mask: np.ndarray, ap_scale: float, handedness: str) -> Optional[float]:
+        """
+        Measures the patient's palm/knuckle width (excluding the abducted thumb)
+        from the AP silhouette in physical millimeters.
+        """
+        ys_fg = np.where(np.any(ap_mask > 0, axis=1))[0]
+        if len(ys_fg) == 0:
+            return None
+
+        y_top = int(ys_fg[0])
+        wy, wx1, wx2 = find_wrist_crease_row(ap_mask)
+        hand_h = max(1.0, float(wy - y_top))
+
+        palm_widths = []
+        for f in np.linspace(0.42, 0.56, 8):
+            y = max(y_top, min(wy - 1, int(round(wy - f * hand_h))))
+            cols = np.where(ap_mask[y, :] > 0)[0]
+            if len(cols) < 5:
+                continue
+            diffs = np.diff(cols)
+            gaps = np.where(diffs > 2)[0]
+            if len(gaps) > 0:
+                if handedness == "LEFT":
+                    pw = float(cols[gaps[-1]] - cols[0])
+                else:
+                    pw = float(cols[-1] - cols[gaps[0] + 1])
+            else:
+                pw = float(cols[-1] - cols[0])
+            palm_widths.append(pw)
+
+        if not palm_widths:
+            return None
+        med_pw_px = float(np.percentile(palm_widths, 40))
+        return round(med_pw_px * ap_scale, 2)
+
     def extract_smooth_contour(self, mask: np.ndarray, epsilon: float = 1.2) -> np.ndarray:
         """
         Extracts the external boundary polygon and applies Douglas-Peucker
@@ -411,9 +447,10 @@ class SilhouetteExtractor:
         ap_contour = self.extract_smooth_contour(ap_mask)
         lat_contour = self.extract_smooth_contour(lat_mask)
 
-        # 4. Compute metric slices, landmarks, handedness, and thumb posture
+        # 4. Compute metric slices, landmarks, handedness, thumb posture, and knuckle palm width
         handedness = self.detect_handedness(ap_mask)
         thumb_posture = self.detect_thumb_posture(ap_mask, handedness)
+        palm_width_mm = self.detect_palm_width_mm(ap_mask, ap_scale, handedness)
         slices, landmarks = self.compute_metric_slices(
             ap_mask=ap_mask,
             lat_mask=lat_mask,
@@ -435,6 +472,7 @@ class SilhouetteExtractor:
             "step": "Step 2: 2D Silhouette & Metric Contour Extraction",
             "handedness": handedness,
             "thumb_posture": thumb_posture,
+            "palm_width_mm": palm_width_mm,
             "landmarks_mm": asdict(landmarks),
             "slice_step_mm": self.slice_step_mm,
             "total_slices": len(slices),

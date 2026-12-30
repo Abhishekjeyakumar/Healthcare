@@ -16,6 +16,11 @@ export interface CaliperData {
   target_depth_mm: number;
   mesh_depth_mm: number;
   depth_error_mm: number;
+  target_palm_thickness_mm?: number | null;
+  mesh_palm_thickness_mm?: number | null;
+  palm_thickness_error_mm?: number | null;
+  target_palm_width_mm?: number | null;
+  mesh_palm_width_mm?: number | null;
   verdict_1mm: string;
   inspection_plane_z_mm: number;
   inspection_plane_ratio?: number;
@@ -545,6 +550,15 @@ export default function Viewer3D({
               <span className="text-teal-300 font-semibold">{caliperData.mesh_depth_mm.toFixed(2)} mm</span>
               <span className="text-[10px] text-teal-400 font-semibold">(Δ {caliperData.depth_error_mm.toFixed(2)} mm)</span>
             </div>
+            {caliperData.mesh_palm_thickness_mm != null && (
+              <div className="flex items-center justify-between bg-gray-950/70 rounded-lg px-2.5 py-1.5 border border-gray-800/70 font-mono text-[11px]">
+                <span className="text-gray-400">Knuckle Thick:</span>
+                <span className="text-sky-300 font-semibold">{caliperData.mesh_palm_thickness_mm.toFixed(2)} mm</span>
+                <span className="text-[10px] text-sky-400 font-semibold">
+                  {caliperData.palm_thickness_error_mm != null ? `(Δ ${caliperData.palm_thickness_error_mm.toFixed(2)} mm)` : ''}
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="flex items-center justify-between text-[10px] text-gray-400 pt-1 border-t border-gray-800/60 font-mono">

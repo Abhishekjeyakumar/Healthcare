@@ -36,6 +36,12 @@ class CaliperVerificationResult:
     depth_error_mm: float
     circumference_error_mm: Optional[float]
     within_1mm_tolerance: bool
+    knuckle_z_mm: Optional[float] = None
+    target_palm_thickness_mm: Optional[float] = None
+    mesh_palm_thickness_mm: Optional[float] = None
+    palm_thickness_error_mm: Optional[float] = None
+    target_palm_width_mm: Optional[float] = None
+    mesh_palm_width_mm: Optional[float] = None
 
 
 class MannequinReconstructor:
@@ -126,14 +132,18 @@ class MannequinReconstructor:
         target_d_wrist: float,
         target_h_total: float,
         handedness: str = "RIGHT",
-        thumb_posture: str = "SPLAYED"
+        thumb_posture: str = "SPLAYED",
+        target_palm_thickness_mm: Optional[float] = None,
+        target_palm_width_mm: Optional[float] = None
     ) -> trimesh.Trimesh:
         """
         Morphs the full-arm mannequin template (elbow -> wrist -> 5 fingers) so that:
-        1. Total height covers full forearm (elbow base at Z=0) + hand.
+        1. Total height covers full forearm (elbow base at Z=0) + hand when forearm is present,
+           or short wrist cuff + hand for wrist-only radiographs.
         2. Wrist dimensions lock consistently to caliper inputs + 1.0 mm.
-        3. Forearm taper adapts smoothly when full-forearm X-ray slices are provided,
-           with zero visible wrist seam and guaranteed watertight geometry.
+        3. Palm width (AP knuckle span) & knuckle thickness (`target_palm_thickness_mm` + 1.0 mm)
+           adapt smoothly to prevent palm tightness.
+        4. Forearm taper adapts smoothly when full-forearm X-ray slices are provided.
         """
         wrist_z = float(landmarks.get("wrist_crease_z_mm", 24.0))
         target_h = max(180.0, float(target_h_total))
@@ -171,8 +181,13 @@ class MannequinReconstructor:
         is_forearm = self._is_full_forearm(wrist_z, target_h)
 
         # Global base X/Y scale locked to desired_w_wrist x desired_d_wrist
-        v[:, 0] *= (desired_w_wrist / tpl_wrist_w)
-        v[:, 1] *= (desired_d_wrist / tpl_wrist_d)
+        base_sx = desired_w_wrist / tpl_wrist_w
+        base_sy = desired_d_wrist / tpl_wrist_d
+        v[:, 0] *= base_sx
+        v[:, 1] *= base_sy
+
+        # Canonical thumb separation cutoff in scaled RIGHT-hand X coords
+        thumb_x_cut = (0.315 * (raw_h / 3.3415) - cx_wrist) * base_sx
 
         if is_forearm:
             # Piece-wise linear Z mapping preserving exact continuity at wrist_z
@@ -180,6 +195,7 @@ class MannequinReconstructor:
             upper_mask = ~lower_mask
             v[lower_mask, 2] = (v[lower_mask, 2] / tpl_wrist_z) * forearm_len
             v[upper_mask, 2] = forearm_len + ((v[upper_mask, 2] - tpl_wrist_z) / (raw_h - tpl_wrist_z)) * hand_len
+            wrist_z_pre_cut = forearm_len
         else:
             # Short wrist-only X-ray: scale uniformly in Z by hand_len / tpl_hand_h,
             # then slice away the lower forearm so only the short wrist cuff remains.
@@ -188,6 +204,44 @@ class MannequinReconstructor:
             v[:, 2] *= z_scale
             scaled_wrist_z = tpl_wrist_z * z_scale
             z_cut_mm = max(0.0, scaled_wrist_z - forearm_len)
+            wrist_z_pre_cut = scaled_wrist_z
+
+        # Smooth palm width (X) & knuckle thickness (Y) shaping above the wrist
+        hand_mask = v[:, 2] > wrist_z_pre_cut
+        if np.any(hand_mask):
+            z_rel = np.clip((v[hand_mask, 2] - wrist_z_pre_cut) / max(1e-3, hand_len), 0.0, 1.0)
+            wrist_fade = np.clip(z_rel / 0.14, 0.0, 1.0)
+            wrist_fade = wrist_fade * wrist_fade * (3.0 - 2.0 * wrist_fade)
+
+            knuckle_band = (
+                (v[:, 2] >= wrist_z_pre_cut + 0.43 * hand_len)
+                & (v[:, 2] <= wrist_z_pre_cut + 0.53 * hand_len)
+                & (v[:, 0] <= thumb_x_cut)
+            )
+            if np.sum(knuckle_band) >= 15:
+                cur_palm_w = max(1e-3, float(np.ptp(v[knuckle_band, 0])))
+                cur_knuckle_d = max(1e-3, float(np.ptp(v[knuckle_band, 1])))
+
+                # 1) Palm width expansion from AP silhouette (or comfort floor) so palm isn't tight
+                if target_palm_width_mm is not None and target_palm_width_mm > 0:
+                    desired_palm_w = float(np.clip(target_palm_width_mm + 1.0, 1.38 * desired_w_wrist, 1.85 * desired_w_wrist))
+                else:
+                    desired_palm_w = max(cur_palm_w, 1.50 * desired_w_wrist)
+                rx_palm = desired_palm_w / cur_palm_w
+                env_x = np.exp(-((z_rel - 0.45) / 0.25) ** 2)
+                v[hand_mask, 0] *= (1.0 + wrist_fade * env_x * (rx_palm - 1.0))
+                thumb_x_cut *= (1.0 + (rx_palm - 1.0))
+
+                # 2) Knuckle / palm thickness calibration (e.g. 26mm + 1mm clearance)
+                if target_palm_thickness_mm is not None and target_palm_thickness_mm > 0:
+                    desired_palm_d = float(target_palm_thickness_mm) + 1.0
+                    ry_knuckle = float(np.clip(desired_palm_d / cur_knuckle_d, 0.55, 1.65))
+                    # Smooth envelope peaking over the palm/knuckles (0.25..0.60) and staying gentle on fingers
+                    env_y = np.exp(-((z_rel - 0.46) / 0.24) ** 2)
+                    finger_blend = np.clip((z_rel - 0.55) / 0.35, 0.0, 1.0)
+                    finger_ry = max(0.82, ry_knuckle)
+                    target_ry = (1.0 - finger_blend) * (1.0 + wrist_fade * env_y * (ry_knuckle - 1.0)) + finger_blend * finger_ry
+                    v[hand_mask, 1] *= target_ry
 
         # If full-forearm X-ray slices are available, gently blend patient forearm taper
         if is_forearm and slices_data:
@@ -305,6 +359,28 @@ class MannequinReconstructor:
                 morphed_mesh.vertices[:, 0] *= (desired_w_wrist / cur_w)
                 morphed_mesh.vertices[:, 1] *= (desired_d_wrist / cur_d)
 
+        # Fine-tune knuckle thickness locally around z = forearm_len + 0.48 * hand_len
+        if target_palm_thickness_mm is not None and target_palm_thickness_mm > 0:
+            desired_palm_d = float(target_palm_thickness_mm) + 1.0
+            knuckle_z = forearm_len + 0.48 * hand_len
+            is_left = str(handedness).upper() == "LEFT"
+            kv = morphed_mesh.vertices
+            k_palm_mask = (
+                (kv[:, 2] >= knuckle_z - 5.0)
+                & (kv[:, 2] <= knuckle_z + 5.0)
+                & ((kv[:, 0] >= -thumb_x_cut) if is_left else (kv[:, 0] <= thumb_x_cut))
+            )
+            if np.sum(k_palm_mask) >= 12:
+                cur_kd = float(np.ptp(kv[k_palm_mask, 1]))
+                if cur_kd > 1e-3:
+                    corr = float(np.clip(desired_palm_d / cur_kd, 0.70, 1.40))
+                    above = kv[:, 2] > forearm_len
+                    z_r = np.clip((kv[above, 2] - forearm_len) / max(1e-3, hand_len), 0.0, 1.0)
+                    wf = np.clip(z_r / 0.14, 0.0, 1.0)
+                    wf = wf * wf * (3.0 - 2.0 * wf)
+                    ek = np.exp(-((z_r - 0.48) / 0.22) ** 2)
+                    kv[above, 1] *= (1.0 + wf * ek * (corr - 1.0))
+
         trimesh.repair.fix_normals(morphed_mesh)
         trimesh.repair.fix_winding(morphed_mesh)
         return morphed_mesh
@@ -315,7 +391,11 @@ class MannequinReconstructor:
         inspection_z_mm: float,
         target_w_mm: float,
         target_d_mm: float,
-        target_c_mm: Optional[float] = None
+        target_c_mm: Optional[float] = None,
+        hand_len_mm: float = 195.0,
+        handedness: str = "RIGHT",
+        target_palm_thickness_mm: Optional[float] = None,
+        target_palm_width_mm: Optional[float] = None
     ) -> CaliperVerificationResult:
         z_mask = (mesh.vertices[:, 2] >= inspection_z_mm - 2.0) & (mesh.vertices[:, 2] <= inspection_z_mm + 2.0)
         pts = mesh.vertices[z_mask]
@@ -335,7 +415,22 @@ class MannequinReconstructor:
         err_d = abs(d_meas - target_d_mm)
         err_c = abs(c_meas - target_c_mm) if target_c_mm is not None else None
 
+        # Knuckle / palm audit (at 48% hand height above wrist, excluding abducted thumb)
+        knuckle_z = inspection_z_mm + 0.48 * hand_len_mm
+        is_left = str(handedness).upper() == "LEFT"
+        palm_x_lim = max(35.0, w_meas * 0.72)
+        k_mask = (
+            (mesh.vertices[:, 2] >= knuckle_z - 5.0)
+            & (mesh.vertices[:, 2] <= knuckle_z + 5.0)
+            & ((mesh.vertices[:, 0] >= -palm_x_lim) if is_left else (mesh.vertices[:, 0] <= palm_x_lim))
+        )
+        mesh_palm_d = round(float(np.ptp(mesh.vertices[k_mask, 1])), 2) if np.sum(k_mask) >= 10 else None
+        mesh_palm_w = round(float(np.ptp(mesh.vertices[k_mask, 0])), 2) if np.sum(k_mask) >= 10 else None
+        err_palm_d = round(abs(mesh_palm_d - target_palm_thickness_mm), 2) if (mesh_palm_d is not None and target_palm_thickness_mm is not None) else None
+
         passed = (round(err_w, 4) <= 1.0) and (round(err_d, 4) <= 1.0)
+        if err_palm_d is not None:
+            passed = passed and (round(err_palm_d, 4) <= 1.0)
 
         return CaliperVerificationResult(
             inspection_z_mm=round(inspection_z_mm, 2),
@@ -348,7 +443,13 @@ class MannequinReconstructor:
             width_error_mm=round(err_w, 2),
             depth_error_mm=round(err_d, 2),
             circumference_error_mm=round(err_c, 2) if err_c is not None else None,
-            within_1mm_tolerance=passed
+            within_1mm_tolerance=passed,
+            knuckle_z_mm=round(knuckle_z, 2),
+            target_palm_thickness_mm=round(target_palm_thickness_mm, 2) if target_palm_thickness_mm else None,
+            mesh_palm_thickness_mm=mesh_palm_d,
+            palm_thickness_error_mm=err_palm_d,
+            target_palm_width_mm=round(target_palm_width_mm, 2) if target_palm_width_mm else None,
+            mesh_palm_width_mm=mesh_palm_w
         )
 
     def render_3d_preview(
@@ -444,18 +545,20 @@ class MannequinReconstructor:
         landmarks = slices_data["landmarks_mm"]
         handedness = str(slices_data.get("handedness", "RIGHT")).upper()
         thumb_posture = str(slices_data.get("thumb_posture", "SPLAYED")).upper()
+        detected_palm_w = slices_data.get("palm_width_mm")
         phys = calib_data["physical_measurements_mm"]
 
         wrist_z = landmarks["wrist_crease_z_mm"]
         target_w = phys["wrist_width_mm"]
         target_d = phys["wrist_depth_mm"]
         target_c = phys.get("wrist_circumference_mm")
+        target_palm_t = phys.get("palm_thickness_mm")
         target_h = landmarks["total_hand_length_mm"]
 
         # 1. Load template hand mesh
         template_mesh = self.load_template()
 
-        # 2. Morph template into anatomical patient mesh (matching LEFT/RIGHT handedness & thumb posture)
+        # 2. Morph template into anatomical patient mesh (matching LEFT/RIGHT, thumb, palm width & knuckle thickness)
         morphed_mesh = self.morph_hand_template(
             template_mesh=template_mesh,
             slices_data=slices,
@@ -464,18 +567,24 @@ class MannequinReconstructor:
             target_d_wrist=target_d,
             target_h_total=target_h,
             handedness=handedness,
-            thumb_posture=thumb_posture
+            thumb_posture=thumb_posture,
+            target_palm_thickness_mm=target_palm_t,
+            target_palm_width_mm=detected_palm_w
         )
 
-        # 3. Virtual Caliper Inspection at the reconstructed wrist crease plane
-        forearm_len, _ = self._compute_arm_lengths(wrist_z, target_h, target_w + 1.0)
+        # 3. Virtual Caliper Inspection at the reconstructed wrist crease & knuckle plane
+        forearm_len, hand_len = self._compute_arm_lengths(wrist_z, target_h, target_w + 1.0)
         adjusted_wrist_z = round(forearm_len, 2)
         caliper_res = self.verify_caliper_accuracy(
             mesh=morphed_mesh,
             inspection_z_mm=adjusted_wrist_z,
             target_w_mm=target_w,
             target_d_mm=target_d,
-            target_c_mm=target_c
+            target_c_mm=target_c,
+            hand_len_mm=hand_len,
+            handedness=handedness,
+            target_palm_thickness_mm=target_palm_t,
+            target_palm_width_mm=detected_palm_w
         )
 
         # 4. Watertight & Mesh Statistics
@@ -528,6 +637,12 @@ class MannequinReconstructor:
                 "target_depth_mm": caliper_res.target_depth_mm,
                 "mesh_depth_mm": caliper_res.mesh_depth_mm,
                 "depth_error_mm": caliper_res.depth_error_mm,
+                "knuckle_z_mm": caliper_res.knuckle_z_mm,
+                "target_palm_thickness_mm": caliper_res.target_palm_thickness_mm,
+                "mesh_palm_thickness_mm": caliper_res.mesh_palm_thickness_mm,
+                "palm_thickness_error_mm": caliper_res.palm_thickness_error_mm,
+                "target_palm_width_mm": caliper_res.target_palm_width_mm,
+                "mesh_palm_width_mm": caliper_res.mesh_palm_width_mm,
                 "1mm_accuracy_guarantee": "PASSED" if caliper_res.within_1mm_tolerance else "FAILED"
             }
         }

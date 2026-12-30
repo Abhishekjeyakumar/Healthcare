@@ -2,3120 +2,2662 @@
   "step": "Step 2: 2D Silhouette & Metric Contour Extraction",
   "handedness": "LEFT",
   "thumb_posture": "SPLAYED",
+  "palm_width_mm": 101.12,
   "landmarks_mm": {
     "forearm_base_z_mm": 0.0,
-    "wrist_crease_z_mm": 312.3,
-    "palm_max_z_mm": 518.0,
-    "fingertip_apex_z_mm": 688.21,
-    "total_hand_length_mm": 688.21
+    "wrist_crease_z_mm": 306.6,
+    "palm_max_z_mm": 460.0,
+    "fingertip_apex_z_mm": 587.68,
+    "total_hand_length_mm": 587.68
   },
   "slice_step_mm": 2.0,
-  "total_slices": 345,
+  "total_slices": 294,
   "slices": [
     {
       "z_mm": 0.0,
-      "width_mm": 100.96,
-      "depth_mm": 5.63,
-      "ap_center_offset_mm": 26.42,
-      "lat_center_offset_mm": -145.67,
-      "perimeter_est_mm": 203.09,
-      "area_est_mm2": 446.38
+      "width_mm": 109.57,
+      "depth_mm": 109.34,
+      "ap_center_offset_mm": 7.3,
+      "lat_center_offset_mm": 26.81,
+      "perimeter_est_mm": 343.85,
+      "area_est_mm2": 9408.9
     },
     {
       "z_mm": 2.0,
-      "width_mm": 100.96,
-      "depth_mm": 28.15,
-      "ap_center_offset_mm": 26.42,
-      "lat_center_offset_mm": -133.0,
-      "perimeter_est_mm": 219.27,
-      "area_est_mm2": 2231.92
+      "width_mm": 108.75,
+      "depth_mm": 112.13,
+      "ap_center_offset_mm": 6.9,
+      "lat_center_offset_mm": 26.81,
+      "perimeter_est_mm": 346.98,
+      "area_est_mm2": 9577.15
     },
     {
       "z_mm": 4.0,
-      "width_mm": 100.96,
-      "depth_mm": 52.07,
-      "ap_center_offset_mm": 26.42,
-      "lat_center_offset_mm": -119.63,
-      "perimeter_est_mm": 246.55,
-      "area_est_mm2": 4129.06
+      "width_mm": 105.51,
+      "depth_mm": 114.91,
+      "ap_center_offset_mm": 6.09,
+      "lat_center_offset_mm": 27.51,
+      "perimeter_est_mm": 346.39,
+      "area_est_mm2": 9522.1
     },
     {
       "z_mm": 6.0,
-      "width_mm": 100.96,
-      "depth_mm": 73.19,
-      "ap_center_offset_mm": 26.42,
-      "lat_center_offset_mm": -106.26,
-      "perimeter_est_mm": 275.29,
-      "area_est_mm2": 5803.0
+      "width_mm": 104.7,
+      "depth_mm": 118.39,
+      "ap_center_offset_mm": 5.68,
+      "lat_center_offset_mm": 29.25,
+      "perimeter_est_mm": 350.76,
+      "area_est_mm2": 9735.18
     },
     {
       "z_mm": 8.0,
-      "width_mm": 101.75,
-      "depth_mm": 84.44,
-      "ap_center_offset_mm": 26.03,
-      "lat_center_offset_mm": -99.22,
-      "perimeter_est_mm": 293.1,
-      "area_est_mm2": 6748.08
+      "width_mm": 102.26,
+      "depth_mm": 118.39,
+      "ap_center_offset_mm": 5.28,
+      "lat_center_offset_mm": 29.95,
+      "perimeter_est_mm": 347.07,
+      "area_est_mm2": 9508.78
     },
     {
       "z_mm": 10.0,
-      "width_mm": 100.96,
-      "depth_mm": 104.15,
-      "ap_center_offset_mm": 25.63,
-      "lat_center_offset_mm": -85.15,
-      "perimeter_est_mm": 322.2,
-      "area_est_mm2": 8258.11
+      "width_mm": 102.26,
+      "depth_mm": 117.7,
+      "ap_center_offset_mm": 5.28,
+      "lat_center_offset_mm": 30.29,
+      "perimeter_est_mm": 345.93,
+      "area_est_mm2": 9452.85
     },
     {
       "z_mm": 12.0,
-      "width_mm": 100.96,
-      "depth_mm": 126.67,
-      "ap_center_offset_mm": 25.63,
-      "lat_center_offset_mm": -71.07,
-      "perimeter_est_mm": 358.69,
-      "area_est_mm2": 10043.65
+      "width_mm": 102.26,
+      "depth_mm": 116.3,
+      "ap_center_offset_mm": 5.28,
+      "lat_center_offset_mm": 30.29,
+      "perimeter_est_mm": 343.67,
+      "area_est_mm2": 9340.98
     },
     {
       "z_mm": 14.0,
-      "width_mm": 100.96,
-      "depth_mm": 146.37,
-      "ap_center_offset_mm": 25.63,
-      "lat_center_offset_mm": -57.0,
-      "perimeter_est_mm": 391.78,
-      "area_est_mm2": 11605.99
+      "width_mm": 102.26,
+      "depth_mm": 113.52,
+      "ap_center_offset_mm": 5.28,
+      "lat_center_offset_mm": 30.29,
+      "perimeter_est_mm": 339.18,
+      "area_est_mm2": 9117.25
     },
     {
       "z_mm": 16.0,
-      "width_mm": 101.75,
-      "depth_mm": 143.56,
-      "ap_center_offset_mm": 25.24,
-      "lat_center_offset_mm": -51.37,
-      "perimeter_est_mm": 388.12,
-      "area_est_mm2": 11471.73
+      "width_mm": 102.26,
+      "depth_mm": 111.43,
+      "ap_center_offset_mm": 5.28,
+      "lat_center_offset_mm": 29.95,
+      "perimeter_est_mm": 335.82,
+      "area_est_mm2": 8949.44
     },
     {
       "z_mm": 18.0,
-      "width_mm": 101.75,
-      "depth_mm": 105.56,
-      "ap_center_offset_mm": 25.24,
-      "lat_center_offset_mm": -32.37,
-      "perimeter_est_mm": 325.66,
-      "area_est_mm2": 8435.1
+      "width_mm": 103.07,
+      "depth_mm": 109.34,
+      "ap_center_offset_mm": 4.87,
+      "lat_center_offset_mm": 30.29,
+      "perimeter_est_mm": 333.73,
+      "area_est_mm2": 8851.34
     },
     {
       "z_mm": 20.0,
-      "width_mm": 101.75,
-      "depth_mm": 102.74,
-      "ap_center_offset_mm": 25.24,
-      "lat_center_offset_mm": -32.37,
-      "perimeter_est_mm": 321.21,
-      "area_est_mm2": 8210.16
+      "width_mm": 103.88,
+      "depth_mm": 107.95,
+      "ap_center_offset_mm": 5.28,
+      "lat_center_offset_mm": 30.29,
+      "perimeter_est_mm": 332.77,
+      "area_est_mm2": 8807.39
     },
     {
       "z_mm": 22.0,
-      "width_mm": 100.96,
-      "depth_mm": 99.93,
-      "ap_center_offset_mm": 24.85,
-      "lat_center_offset_mm": -32.37,
-      "perimeter_est_mm": 315.55,
-      "area_est_mm2": 7923.32
+      "width_mm": 103.88,
+      "depth_mm": 105.86,
+      "ap_center_offset_mm": 5.28,
+      "lat_center_offset_mm": 29.95,
+      "perimeter_est_mm": 329.47,
+      "area_est_mm2": 8636.92
     },
     {
       "z_mm": 24.0,
-      "width_mm": 100.96,
-      "depth_mm": 97.11,
-      "ap_center_offset_mm": 24.85,
-      "lat_center_offset_mm": -32.37,
-      "perimeter_est_mm": 311.16,
-      "area_est_mm2": 7700.13
+      "width_mm": 103.07,
+      "depth_mm": 105.16,
+      "ap_center_offset_mm": 4.87,
+      "lat_center_offset_mm": 29.6,
+      "perimeter_est_mm": 327.1,
+      "area_est_mm2": 8513.07
     },
     {
       "z_mm": 26.0,
-      "width_mm": 101.75,
-      "depth_mm": 95.7,
-      "ap_center_offset_mm": 24.45,
-      "lat_center_offset_mm": -33.07,
-      "perimeter_est_mm": 310.23,
-      "area_est_mm2": 7647.82
+      "width_mm": 103.07,
+      "depth_mm": 103.77,
+      "ap_center_offset_mm": 4.87,
+      "lat_center_offset_mm": 28.9,
+      "perimeter_est_mm": 324.9,
+      "area_est_mm2": 8400.31
     },
     {
       "z_mm": 28.0,
-      "width_mm": 101.75,
-      "depth_mm": 95.7,
-      "ap_center_offset_mm": 24.45,
-      "lat_center_offset_mm": -33.07,
-      "perimeter_est_mm": 310.23,
-      "area_est_mm2": 7647.82
+      "width_mm": 103.07,
+      "depth_mm": 103.07,
+      "ap_center_offset_mm": 4.87,
+      "lat_center_offset_mm": 29.25,
+      "perimeter_est_mm": 323.81,
+      "area_est_mm2": 8343.94
     },
     {
       "z_mm": 30.0,
-      "width_mm": 100.96,
-      "depth_mm": 95.7,
-      "ap_center_offset_mm": 24.06,
-      "lat_center_offset_mm": -34.48,
-      "perimeter_est_mm": 308.97,
-      "area_est_mm2": 7588.53
+      "width_mm": 103.07,
+      "depth_mm": 102.38,
+      "ap_center_offset_mm": 4.87,
+      "lat_center_offset_mm": 28.9,
+      "perimeter_est_mm": 322.72,
+      "area_est_mm2": 8287.56
     },
     {
       "z_mm": 32.0,
-      "width_mm": 101.75,
-      "depth_mm": 94.3,
-      "ap_center_offset_mm": 23.66,
-      "lat_center_offset_mm": -35.19,
-      "perimeter_est_mm": 308.05,
-      "area_est_mm2": 7535.35
+      "width_mm": 103.07,
+      "depth_mm": 102.38,
+      "ap_center_offset_mm": 4.87,
+      "lat_center_offset_mm": 28.9,
+      "perimeter_est_mm": 322.72,
+      "area_est_mm2": 8287.56
     },
     {
       "z_mm": 34.0,
-      "width_mm": 101.75,
-      "depth_mm": 94.3,
-      "ap_center_offset_mm": 23.66,
-      "lat_center_offset_mm": -35.19,
-      "perimeter_est_mm": 308.05,
-      "area_est_mm2": 7535.35
+      "width_mm": 102.26,
+      "depth_mm": 100.98,
+      "ap_center_offset_mm": 4.46,
+      "lat_center_offset_mm": 28.9,
+      "perimeter_est_mm": 319.26,
+      "area_est_mm2": 8110.43
     },
     {
       "z_mm": 36.0,
-      "width_mm": 100.96,
-      "depth_mm": 91.48,
-      "ap_center_offset_mm": 23.27,
-      "lat_center_offset_mm": -35.19,
-      "perimeter_est_mm": 302.47,
-      "area_est_mm2": 7253.75
+      "width_mm": 102.26,
+      "depth_mm": 100.98,
+      "ap_center_offset_mm": 4.46,
+      "lat_center_offset_mm": 28.21,
+      "perimeter_est_mm": 319.26,
+      "area_est_mm2": 8110.43
     },
     {
       "z_mm": 38.0,
-      "width_mm": 100.96,
-      "depth_mm": 90.07,
-      "ap_center_offset_mm": 23.27,
-      "lat_center_offset_mm": -35.89,
-      "perimeter_est_mm": 300.32,
-      "area_est_mm2": 7142.15
+      "width_mm": 102.26,
+      "depth_mm": 100.98,
+      "ap_center_offset_mm": 4.46,
+      "lat_center_offset_mm": 28.21,
+      "perimeter_est_mm": 319.26,
+      "area_est_mm2": 8110.43
     },
     {
       "z_mm": 40.0,
-      "width_mm": 100.96,
-      "depth_mm": 85.85,
-      "ap_center_offset_mm": 22.48,
-      "lat_center_offset_mm": -38.0,
-      "perimeter_est_mm": 293.92,
-      "area_est_mm2": 6807.36
+      "width_mm": 101.45,
+      "depth_mm": 100.98,
+      "ap_center_offset_mm": 4.06,
+      "lat_center_offset_mm": 27.51,
+      "perimeter_est_mm": 317.98,
+      "area_est_mm2": 8046.07
     },
     {
       "z_mm": 42.0,
-      "width_mm": 100.96,
-      "depth_mm": 80.22,
-      "ap_center_offset_mm": 22.48,
-      "lat_center_offset_mm": -39.41,
-      "perimeter_est_mm": 285.53,
-      "area_est_mm2": 6360.98
+      "width_mm": 101.45,
+      "depth_mm": 100.98,
+      "ap_center_offset_mm": 4.06,
+      "lat_center_offset_mm": 26.81,
+      "perimeter_est_mm": 317.98,
+      "area_est_mm2": 8046.07
     },
     {
       "z_mm": 44.0,
-      "width_mm": 100.96,
-      "depth_mm": 77.41,
-      "ap_center_offset_mm": 22.48,
-      "lat_center_offset_mm": -39.41,
-      "perimeter_est_mm": 281.4,
-      "area_est_mm2": 6137.79
+      "width_mm": 101.45,
+      "depth_mm": 100.98,
+      "ap_center_offset_mm": 4.06,
+      "lat_center_offset_mm": 26.81,
+      "perimeter_est_mm": 317.98,
+      "area_est_mm2": 8046.07
     },
     {
       "z_mm": 46.0,
-      "width_mm": 100.17,
-      "depth_mm": 76.0,
-      "ap_center_offset_mm": 22.08,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 278.03,
-      "area_est_mm2": 5979.11
+      "width_mm": 100.64,
+      "depth_mm": 100.98,
+      "ap_center_offset_mm": 3.65,
+      "lat_center_offset_mm": 26.81,
+      "perimeter_est_mm": 316.7,
+      "area_est_mm2": 7981.7
     },
     {
       "z_mm": 48.0,
-      "width_mm": 100.96,
-      "depth_mm": 74.59,
-      "ap_center_offset_mm": 21.69,
-      "lat_center_offset_mm": -36.59,
-      "perimeter_est_mm": 277.31,
-      "area_est_mm2": 5914.59
+      "width_mm": 100.64,
+      "depth_mm": 100.29,
+      "ap_center_offset_mm": 3.65,
+      "lat_center_offset_mm": 26.46,
+      "perimeter_est_mm": 315.61,
+      "area_est_mm2": 7926.65
     },
     {
       "z_mm": 50.0,
-      "width_mm": 100.96,
-      "depth_mm": 74.59,
-      "ap_center_offset_mm": 21.69,
-      "lat_center_offset_mm": -35.19,
-      "perimeter_est_mm": 277.31,
-      "area_est_mm2": 5914.59
+      "width_mm": 100.64,
+      "depth_mm": 99.59,
+      "ap_center_offset_mm": 3.65,
+      "lat_center_offset_mm": 26.12,
+      "perimeter_est_mm": 314.52,
+      "area_est_mm2": 7871.6
     },
     {
       "z_mm": 52.0,
-      "width_mm": 100.17,
-      "depth_mm": 78.81,
-      "ap_center_offset_mm": 21.3,
-      "lat_center_offset_mm": -31.67,
-      "perimeter_est_mm": 282.15,
-      "area_est_mm2": 6200.56
+      "width_mm": 100.64,
+      "depth_mm": 99.59,
+      "ap_center_offset_mm": 2.84,
+      "lat_center_offset_mm": 25.42,
+      "perimeter_est_mm": 314.52,
+      "area_est_mm2": 7871.6
     },
     {
       "z_mm": 54.0,
-      "width_mm": 100.17,
-      "depth_mm": 78.81,
-      "ap_center_offset_mm": 21.3,
-      "lat_center_offset_mm": -31.67,
-      "perimeter_est_mm": 282.15,
-      "area_est_mm2": 6200.56
+      "width_mm": 100.64,
+      "depth_mm": 99.59,
+      "ap_center_offset_mm": 2.84,
+      "lat_center_offset_mm": 25.42,
+      "perimeter_est_mm": 314.52,
+      "area_est_mm2": 7871.6
     },
     {
       "z_mm": 56.0,
-      "width_mm": 100.17,
-      "depth_mm": 77.41,
-      "ap_center_offset_mm": 21.3,
-      "lat_center_offset_mm": -30.96,
-      "perimeter_est_mm": 280.08,
-      "area_est_mm2": 6089.83
+      "width_mm": 100.64,
+      "depth_mm": 98.2,
+      "ap_center_offset_mm": 2.84,
+      "lat_center_offset_mm": 25.42,
+      "perimeter_est_mm": 312.34,
+      "area_est_mm2": 7761.51
     },
     {
       "z_mm": 58.0,
-      "width_mm": 99.38,
-      "depth_mm": 76.0,
-      "ap_center_offset_mm": 20.9,
-      "lat_center_offset_mm": -30.26,
-      "perimeter_est_mm": 276.71,
-      "area_est_mm2": 5932.03
+      "width_mm": 100.64,
+      "depth_mm": 98.2,
+      "ap_center_offset_mm": 2.84,
+      "lat_center_offset_mm": 24.72,
+      "perimeter_est_mm": 312.34,
+      "area_est_mm2": 7761.51
     },
     {
       "z_mm": 60.0,
-      "width_mm": 99.38,
-      "depth_mm": 76.0,
-      "ap_center_offset_mm": 20.9,
-      "lat_center_offset_mm": -30.26,
-      "perimeter_est_mm": 276.71,
-      "area_est_mm2": 5932.03
+      "width_mm": 99.83,
+      "depth_mm": 97.5,
+      "ap_center_offset_mm": 2.43,
+      "lat_center_offset_mm": 24.38,
+      "perimeter_est_mm": 309.97,
+      "area_est_mm2": 7644.32
     },
     {
       "z_mm": 62.0,
-      "width_mm": 99.38,
-      "depth_mm": 73.19,
-      "ap_center_offset_mm": 20.9,
-      "lat_center_offset_mm": -30.26,
-      "perimeter_est_mm": 272.63,
-      "area_est_mm2": 5712.33
+      "width_mm": 99.83,
+      "depth_mm": 97.5,
+      "ap_center_offset_mm": 2.43,
+      "lat_center_offset_mm": 23.68,
+      "perimeter_est_mm": 309.97,
+      "area_est_mm2": 7644.32
     },
     {
       "z_mm": 64.0,
-      "width_mm": 100.17,
-      "depth_mm": 68.96,
-      "ap_center_offset_mm": 20.51,
-      "lat_center_offset_mm": -30.96,
-      "perimeter_est_mm": 267.94,
-      "area_est_mm2": 5425.49
+      "width_mm": 99.83,
+      "depth_mm": 98.2,
+      "ap_center_offset_mm": 2.43,
+      "lat_center_offset_mm": 23.33,
+      "perimeter_est_mm": 311.06,
+      "area_est_mm2": 7698.92
     },
     {
       "z_mm": 66.0,
-      "width_mm": 99.38,
-      "depth_mm": 68.96,
-      "ap_center_offset_mm": 20.11,
-      "lat_center_offset_mm": -30.96,
-      "perimeter_est_mm": 266.6,
-      "area_est_mm2": 5382.77
+      "width_mm": 99.01,
+      "depth_mm": 97.5,
+      "ap_center_offset_mm": 2.03,
+      "lat_center_offset_mm": 22.98,
+      "perimeter_est_mm": 308.69,
+      "area_est_mm2": 7582.17
     },
     {
       "z_mm": 68.0,
-      "width_mm": 99.38,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 20.11,
-      "lat_center_offset_mm": -30.26,
-      "perimeter_est_mm": 264.61,
-      "area_est_mm2": 5272.92
+      "width_mm": 99.83,
+      "depth_mm": 97.5,
+      "ap_center_offset_mm": 1.62,
+      "lat_center_offset_mm": 22.98,
+      "perimeter_est_mm": 309.97,
+      "area_est_mm2": 7644.32
     },
     {
       "z_mm": 70.0,
-      "width_mm": 98.59,
-      "depth_mm": 68.96,
-      "ap_center_offset_mm": 19.72,
-      "lat_center_offset_mm": -30.96,
-      "perimeter_est_mm": 265.26,
-      "area_est_mm2": 5340.05
+      "width_mm": 99.83,
+      "depth_mm": 96.8,
+      "ap_center_offset_mm": 1.62,
+      "lat_center_offset_mm": 22.63,
+      "perimeter_est_mm": 308.88,
+      "area_est_mm2": 7589.71
     },
     {
       "z_mm": 72.0,
-      "width_mm": 98.59,
-      "depth_mm": 68.96,
-      "ap_center_offset_mm": 19.72,
-      "lat_center_offset_mm": -29.56,
-      "perimeter_est_mm": 265.26,
-      "area_est_mm2": 5340.05
+      "width_mm": 99.01,
+      "depth_mm": 97.5,
+      "ap_center_offset_mm": 1.22,
+      "lat_center_offset_mm": 22.29,
+      "perimeter_est_mm": 308.69,
+      "area_est_mm2": 7582.17
     },
     {
       "z_mm": 74.0,
-      "width_mm": 97.8,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 19.32,
-      "lat_center_offset_mm": -29.56,
-      "perimeter_est_mm": 259.94,
-      "area_est_mm2": 5081.11
+      "width_mm": 99.01,
+      "depth_mm": 96.8,
+      "ap_center_offset_mm": 1.22,
+      "lat_center_offset_mm": 21.94,
+      "perimeter_est_mm": 307.6,
+      "area_est_mm2": 7528.01
     },
     {
       "z_mm": 76.0,
-      "width_mm": 97.8,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 19.32,
-      "lat_center_offset_mm": -28.15,
-      "perimeter_est_mm": 259.94,
-      "area_est_mm2": 5081.11
+      "width_mm": 99.01,
+      "depth_mm": 95.41,
+      "ap_center_offset_mm": 1.22,
+      "lat_center_offset_mm": 21.94,
+      "perimeter_est_mm": 305.43,
+      "area_est_mm2": 7419.69
     },
     {
       "z_mm": 78.0,
-      "width_mm": 97.8,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 19.32,
-      "lat_center_offset_mm": -28.15,
-      "perimeter_est_mm": 259.94,
-      "area_est_mm2": 5081.11
+      "width_mm": 99.01,
+      "depth_mm": 95.41,
+      "ap_center_offset_mm": 1.22,
+      "lat_center_offset_mm": 21.94,
+      "perimeter_est_mm": 305.43,
+      "area_est_mm2": 7419.69
     },
     {
       "z_mm": 80.0,
-      "width_mm": 97.01,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 18.93,
-      "lat_center_offset_mm": -27.44,
-      "perimeter_est_mm": 260.58,
-      "area_est_mm2": 5147.37
+      "width_mm": 98.2,
+      "depth_mm": 94.71,
+      "ap_center_offset_mm": 0.81,
+      "lat_center_offset_mm": 21.59,
+      "perimeter_est_mm": 303.06,
+      "area_est_mm2": 7305.16
     },
     {
       "z_mm": 82.0,
-      "width_mm": 97.01,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 18.93,
-      "lat_center_offset_mm": -27.44,
-      "perimeter_est_mm": 260.58,
-      "area_est_mm2": 5147.37
+      "width_mm": 98.2,
+      "depth_mm": 94.02,
+      "ap_center_offset_mm": 0.81,
+      "lat_center_offset_mm": 21.24,
+      "perimeter_est_mm": 301.98,
+      "area_est_mm2": 7251.45
     },
     {
       "z_mm": 84.0,
-      "width_mm": 97.8,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 18.54,
-      "lat_center_offset_mm": -27.44,
-      "perimeter_est_mm": 261.92,
-      "area_est_mm2": 5189.22
+      "width_mm": 98.2,
+      "depth_mm": 93.32,
+      "ap_center_offset_mm": 0.81,
+      "lat_center_offset_mm": 20.89,
+      "perimeter_est_mm": 300.89,
+      "area_est_mm2": 7197.73
     },
     {
       "z_mm": 86.0,
-      "width_mm": 97.01,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 18.14,
-      "lat_center_offset_mm": -26.74,
-      "perimeter_est_mm": 258.59,
-      "area_est_mm2": 5040.13
+      "width_mm": 97.39,
+      "depth_mm": 92.63,
+      "ap_center_offset_mm": 0.41,
+      "lat_center_offset_mm": 20.54,
+      "perimeter_est_mm": 298.52,
+      "area_est_mm2": 7084.98
     },
     {
       "z_mm": 88.0,
-      "width_mm": 97.01,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 18.14,
-      "lat_center_offset_mm": -25.33,
-      "perimeter_est_mm": 258.59,
-      "area_est_mm2": 5040.13
+      "width_mm": 97.39,
+      "depth_mm": 92.63,
+      "ap_center_offset_mm": 0.41,
+      "lat_center_offset_mm": 19.85,
+      "perimeter_est_mm": 298.52,
+      "area_est_mm2": 7084.98
     },
     {
       "z_mm": 90.0,
-      "width_mm": 97.01,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 18.14,
-      "lat_center_offset_mm": -26.04,
-      "perimeter_est_mm": 260.58,
-      "area_est_mm2": 5147.37
+      "width_mm": 96.58,
+      "depth_mm": 92.63,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": 19.85,
+      "perimeter_est_mm": 297.23,
+      "area_est_mm2": 7025.94
     },
     {
       "z_mm": 92.0,
-      "width_mm": 96.23,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 17.75,
-      "lat_center_offset_mm": -25.33,
-      "perimeter_est_mm": 257.25,
-      "area_est_mm2": 4999.16
+      "width_mm": 96.58,
+      "depth_mm": 91.93,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": 19.5,
+      "perimeter_est_mm": 296.15,
+      "area_est_mm2": 6973.11
     },
     {
       "z_mm": 94.0,
-      "width_mm": 96.23,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 17.75,
-      "lat_center_offset_mm": -25.33,
-      "perimeter_est_mm": 257.25,
-      "area_est_mm2": 4999.16
+      "width_mm": 96.58,
+      "depth_mm": 91.93,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": 19.5,
+      "perimeter_est_mm": 296.15,
+      "area_est_mm2": 6973.11
     },
     {
       "z_mm": 96.0,
-      "width_mm": 96.23,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 17.75,
-      "lat_center_offset_mm": -25.33,
-      "perimeter_est_mm": 257.25,
-      "area_est_mm2": 4999.16
+      "width_mm": 96.58,
+      "depth_mm": 91.23,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": 19.15,
+      "perimeter_est_mm": 295.07,
+      "area_est_mm2": 6920.28
     },
     {
       "z_mm": 98.0,
-      "width_mm": 95.44,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 17.35,
-      "lat_center_offset_mm": -25.33,
-      "perimeter_est_mm": 255.91,
-      "area_est_mm2": 4958.18
+      "width_mm": 95.77,
+      "depth_mm": 91.23,
+      "ap_center_offset_mm": -0.41,
+      "lat_center_offset_mm": 19.15,
+      "perimeter_est_mm": 293.78,
+      "area_est_mm2": 6862.13
     },
     {
       "z_mm": 100.0,
-      "width_mm": 95.44,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 17.35,
-      "lat_center_offset_mm": -24.63,
-      "perimeter_est_mm": 257.9,
-      "area_est_mm2": 5063.67
+      "width_mm": 94.96,
+      "depth_mm": 90.54,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": 18.8,
+      "perimeter_est_mm": 291.41,
+      "area_est_mm2": 6752.04
     },
     {
       "z_mm": 102.0,
-      "width_mm": 94.65,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 16.96,
-      "lat_center_offset_mm": -25.33,
-      "perimeter_est_mm": 254.57,
-      "area_est_mm2": 4917.2
+      "width_mm": 94.96,
+      "depth_mm": 91.23,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": 18.46,
+      "perimeter_est_mm": 292.49,
+      "area_est_mm2": 6803.98
     },
     {
       "z_mm": 104.0,
-      "width_mm": 94.65,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 16.96,
-      "lat_center_offset_mm": -23.93,
-      "perimeter_est_mm": 254.57,
-      "area_est_mm2": 4917.2
+      "width_mm": 94.96,
+      "depth_mm": 90.54,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": 18.11,
+      "perimeter_est_mm": 291.41,
+      "area_est_mm2": 6752.04
     },
     {
       "z_mm": 106.0,
-      "width_mm": 93.86,
-      "depth_mm": 64.74,
-      "ap_center_offset_mm": 16.56,
-      "lat_center_offset_mm": -23.22,
-      "perimeter_est_mm": 251.23,
-      "area_est_mm2": 4772.48
+      "width_mm": 94.14,
+      "depth_mm": 89.84,
+      "ap_center_offset_mm": -0.41,
+      "lat_center_offset_mm": 17.76,
+      "perimeter_est_mm": 289.04,
+      "area_est_mm2": 6642.83
     },
     {
       "z_mm": 108.0,
-      "width_mm": 93.86,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 16.56,
-      "lat_center_offset_mm": -23.22,
-      "perimeter_est_mm": 255.24,
-      "area_est_mm2": 4979.98
+      "width_mm": 94.14,
+      "depth_mm": 88.45,
+      "ap_center_offset_mm": -0.41,
+      "lat_center_offset_mm": 17.06,
+      "perimeter_est_mm": 286.88,
+      "area_est_mm2": 6539.84
     },
     {
       "z_mm": 110.0,
-      "width_mm": 93.86,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 16.56,
-      "lat_center_offset_mm": -23.22,
-      "perimeter_est_mm": 255.24,
-      "area_est_mm2": 4979.98
+      "width_mm": 93.33,
+      "depth_mm": 87.75,
+      "ap_center_offset_mm": -0.81,
+      "lat_center_offset_mm": 16.71,
+      "perimeter_est_mm": 284.51,
+      "area_est_mm2": 6432.41
     },
     {
       "z_mm": 112.0,
-      "width_mm": 93.86,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 16.56,
-      "lat_center_offset_mm": -22.52,
-      "perimeter_est_mm": 253.23,
-      "area_est_mm2": 4876.23
+      "width_mm": 93.33,
+      "depth_mm": 87.75,
+      "ap_center_offset_mm": -0.81,
+      "lat_center_offset_mm": 16.71,
+      "perimeter_est_mm": 284.51,
+      "area_est_mm2": 6432.41
     },
     {
       "z_mm": 114.0,
-      "width_mm": 93.07,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 16.17,
-      "lat_center_offset_mm": -21.11,
-      "perimeter_est_mm": 251.89,
-      "area_est_mm2": 4835.25
+      "width_mm": 93.33,
+      "depth_mm": 86.36,
+      "ap_center_offset_mm": -0.81,
+      "lat_center_offset_mm": 16.02,
+      "perimeter_est_mm": 282.36,
+      "area_est_mm2": 6330.31
     },
     {
       "z_mm": 116.0,
-      "width_mm": 93.07,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 16.17,
-      "lat_center_offset_mm": -20.41,
-      "perimeter_est_mm": 253.9,
-      "area_est_mm2": 4938.13
+      "width_mm": 92.52,
+      "depth_mm": 84.96,
+      "ap_center_offset_mm": -1.22,
+      "lat_center_offset_mm": 14.63,
+      "perimeter_est_mm": 278.92,
+      "area_est_mm2": 6174.05
     },
     {
       "z_mm": 118.0,
-      "width_mm": 93.07,
-      "depth_mm": 68.96,
-      "ap_center_offset_mm": 16.17,
-      "lat_center_offset_mm": -19.7,
-      "perimeter_est_mm": 255.93,
-      "area_est_mm2": 5041.01
+      "width_mm": 92.52,
+      "depth_mm": 84.27,
+      "ap_center_offset_mm": -1.22,
+      "lat_center_offset_mm": 14.28,
+      "perimeter_est_mm": 277.85,
+      "area_est_mm2": 6123.44
     },
     {
       "z_mm": 120.0,
-      "width_mm": 93.07,
-      "depth_mm": 68.96,
-      "ap_center_offset_mm": 16.17,
-      "lat_center_offset_mm": -19.7,
-      "perimeter_est_mm": 255.93,
-      "area_est_mm2": 5041.01
+      "width_mm": 92.52,
+      "depth_mm": 84.27,
+      "ap_center_offset_mm": -1.22,
+      "lat_center_offset_mm": 14.28,
+      "perimeter_est_mm": 277.85,
+      "area_est_mm2": 6123.44
     },
     {
       "z_mm": 122.0,
-      "width_mm": 93.07,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 16.17,
-      "lat_center_offset_mm": -20.41,
-      "perimeter_est_mm": 253.9,
-      "area_est_mm2": 4938.13
+      "width_mm": 90.9,
+      "depth_mm": 83.57,
+      "ap_center_offset_mm": -1.22,
+      "lat_center_offset_mm": 13.93,
+      "perimeter_est_mm": 274.18,
+      "area_est_mm2": 5966.3
     },
     {
       "z_mm": 124.0,
-      "width_mm": 92.28,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 15.77,
-      "lat_center_offset_mm": -20.41,
-      "perimeter_est_mm": 252.58,
-      "area_est_mm2": 4896.28
+      "width_mm": 90.9,
+      "depth_mm": 83.57,
+      "ap_center_offset_mm": -1.22,
+      "lat_center_offset_mm": 13.93,
+      "perimeter_est_mm": 274.18,
+      "area_est_mm2": 5966.3
     },
     {
       "z_mm": 126.0,
-      "width_mm": 92.28,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 15.77,
-      "lat_center_offset_mm": -20.41,
-      "perimeter_est_mm": 252.58,
-      "area_est_mm2": 4896.28
+      "width_mm": 90.09,
+      "depth_mm": 82.88,
+      "ap_center_offset_mm": -1.62,
+      "lat_center_offset_mm": 13.58,
+      "perimeter_est_mm": 271.81,
+      "area_est_mm2": 5863.75
     },
     {
       "z_mm": 128.0,
-      "width_mm": 92.28,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 15.77,
-      "lat_center_offset_mm": -20.41,
-      "perimeter_est_mm": 252.58,
-      "area_est_mm2": 4896.28
+      "width_mm": 90.09,
+      "depth_mm": 82.18,
+      "ap_center_offset_mm": -1.62,
+      "lat_center_offset_mm": 13.23,
+      "perimeter_est_mm": 270.74,
+      "area_est_mm2": 5814.48
     },
     {
       "z_mm": 130.0,
-      "width_mm": 91.49,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 15.38,
-      "lat_center_offset_mm": -21.11,
-      "perimeter_est_mm": 249.22,
-      "area_est_mm2": 4753.3
+      "width_mm": 90.09,
+      "depth_mm": 81.48,
+      "ap_center_offset_mm": -1.62,
+      "lat_center_offset_mm": 12.88,
+      "perimeter_est_mm": 269.67,
+      "area_est_mm2": 5765.2
     },
     {
       "z_mm": 132.0,
-      "width_mm": 91.49,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 15.38,
-      "lat_center_offset_mm": -19.7,
-      "perimeter_est_mm": 249.22,
-      "area_est_mm2": 4753.3
+      "width_mm": 89.28,
+      "depth_mm": 81.48,
+      "ap_center_offset_mm": -2.03,
+      "lat_center_offset_mm": 12.88,
+      "perimeter_est_mm": 268.36,
+      "area_est_mm2": 5713.26
     },
     {
       "z_mm": 134.0,
-      "width_mm": 91.49,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 15.38,
-      "lat_center_offset_mm": -19.7,
-      "perimeter_est_mm": 249.22,
-      "area_est_mm2": 4753.3
+      "width_mm": 89.28,
+      "depth_mm": 81.48,
+      "ap_center_offset_mm": -2.03,
+      "lat_center_offset_mm": 12.88,
+      "perimeter_est_mm": 268.36,
+      "area_est_mm2": 5713.26
     },
     {
       "z_mm": 136.0,
-      "width_mm": 90.7,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 14.99,
-      "lat_center_offset_mm": -19.7,
-      "perimeter_est_mm": 247.9,
-      "area_est_mm2": 4712.32
+      "width_mm": 88.46,
+      "depth_mm": 81.48,
+      "ap_center_offset_mm": -1.62,
+      "lat_center_offset_mm": 12.88,
+      "perimeter_est_mm": 267.06,
+      "area_est_mm2": 5661.32
     },
     {
       "z_mm": 138.0,
-      "width_mm": 89.92,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": 15.38,
-      "lat_center_offset_mm": -19.0,
-      "perimeter_est_mm": 248.6,
-      "area_est_mm2": 4770.73
+      "width_mm": 87.65,
+      "depth_mm": 80.09,
+      "ap_center_offset_mm": -2.03,
+      "lat_center_offset_mm": 12.19,
+      "perimeter_est_mm": 263.62,
+      "area_est_mm2": 5513.5
     },
     {
       "z_mm": 140.0,
-      "width_mm": 89.13,
-      "depth_mm": 64.74,
-      "ap_center_offset_mm": 14.99,
-      "lat_center_offset_mm": -19.0,
-      "perimeter_est_mm": 243.21,
-      "area_est_mm2": 4531.85
+      "width_mm": 87.65,
+      "depth_mm": 79.39,
+      "ap_center_offset_mm": -2.03,
+      "lat_center_offset_mm": 11.84,
+      "perimeter_est_mm": 262.55,
+      "area_est_mm2": 5465.55
     },
     {
       "z_mm": 142.0,
-      "width_mm": 89.13,
-      "depth_mm": 64.74,
-      "ap_center_offset_mm": 14.99,
-      "lat_center_offset_mm": -19.0,
-      "perimeter_est_mm": 243.21,
-      "area_est_mm2": 4531.85
+      "width_mm": 86.84,
+      "depth_mm": 79.39,
+      "ap_center_offset_mm": -2.43,
+      "lat_center_offset_mm": 11.84,
+      "perimeter_est_mm": 261.25,
+      "area_est_mm2": 5414.95
     },
     {
       "z_mm": 144.0,
-      "width_mm": 88.34,
-      "depth_mm": 63.33,
-      "ap_center_offset_mm": 14.59,
-      "lat_center_offset_mm": -18.3,
-      "perimeter_est_mm": 239.87,
-      "area_est_mm2": 4394.1
+      "width_mm": 86.84,
+      "depth_mm": 78.0,
+      "ap_center_offset_mm": -2.43,
+      "lat_center_offset_mm": 11.84,
+      "perimeter_est_mm": 259.12,
+      "area_est_mm2": 5319.95
     },
     {
       "z_mm": 146.0,
-      "width_mm": 87.55,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 14.2,
-      "lat_center_offset_mm": -18.3,
-      "perimeter_est_mm": 242.6,
-      "area_est_mm2": 4548.41
+      "width_mm": 86.84,
+      "depth_mm": 77.3,
+      "ap_center_offset_mm": -2.43,
+      "lat_center_offset_mm": 11.49,
+      "perimeter_est_mm": 258.05,
+      "area_est_mm2": 5272.45
     },
     {
       "z_mm": 148.0,
-      "width_mm": 87.55,
-      "depth_mm": 64.74,
-      "ap_center_offset_mm": 14.2,
-      "lat_center_offset_mm": -17.59,
-      "perimeter_est_mm": 240.56,
-      "area_est_mm2": 4451.64
+      "width_mm": 86.03,
+      "depth_mm": 77.3,
+      "ap_center_offset_mm": -2.84,
+      "lat_center_offset_mm": 11.49,
+      "perimeter_est_mm": 256.75,
+      "area_est_mm2": 5223.17
     },
     {
       "z_mm": 150.0,
-      "width_mm": 86.76,
-      "depth_mm": 63.33,
-      "ap_center_offset_mm": 13.8,
-      "lat_center_offset_mm": -18.3,
-      "perimeter_est_mm": 237.2,
-      "area_est_mm2": 4315.63
+      "width_mm": 85.22,
+      "depth_mm": 76.61,
+      "ap_center_offset_mm": -2.43,
+      "lat_center_offset_mm": 11.14,
+      "perimeter_est_mm": 254.37,
+      "area_est_mm2": 5127.29
     },
     {
       "z_mm": 152.0,
-      "width_mm": 86.76,
-      "depth_mm": 63.33,
-      "ap_center_offset_mm": 13.8,
-      "lat_center_offset_mm": -16.89,
-      "perimeter_est_mm": 237.2,
-      "area_est_mm2": 4315.63
+      "width_mm": 85.22,
+      "depth_mm": 75.91,
+      "ap_center_offset_mm": -2.43,
+      "lat_center_offset_mm": 10.79,
+      "perimeter_est_mm": 253.31,
+      "area_est_mm2": 5080.67
     },
     {
       "z_mm": 154.0,
-      "width_mm": 85.97,
-      "depth_mm": 63.33,
-      "ap_center_offset_mm": 13.41,
-      "lat_center_offset_mm": -16.89,
-      "perimeter_est_mm": 235.88,
-      "area_est_mm2": 4276.4
+      "width_mm": 84.41,
+      "depth_mm": 74.52,
+      "ap_center_offset_mm": -2.84,
+      "lat_center_offset_mm": 10.79,
+      "perimeter_est_mm": 249.88,
+      "area_est_mm2": 4939.95
     },
     {
       "z_mm": 156.0,
-      "width_mm": 85.97,
-      "depth_mm": 64.74,
-      "ap_center_offset_mm": 13.41,
-      "lat_center_offset_mm": -16.19,
-      "perimeter_est_mm": 237.91,
-      "area_est_mm2": 4371.43
+      "width_mm": 84.41,
+      "depth_mm": 74.52,
+      "ap_center_offset_mm": -2.84,
+      "lat_center_offset_mm": 10.79,
+      "perimeter_est_mm": 249.88,
+      "area_est_mm2": 4939.95
     },
     {
       "z_mm": 158.0,
-      "width_mm": 84.39,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 13.41,
-      "lat_center_offset_mm": -15.48,
-      "perimeter_est_mm": 237.34,
-      "area_est_mm2": 4384.51
+      "width_mm": 83.59,
+      "depth_mm": 73.82,
+      "ap_center_offset_mm": -3.25,
+      "lat_center_offset_mm": 10.45,
+      "perimeter_est_mm": 247.51,
+      "area_est_mm2": 4846.73
     },
     {
       "z_mm": 160.0,
-      "width_mm": 84.39,
-      "depth_mm": 64.74,
-      "ap_center_offset_mm": 13.41,
-      "lat_center_offset_mm": -16.19,
-      "perimeter_est_mm": 235.28,
-      "area_est_mm2": 4291.22
+      "width_mm": 82.78,
+      "depth_mm": 73.82,
+      "ap_center_offset_mm": -2.84,
+      "lat_center_offset_mm": 10.45,
+      "perimeter_est_mm": 246.19,
+      "area_est_mm2": 4799.67
     },
     {
       "z_mm": 162.0,
-      "width_mm": 84.39,
-      "depth_mm": 63.33,
-      "ap_center_offset_mm": 13.41,
-      "lat_center_offset_mm": -15.48,
-      "perimeter_est_mm": 233.23,
-      "area_est_mm2": 4197.93
+      "width_mm": 81.97,
+      "depth_mm": 73.13,
+      "ap_center_offset_mm": -3.25,
+      "lat_center_offset_mm": 10.79,
+      "perimeter_est_mm": 243.82,
+      "area_est_mm2": 4707.78
     },
     {
       "z_mm": 164.0,
-      "width_mm": 83.61,
-      "depth_mm": 64.74,
-      "ap_center_offset_mm": 13.01,
-      "lat_center_offset_mm": -14.78,
-      "perimeter_est_mm": 233.96,
-      "area_est_mm2": 4251.11
+      "width_mm": 81.97,
+      "depth_mm": 72.43,
+      "ap_center_offset_mm": -3.25,
+      "lat_center_offset_mm": 10.45,
+      "perimeter_est_mm": 242.76,
+      "area_est_mm2": 4662.94
     },
     {
       "z_mm": 166.0,
-      "width_mm": 83.61,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": 13.01,
-      "lat_center_offset_mm": -15.48,
-      "perimeter_est_mm": 236.03,
-      "area_est_mm2": 4343.53
+      "width_mm": 81.97,
+      "depth_mm": 72.43,
+      "ap_center_offset_mm": -3.25,
+      "lat_center_offset_mm": 10.45,
+      "perimeter_est_mm": 242.76,
+      "area_est_mm2": 4662.94
     },
     {
       "z_mm": 168.0,
-      "width_mm": 82.82,
-      "depth_mm": 64.74,
-      "ap_center_offset_mm": 12.62,
-      "lat_center_offset_mm": -14.78,
-      "perimeter_est_mm": 232.65,
-      "area_est_mm2": 4211.01
+      "width_mm": 81.97,
+      "depth_mm": 72.43,
+      "ap_center_offset_mm": -3.25,
+      "lat_center_offset_mm": 10.45,
+      "perimeter_est_mm": 242.76,
+      "area_est_mm2": 4662.94
     },
     {
       "z_mm": 170.0,
-      "width_mm": 82.82,
-      "depth_mm": 64.74,
-      "ap_center_offset_mm": 12.62,
-      "lat_center_offset_mm": -14.78,
-      "perimeter_est_mm": 232.65,
-      "area_est_mm2": 4211.01
+      "width_mm": 81.16,
+      "depth_mm": 72.43,
+      "ap_center_offset_mm": -3.65,
+      "lat_center_offset_mm": 10.45,
+      "perimeter_est_mm": 241.45,
+      "area_est_mm2": 4616.78
     },
     {
       "z_mm": 172.0,
-      "width_mm": 82.03,
-      "depth_mm": 61.93,
-      "ap_center_offset_mm": 12.23,
-      "lat_center_offset_mm": -14.78,
-      "perimeter_est_mm": 227.23,
-      "area_est_mm2": 3989.56
+      "width_mm": 80.35,
+      "depth_mm": 71.73,
+      "ap_center_offset_mm": -3.25,
+      "lat_center_offset_mm": 10.1,
+      "perimeter_est_mm": 239.08,
+      "area_est_mm2": 4526.66
     },
     {
       "z_mm": 174.0,
-      "width_mm": 81.24,
-      "depth_mm": 61.93,
-      "ap_center_offset_mm": 11.83,
-      "lat_center_offset_mm": -14.78,
-      "perimeter_est_mm": 225.91,
-      "area_est_mm2": 3951.2
+      "width_mm": 79.54,
+      "depth_mm": 71.73,
+      "ap_center_offset_mm": -3.65,
+      "lat_center_offset_mm": 10.1,
+      "perimeter_est_mm": 237.77,
+      "area_est_mm2": 4480.94
     },
     {
       "z_mm": 176.0,
-      "width_mm": 80.45,
-      "depth_mm": 63.33,
-      "ap_center_offset_mm": 11.44,
-      "lat_center_offset_mm": -15.48,
-      "perimeter_est_mm": 226.66,
-      "area_est_mm2": 4001.77
+      "width_mm": 79.54,
+      "depth_mm": 71.73,
+      "ap_center_offset_mm": -3.65,
+      "lat_center_offset_mm": 10.1,
+      "perimeter_est_mm": 237.77,
+      "area_est_mm2": 4480.94
     },
     {
       "z_mm": 178.0,
-      "width_mm": 80.45,
-      "depth_mm": 60.52,
-      "ap_center_offset_mm": 11.44,
-      "lat_center_offset_mm": -15.48,
-      "perimeter_est_mm": 222.54,
-      "area_est_mm2": 3823.91
+      "width_mm": 79.54,
+      "depth_mm": 71.04,
+      "ap_center_offset_mm": -3.65,
+      "lat_center_offset_mm": 9.75,
+      "perimeter_est_mm": 236.71,
+      "area_est_mm2": 4437.43
     },
     {
       "z_mm": 180.0,
-      "width_mm": 80.45,
-      "depth_mm": 60.52,
-      "ap_center_offset_mm": 11.44,
-      "lat_center_offset_mm": -15.48,
-      "perimeter_est_mm": 222.54,
-      "area_est_mm2": 3823.91
+      "width_mm": 78.72,
+      "depth_mm": 71.04,
+      "ap_center_offset_mm": -4.06,
+      "lat_center_offset_mm": 9.75,
+      "perimeter_est_mm": 235.4,
+      "area_est_mm2": 4392.15
     },
     {
       "z_mm": 182.0,
-      "width_mm": 79.66,
-      "depth_mm": 59.11,
-      "ap_center_offset_mm": 11.04,
-      "lat_center_offset_mm": -14.78,
-      "perimeter_est_mm": 219.18,
-      "area_est_mm2": 3698.36
+      "width_mm": 78.72,
+      "depth_mm": 70.34,
+      "ap_center_offset_mm": -4.06,
+      "lat_center_offset_mm": 9.4,
+      "perimeter_est_mm": 234.33,
+      "area_est_mm2": 4349.09
     },
     {
       "z_mm": 184.0,
-      "width_mm": 78.08,
-      "depth_mm": 59.11,
-      "ap_center_offset_mm": 11.04,
-      "lat_center_offset_mm": -14.78,
-      "perimeter_est_mm": 216.54,
-      "area_est_mm2": 3625.13
+      "width_mm": 78.72,
+      "depth_mm": 69.64,
+      "ap_center_offset_mm": -4.06,
+      "lat_center_offset_mm": 9.75,
+      "perimeter_est_mm": 233.27,
+      "area_est_mm2": 4306.03
     },
     {
       "z_mm": 186.0,
-      "width_mm": 77.3,
-      "depth_mm": 60.52,
-      "ap_center_offset_mm": 10.65,
-      "lat_center_offset_mm": -14.07,
-      "perimeter_est_mm": 217.28,
-      "area_est_mm2": 3673.95
+      "width_mm": 77.1,
+      "depth_mm": 68.95,
+      "ap_center_offset_mm": -4.06,
+      "lat_center_offset_mm": 9.4,
+      "perimeter_est_mm": 229.59,
+      "area_est_mm2": 4175.08
     },
     {
       "z_mm": 188.0,
-      "width_mm": 77.3,
-      "depth_mm": 57.7,
-      "ap_center_offset_mm": 10.65,
-      "lat_center_offset_mm": -14.07,
-      "perimeter_est_mm": 213.17,
-      "area_est_mm2": 3503.07
+      "width_mm": 77.1,
+      "depth_mm": 68.25,
+      "ap_center_offset_mm": -4.06,
+      "lat_center_offset_mm": 9.05,
+      "perimeter_est_mm": 228.53,
+      "area_est_mm2": 4132.9
     },
     {
       "z_mm": 190.0,
-      "width_mm": 76.51,
-      "depth_mm": 57.7,
-      "ap_center_offset_mm": 10.25,
-      "lat_center_offset_mm": -14.07,
-      "perimeter_est_mm": 211.85,
-      "area_est_mm2": 3467.33
+      "width_mm": 77.1,
+      "depth_mm": 67.55,
+      "ap_center_offset_mm": -4.06,
+      "lat_center_offset_mm": 9.4,
+      "perimeter_est_mm": 227.47,
+      "area_est_mm2": 4090.73
     },
     {
       "z_mm": 192.0,
-      "width_mm": 75.72,
-      "depth_mm": 57.7,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -14.07,
-      "perimeter_est_mm": 210.53,
-      "area_est_mm2": 3431.58
+      "width_mm": 76.29,
+      "depth_mm": 66.86,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": 9.05,
+      "perimeter_est_mm": 225.1,
+      "area_est_mm2": 4005.94
     },
     {
       "z_mm": 194.0,
-      "width_mm": 74.14,
-      "depth_mm": 56.3,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -13.37,
-      "perimeter_est_mm": 205.85,
-      "area_est_mm2": 3278.14
+      "width_mm": 76.29,
+      "depth_mm": 66.86,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": 9.05,
+      "perimeter_est_mm": 225.1,
+      "area_est_mm2": 4005.94
     },
     {
       "z_mm": 196.0,
-      "width_mm": 74.14,
-      "depth_mm": 57.7,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -14.07,
-      "perimeter_est_mm": 207.91,
-      "area_est_mm2": 3360.09
+      "width_mm": 76.29,
+      "depth_mm": 66.86,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": 9.05,
+      "perimeter_est_mm": 225.1,
+      "area_est_mm2": 4005.94
     },
     {
       "z_mm": 198.0,
-      "width_mm": 73.35,
-      "depth_mm": 56.3,
-      "ap_center_offset_mm": 10.25,
-      "lat_center_offset_mm": -13.37,
-      "perimeter_est_mm": 204.53,
-      "area_est_mm2": 3243.26
+      "width_mm": 74.67,
+      "depth_mm": 66.16,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": 8.71,
+      "perimeter_est_mm": 221.41,
+      "area_est_mm2": 3879.87
     },
     {
       "z_mm": 200.0,
-      "width_mm": 72.56,
-      "depth_mm": 56.3,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -13.37,
-      "perimeter_est_mm": 203.22,
-      "area_est_mm2": 3208.39
+      "width_mm": 74.67,
+      "depth_mm": 64.07,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": 8.36,
+      "perimeter_est_mm": 218.25,
+      "area_est_mm2": 3757.35
     },
     {
       "z_mm": 202.0,
-      "width_mm": 71.77,
-      "depth_mm": 56.3,
-      "ap_center_offset_mm": 9.46,
-      "lat_center_offset_mm": -13.37,
-      "perimeter_est_mm": 201.91,
-      "area_est_mm2": 3173.51
+      "width_mm": 74.67,
+      "depth_mm": 62.68,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": 8.36,
+      "perimeter_est_mm": 216.15,
+      "area_est_mm2": 3675.66
     },
     {
       "z_mm": 204.0,
-      "width_mm": 70.99,
-      "depth_mm": 54.89,
-      "ap_center_offset_mm": 9.07,
-      "lat_center_offset_mm": -12.67,
-      "perimeter_est_mm": 198.53,
-      "area_est_mm2": 3060.17
+      "width_mm": 74.67,
+      "depth_mm": 61.98,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": 8.01,
+      "perimeter_est_mm": 215.11,
+      "area_est_mm2": 3634.82
     },
     {
       "z_mm": 206.0,
-      "width_mm": 70.99,
-      "depth_mm": 54.89,
-      "ap_center_offset_mm": 9.07,
-      "lat_center_offset_mm": -12.67,
-      "perimeter_est_mm": 198.53,
-      "area_est_mm2": 3060.17
+      "width_mm": 74.67,
+      "depth_mm": 61.98,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": 8.01,
+      "perimeter_est_mm": 215.11,
+      "area_est_mm2": 3634.82
     },
     {
       "z_mm": 208.0,
-      "width_mm": 70.2,
-      "depth_mm": 54.89,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -12.67,
-      "perimeter_est_mm": 197.22,
-      "area_est_mm2": 3026.17
+      "width_mm": 73.86,
+      "depth_mm": 61.29,
+      "ap_center_offset_mm": -4.87,
+      "lat_center_offset_mm": 7.66,
+      "perimeter_est_mm": 212.74,
+      "area_est_mm2": 3554.92
     },
     {
       "z_mm": 210.0,
-      "width_mm": 69.41,
-      "depth_mm": 53.48,
-      "ap_center_offset_mm": 9.07,
-      "lat_center_offset_mm": -11.96,
-      "perimeter_est_mm": 193.85,
-      "area_est_mm2": 2915.45
+      "width_mm": 73.04,
+      "depth_mm": 61.29,
+      "ap_center_offset_mm": -5.28,
+      "lat_center_offset_mm": 7.66,
+      "perimeter_est_mm": 211.41,
+      "area_est_mm2": 3515.85
     },
     {
       "z_mm": 212.0,
-      "width_mm": 68.62,
-      "depth_mm": 53.48,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -11.96,
-      "perimeter_est_mm": 192.53,
-      "area_est_mm2": 2882.32
+      "width_mm": 72.23,
+      "depth_mm": 60.59,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 7.31,
+      "perimeter_est_mm": 209.04,
+      "area_est_mm2": 3437.28
     },
     {
       "z_mm": 214.0,
-      "width_mm": 67.83,
-      "depth_mm": 54.89,
-      "ap_center_offset_mm": 8.28,
-      "lat_center_offset_mm": -12.67,
-      "perimeter_est_mm": 193.3,
-      "area_est_mm2": 2924.17
+      "width_mm": 72.23,
+      "depth_mm": 59.89,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 7.66,
+      "perimeter_est_mm": 207.99,
+      "area_est_mm2": 3397.77
     },
     {
       "z_mm": 216.0,
-      "width_mm": 67.04,
-      "depth_mm": 54.89,
-      "ap_center_offset_mm": 7.89,
-      "lat_center_offset_mm": -11.26,
-      "perimeter_est_mm": 192.0,
-      "area_est_mm2": 2890.16
+      "width_mm": 71.42,
+      "depth_mm": 59.2,
+      "ap_center_offset_mm": -6.09,
+      "lat_center_offset_mm": 7.31,
+      "perimeter_est_mm": 205.62,
+      "area_est_mm2": 3320.53
     },
     {
       "z_mm": 218.0,
-      "width_mm": 66.25,
-      "depth_mm": 52.07,
-      "ap_center_offset_mm": 7.49,
-      "lat_center_offset_mm": -11.26,
-      "perimeter_est_mm": 186.54,
-      "area_est_mm2": 2709.69
+      "width_mm": 71.42,
+      "depth_mm": 58.5,
+      "ap_center_offset_mm": -6.09,
+      "lat_center_offset_mm": 6.96,
+      "perimeter_est_mm": 204.58,
+      "area_est_mm2": 3281.46
     },
     {
       "z_mm": 220.0,
-      "width_mm": 65.46,
-      "depth_mm": 52.07,
-      "ap_center_offset_mm": 7.1,
-      "lat_center_offset_mm": -11.26,
-      "perimeter_est_mm": 185.23,
-      "area_est_mm2": 2677.43
+      "width_mm": 71.42,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": -6.09,
+      "lat_center_offset_mm": 7.31,
+      "perimeter_est_mm": 203.55,
+      "area_est_mm2": 3242.4
     },
     {
       "z_mm": 222.0,
-      "width_mm": 64.68,
-      "depth_mm": 52.07,
-      "ap_center_offset_mm": 6.7,
-      "lat_center_offset_mm": -11.26,
-      "perimeter_est_mm": 183.93,
-      "area_est_mm2": 2645.18
+      "width_mm": 70.61,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 7.66,
+      "perimeter_est_mm": 201.18,
+      "area_est_mm2": 3166.93
     },
     {
       "z_mm": 224.0,
-      "width_mm": 64.68,
-      "depth_mm": 52.07,
-      "ap_center_offset_mm": 6.7,
-      "lat_center_offset_mm": -11.26,
-      "perimeter_est_mm": 183.93,
-      "area_est_mm2": 2645.18
+      "width_mm": 70.61,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 8.01,
+      "perimeter_est_mm": 202.21,
+      "area_est_mm2": 3205.55
     },
     {
       "z_mm": 226.0,
-      "width_mm": 63.89,
-      "depth_mm": 50.67,
-      "ap_center_offset_mm": 6.31,
-      "lat_center_offset_mm": -11.96,
-      "perimeter_est_mm": 180.54,
-      "area_est_mm2": 2542.3
+      "width_mm": 70.61,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 8.01,
+      "perimeter_est_mm": 202.21,
+      "area_est_mm2": 3205.55
     },
     {
       "z_mm": 228.0,
-      "width_mm": 63.1,
-      "depth_mm": 49.26,
-      "ap_center_offset_mm": 5.92,
-      "lat_center_offset_mm": -11.26,
-      "perimeter_est_mm": 177.16,
-      "area_est_mm2": 2441.16
+      "width_mm": 70.61,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 8.36,
+      "perimeter_est_mm": 201.18,
+      "area_est_mm2": 3166.93
     },
     {
       "z_mm": 230.0,
-      "width_mm": 62.31,
-      "depth_mm": 49.26,
-      "ap_center_offset_mm": 5.52,
-      "lat_center_offset_mm": -9.85,
-      "perimeter_est_mm": 175.85,
-      "area_est_mm2": 2410.65
+      "width_mm": 70.61,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 8.36,
+      "perimeter_est_mm": 201.18,
+      "area_est_mm2": 3166.93
     },
     {
       "z_mm": 232.0,
-      "width_mm": 61.52,
-      "depth_mm": 49.26,
-      "ap_center_offset_mm": 5.13,
-      "lat_center_offset_mm": -9.85,
-      "perimeter_est_mm": 174.55,
-      "area_est_mm2": 2380.14
+      "width_mm": 70.61,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 8.36,
+      "perimeter_est_mm": 201.18,
+      "area_est_mm2": 3166.93
     },
     {
       "z_mm": 234.0,
-      "width_mm": 61.52,
-      "depth_mm": 50.67,
-      "ap_center_offset_mm": 5.13,
-      "lat_center_offset_mm": -10.56,
-      "perimeter_est_mm": 176.64,
-      "area_est_mm2": 2448.14
+      "width_mm": 70.61,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 8.36,
+      "perimeter_est_mm": 201.18,
+      "area_est_mm2": 3166.93
     },
     {
       "z_mm": 236.0,
-      "width_mm": 60.73,
-      "depth_mm": 47.85,
-      "ap_center_offset_mm": 4.73,
-      "lat_center_offset_mm": -10.56,
-      "perimeter_est_mm": 171.16,
-      "area_est_mm2": 2282.49
+      "width_mm": 69.8,
+      "depth_mm": 56.41,
+      "ap_center_offset_mm": -6.09,
+      "lat_center_offset_mm": 8.01,
+      "perimeter_est_mm": 198.8,
+      "area_est_mm2": 3092.35
     },
     {
       "z_mm": 238.0,
-      "width_mm": 59.94,
-      "depth_mm": 49.26,
-      "ap_center_offset_mm": 4.34,
-      "lat_center_offset_mm": -9.85,
-      "perimeter_est_mm": 171.95,
-      "area_est_mm2": 2319.11
+      "width_mm": 69.8,
+      "depth_mm": 56.41,
+      "ap_center_offset_mm": -6.09,
+      "lat_center_offset_mm": 8.01,
+      "perimeter_est_mm": 198.8,
+      "area_est_mm2": 3092.35
     },
     {
       "z_mm": 240.0,
-      "width_mm": 59.94,
-      "depth_mm": 47.85,
-      "ap_center_offset_mm": 4.34,
-      "lat_center_offset_mm": -9.15,
-      "perimeter_est_mm": 169.86,
-      "area_est_mm2": 2252.85
+      "width_mm": 69.8,
+      "depth_mm": 55.71,
+      "ap_center_offset_mm": -6.09,
+      "lat_center_offset_mm": 7.66,
+      "perimeter_est_mm": 197.77,
+      "area_est_mm2": 3054.18
     },
     {
       "z_mm": 242.0,
-      "width_mm": 59.94,
-      "depth_mm": 47.85,
-      "ap_center_offset_mm": 4.34,
-      "lat_center_offset_mm": -9.15,
-      "perimeter_est_mm": 169.86,
-      "area_est_mm2": 2252.85
+      "width_mm": 69.8,
+      "depth_mm": 55.71,
+      "ap_center_offset_mm": -6.09,
+      "lat_center_offset_mm": 7.66,
+      "perimeter_est_mm": 197.77,
+      "area_est_mm2": 3054.18
     },
     {
       "z_mm": 244.0,
-      "width_mm": 60.73,
-      "depth_mm": 49.26,
-      "ap_center_offset_mm": 3.94,
-      "lat_center_offset_mm": -8.44,
-      "perimeter_est_mm": 173.24,
-      "area_est_mm2": 2349.62
+      "width_mm": 69.8,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": -6.09,
+      "lat_center_offset_mm": 7.31,
+      "perimeter_est_mm": 196.75,
+      "area_est_mm2": 3016.0
     },
     {
       "z_mm": 246.0,
-      "width_mm": 60.73,
-      "depth_mm": 47.85,
-      "ap_center_offset_mm": 3.94,
-      "lat_center_offset_mm": -9.15,
-      "perimeter_est_mm": 171.16,
-      "area_est_mm2": 2282.49
+      "width_mm": 68.99,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 7.31,
+      "perimeter_est_mm": 195.4,
+      "area_est_mm2": 2980.93
     },
     {
       "z_mm": 248.0,
-      "width_mm": 59.15,
-      "depth_mm": 46.44,
-      "ap_center_offset_mm": 3.94,
-      "lat_center_offset_mm": -8.44,
-      "perimeter_est_mm": 166.48,
-      "area_est_mm2": 2157.82
+      "width_mm": 68.99,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 7.31,
+      "perimeter_est_mm": 195.4,
+      "area_est_mm2": 2980.93
     },
     {
       "z_mm": 250.0,
-      "width_mm": 59.15,
-      "depth_mm": 46.44,
-      "ap_center_offset_mm": 3.94,
-      "lat_center_offset_mm": -8.44,
-      "perimeter_est_mm": 166.48,
-      "area_est_mm2": 2157.82
+      "width_mm": 68.99,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 7.31,
+      "perimeter_est_mm": 195.4,
+      "area_est_mm2": 2980.93
     },
     {
       "z_mm": 252.0,
-      "width_mm": 59.15,
-      "depth_mm": 46.44,
-      "ap_center_offset_mm": 3.94,
-      "lat_center_offset_mm": -7.04,
-      "perimeter_est_mm": 166.48,
-      "area_est_mm2": 2157.82
+      "width_mm": 68.17,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": -6.09,
+      "lat_center_offset_mm": 7.31,
+      "perimeter_est_mm": 194.06,
+      "area_est_mm2": 2945.86
     },
     {
       "z_mm": 254.0,
-      "width_mm": 59.15,
-      "depth_mm": 47.85,
-      "ap_center_offset_mm": 3.94,
-      "lat_center_offset_mm": -7.74,
-      "perimeter_est_mm": 168.55,
-      "area_est_mm2": 2223.2
+      "width_mm": 67.36,
+      "depth_mm": 54.32,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 6.96,
+      "perimeter_est_mm": 191.69,
+      "area_est_mm2": 2873.94
     },
     {
       "z_mm": 256.0,
-      "width_mm": 59.15,
-      "depth_mm": 45.04,
-      "ap_center_offset_mm": 3.94,
-      "lat_center_offset_mm": -7.74,
-      "perimeter_est_mm": 164.42,
-      "area_est_mm2": 2092.43
+      "width_mm": 67.36,
+      "depth_mm": 54.32,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 6.27,
+      "perimeter_est_mm": 191.69,
+      "area_est_mm2": 2873.94
     },
     {
       "z_mm": 258.0,
-      "width_mm": 59.94,
-      "depth_mm": 45.04,
-      "ap_center_offset_mm": 3.55,
-      "lat_center_offset_mm": -7.74,
-      "perimeter_est_mm": 165.74,
-      "area_est_mm2": 2120.33
+      "width_mm": 67.36,
+      "depth_mm": 52.23,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 5.92,
+      "perimeter_est_mm": 188.61,
+      "area_est_mm2": 2763.41
     },
     {
       "z_mm": 260.0,
-      "width_mm": 59.15,
-      "depth_mm": 45.04,
-      "ap_center_offset_mm": 3.15,
-      "lat_center_offset_mm": -7.74,
-      "perimeter_est_mm": 164.42,
-      "area_est_mm2": 2092.43
+      "width_mm": 67.36,
+      "depth_mm": 50.14,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 5.57,
+      "perimeter_est_mm": 185.57,
+      "area_est_mm2": 2652.87
     },
     {
       "z_mm": 262.0,
-      "width_mm": 59.15,
-      "depth_mm": 45.04,
-      "ap_center_offset_mm": 3.15,
-      "lat_center_offset_mm": -7.74,
-      "perimeter_est_mm": 164.42,
-      "area_est_mm2": 2092.43
+      "width_mm": 67.36,
+      "depth_mm": 43.88,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 8.01,
+      "perimeter_est_mm": 176.68,
+      "area_est_mm2": 2321.26
     },
     {
       "z_mm": 264.0,
-      "width_mm": 59.15,
-      "depth_mm": 46.44,
-      "ap_center_offset_mm": 3.15,
-      "lat_center_offset_mm": -7.04,
-      "perimeter_est_mm": 166.48,
-      "area_est_mm2": 2157.82
+      "width_mm": 67.36,
+      "depth_mm": 43.88,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 8.01,
+      "perimeter_est_mm": 176.68,
+      "area_est_mm2": 2321.26
     },
     {
       "z_mm": 266.0,
-      "width_mm": 58.37,
-      "depth_mm": 43.63,
-      "ap_center_offset_mm": 2.76,
-      "lat_center_offset_mm": -7.04,
-      "perimeter_est_mm": 161.05,
-      "area_est_mm2": 2000.01
+      "width_mm": 67.36,
+      "depth_mm": 43.88,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 7.31,
+      "perimeter_est_mm": 176.68,
+      "area_est_mm2": 2321.26
     },
     {
       "z_mm": 268.0,
-      "width_mm": 58.37,
-      "depth_mm": 42.22,
-      "ap_center_offset_mm": 2.76,
-      "lat_center_offset_mm": -6.33,
-      "perimeter_est_mm": 159.02,
-      "area_est_mm2": 1935.49
+      "width_mm": 66.55,
+      "depth_mm": 45.27,
+      "ap_center_offset_mm": -5.28,
+      "lat_center_offset_mm": 6.62,
+      "perimeter_est_mm": 177.24,
+      "area_est_mm2": 2366.1
     },
     {
       "z_mm": 270.0,
-      "width_mm": 58.37,
-      "depth_mm": 42.22,
-      "ap_center_offset_mm": 2.76,
-      "lat_center_offset_mm": -6.33,
-      "perimeter_est_mm": 159.02,
-      "area_est_mm2": 1935.49
+      "width_mm": 66.55,
+      "depth_mm": 43.88,
+      "ap_center_offset_mm": -5.28,
+      "lat_center_offset_mm": 6.62,
+      "perimeter_est_mm": 175.29,
+      "area_est_mm2": 2293.3
     },
     {
       "z_mm": 272.0,
-      "width_mm": 57.58,
-      "depth_mm": 42.22,
-      "ap_center_offset_mm": 2.37,
-      "lat_center_offset_mm": -6.33,
-      "perimeter_est_mm": 157.69,
-      "area_est_mm2": 1909.34
+      "width_mm": 65.74,
+      "depth_mm": 44.57,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 6.27,
+      "perimeter_est_mm": 174.87,
+      "area_est_mm2": 2301.29
     },
     {
       "z_mm": 274.0,
-      "width_mm": 57.58,
-      "depth_mm": 42.22,
-      "ap_center_offset_mm": 1.58,
-      "lat_center_offset_mm": -6.33,
-      "perimeter_est_mm": 157.69,
-      "area_est_mm2": 1909.34
+      "width_mm": 65.74,
+      "depth_mm": 44.57,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 6.27,
+      "perimeter_est_mm": 174.87,
+      "area_est_mm2": 2301.29
     },
     {
       "z_mm": 276.0,
-      "width_mm": 57.58,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 1.58,
-      "lat_center_offset_mm": -5.63,
-      "perimeter_est_mm": 155.68,
-      "area_est_mm2": 1845.69
+      "width_mm": 64.93,
+      "depth_mm": 48.05,
+      "ap_center_offset_mm": -5.28,
+      "lat_center_offset_mm": 5.22,
+      "perimeter_est_mm": 178.46,
+      "area_est_mm2": 2450.44
     },
     {
       "z_mm": 278.0,
-      "width_mm": 57.58,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 1.58,
-      "lat_center_offset_mm": -5.63,
-      "perimeter_est_mm": 155.68,
-      "area_est_mm2": 1845.69
+      "width_mm": 64.93,
+      "depth_mm": 50.84,
+      "ap_center_offset_mm": -5.28,
+      "lat_center_offset_mm": 3.83,
+      "perimeter_est_mm": 182.52,
+      "area_est_mm2": 2592.5
     },
     {
       "z_mm": 280.0,
-      "width_mm": 57.58,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 1.58,
-      "lat_center_offset_mm": -4.22,
-      "perimeter_est_mm": 155.68,
-      "area_est_mm2": 1845.69
+      "width_mm": 64.93,
+      "depth_mm": 51.54,
+      "ap_center_offset_mm": -5.28,
+      "lat_center_offset_mm": 3.48,
+      "perimeter_est_mm": 183.55,
+      "area_est_mm2": 2628.01
     },
     {
       "z_mm": 282.0,
-      "width_mm": 57.58,
-      "depth_mm": 42.22,
-      "ap_center_offset_mm": 1.58,
-      "lat_center_offset_mm": -4.93,
-      "perimeter_est_mm": 157.69,
-      "area_est_mm2": 1909.34
+      "width_mm": 64.93,
+      "depth_mm": 53.63,
+      "ap_center_offset_mm": -5.28,
+      "lat_center_offset_mm": 1.74,
+      "perimeter_est_mm": 186.65,
+      "area_est_mm2": 2734.55
     },
     {
       "z_mm": 284.0,
-      "width_mm": 57.58,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 1.58,
-      "lat_center_offset_mm": -4.22,
-      "perimeter_est_mm": 155.68,
-      "area_est_mm2": 1845.69
+      "width_mm": 64.12,
+      "depth_mm": 53.63,
+      "ap_center_offset_mm": -4.87,
+      "lat_center_offset_mm": 1.04,
+      "perimeter_est_mm": 185.31,
+      "area_est_mm2": 2700.37
     },
     {
       "z_mm": 286.0,
-      "width_mm": 56.79,
-      "depth_mm": 42.22,
-      "ap_center_offset_mm": 1.18,
-      "lat_center_offset_mm": -3.52,
-      "perimeter_est_mm": 156.37,
-      "area_est_mm2": 1883.18
+      "width_mm": 64.12,
+      "depth_mm": 52.93,
+      "ap_center_offset_mm": -4.87,
+      "lat_center_offset_mm": 0.7,
+      "perimeter_est_mm": 184.27,
+      "area_est_mm2": 2665.3
     },
     {
       "z_mm": 288.0,
-      "width_mm": 56.79,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 1.18,
-      "lat_center_offset_mm": -2.81,
-      "perimeter_est_mm": 154.34,
-      "area_est_mm2": 1820.41
+      "width_mm": 64.12,
+      "depth_mm": 52.93,
+      "ap_center_offset_mm": -4.87,
+      "lat_center_offset_mm": 0.0,
+      "perimeter_est_mm": 184.27,
+      "area_est_mm2": 2665.3
     },
     {
       "z_mm": 290.0,
-      "width_mm": 56.79,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 1.18,
-      "lat_center_offset_mm": -2.81,
-      "perimeter_est_mm": 154.34,
-      "area_est_mm2": 1820.41
+      "width_mm": 63.3,
+      "depth_mm": 52.93,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": -0.7,
+      "perimeter_est_mm": 182.94,
+      "area_est_mm2": 2631.56
     },
     {
       "z_mm": 292.0,
-      "width_mm": 56.79,
-      "depth_mm": 42.22,
-      "ap_center_offset_mm": 1.18,
-      "lat_center_offset_mm": -2.11,
-      "perimeter_est_mm": 156.37,
-      "area_est_mm2": 1883.18
+      "width_mm": 62.49,
+      "depth_mm": 52.23,
+      "ap_center_offset_mm": -4.06,
+      "lat_center_offset_mm": -1.04,
+      "perimeter_est_mm": 180.57,
+      "area_est_mm2": 2563.64
     },
     {
       "z_mm": 294.0,
-      "width_mm": 57.58,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 0.79,
-      "lat_center_offset_mm": -2.81,
-      "perimeter_est_mm": 155.68,
-      "area_est_mm2": 1845.69
+      "width_mm": 60.06,
+      "depth_mm": 50.84,
+      "ap_center_offset_mm": -2.84,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 174.5,
+      "area_est_mm2": 2398.06
     },
     {
       "z_mm": 296.0,
-      "width_mm": 57.58,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 0.79,
-      "lat_center_offset_mm": -1.41,
-      "perimeter_est_mm": 155.68,
-      "area_est_mm2": 1845.69
+      "width_mm": 56.81,
+      "depth_mm": 49.45,
+      "ap_center_offset_mm": -1.22,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 167.11,
+      "area_est_mm2": 2206.29
     },
     {
       "z_mm": 298.0,
-      "width_mm": 56.79,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 0.39,
-      "lat_center_offset_mm": -1.41,
-      "perimeter_est_mm": 154.34,
-      "area_est_mm2": 1820.41
+      "width_mm": 56.0,
+      "depth_mm": 48.75,
+      "ap_center_offset_mm": -0.81,
+      "lat_center_offset_mm": -2.09,
+      "perimeter_est_mm": 164.74,
+      "area_est_mm2": 2144.14
     },
     {
       "z_mm": 300.0,
-      "width_mm": 56.79,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 0.39,
-      "lat_center_offset_mm": -1.41,
-      "perimeter_est_mm": 154.34,
-      "area_est_mm2": 1820.41
+      "width_mm": 56.0,
+      "depth_mm": 46.66,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": -2.44,
+      "perimeter_est_mm": 161.59,
+      "area_est_mm2": 2052.25
     },
     {
       "z_mm": 302.0,
-      "width_mm": 56.79,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 0.39,
-      "lat_center_offset_mm": -1.41,
-      "perimeter_est_mm": 154.34,
-      "area_est_mm2": 1820.41
+      "width_mm": 56.0,
+      "depth_mm": 44.57,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": -1.39,
+      "perimeter_est_mm": 158.49,
+      "area_est_mm2": 1960.35
     },
     {
       "z_mm": 304.0,
-      "width_mm": 56.79,
-      "depth_mm": 39.41,
-      "ap_center_offset_mm": 0.39,
-      "lat_center_offset_mm": -0.7,
-      "perimeter_est_mm": 152.34,
-      "area_est_mm2": 1757.64
+      "width_mm": 56.0,
+      "depth_mm": 41.09,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": -0.35,
+      "perimeter_est_mm": 153.41,
+      "area_est_mm2": 1807.2
     },
     {
       "z_mm": 306.0,
-      "width_mm": 56.79,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 0.39,
+      "width_mm": 56.0,
+      "depth_mm": 39.0,
+      "ap_center_offset_mm": 0.0,
       "lat_center_offset_mm": 0.0,
-      "perimeter_est_mm": 154.34,
-      "area_est_mm2": 1820.41
+      "perimeter_est_mm": 150.42,
+      "area_est_mm2": 1715.31
     },
     {
       "z_mm": 308.0,
-      "width_mm": 56.79,
-      "depth_mm": 39.41,
-      "ap_center_offset_mm": 0.39,
-      "lat_center_offset_mm": 0.7,
-      "perimeter_est_mm": 152.34,
-      "area_est_mm2": 1757.64
+      "width_mm": 56.0,
+      "depth_mm": 39.0,
+      "ap_center_offset_mm": 0.0,
+      "lat_center_offset_mm": 0.0,
+      "perimeter_est_mm": 150.42,
+      "area_est_mm2": 1715.31
     },
     {
       "z_mm": 310.0,
-      "width_mm": 56.79,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": 0.39,
-      "lat_center_offset_mm": 0.0,
-      "perimeter_est_mm": 154.34,
-      "area_est_mm2": 1820.41
+      "width_mm": 56.81,
+      "depth_mm": 41.09,
+      "ap_center_offset_mm": 0.41,
+      "lat_center_offset_mm": -0.35,
+      "perimeter_est_mm": 154.78,
+      "area_est_mm2": 1833.39
     },
     {
       "z_mm": 312.0,
-      "width_mm": 56.0,
-      "depth_mm": 38.0,
-      "ap_center_offset_mm": 0.0,
-      "lat_center_offset_mm": 0.0,
-      "perimeter_est_mm": 149.01,
-      "area_est_mm2": 1671.33
+      "width_mm": 57.62,
+      "depth_mm": 45.96,
+      "ap_center_offset_mm": 0.81,
+      "lat_center_offset_mm": -1.39,
+      "perimeter_est_mm": 163.23,
+      "area_est_mm2": 2080.21
     },
     {
       "z_mm": 314.0,
-      "width_mm": 56.79,
-      "depth_mm": 39.41,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 0.7,
-      "perimeter_est_mm": 152.34,
-      "area_est_mm2": 1757.64
+      "width_mm": 58.43,
+      "depth_mm": 47.36,
+      "ap_center_offset_mm": 1.22,
+      "lat_center_offset_mm": -1.39,
+      "perimeter_est_mm": 166.63,
+      "area_est_mm2": 2173.44
     },
     {
       "z_mm": 316.0,
-      "width_mm": 56.79,
-      "depth_mm": 39.41,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 0.7,
-      "perimeter_est_mm": 152.34,
-      "area_est_mm2": 1757.64
+      "width_mm": 58.43,
+      "depth_mm": 48.05,
+      "ap_center_offset_mm": 1.22,
+      "lat_center_offset_mm": -0.35,
+      "perimeter_est_mm": 167.67,
+      "area_est_mm2": 2205.4
     },
     {
       "z_mm": 318.0,
-      "width_mm": 56.79,
-      "depth_mm": 39.41,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 2.11,
-      "perimeter_est_mm": 152.34,
-      "area_est_mm2": 1757.64
+      "width_mm": 58.43,
+      "depth_mm": 48.75,
+      "ap_center_offset_mm": 1.22,
+      "lat_center_offset_mm": 0.7,
+      "perimeter_est_mm": 168.71,
+      "area_est_mm2": 2237.36
     },
     {
       "z_mm": 320.0,
-      "width_mm": 56.79,
-      "depth_mm": 42.22,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 2.11,
-      "perimeter_est_mm": 156.37,
-      "area_est_mm2": 1883.18
+      "width_mm": 58.43,
+      "depth_mm": 49.45,
+      "ap_center_offset_mm": 1.22,
+      "lat_center_offset_mm": 1.74,
+      "perimeter_est_mm": 169.75,
+      "area_est_mm2": 2269.32
     },
     {
       "z_mm": 322.0,
-      "width_mm": 56.79,
-      "depth_mm": 39.41,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 2.11,
-      "perimeter_est_mm": 152.34,
-      "area_est_mm2": 1757.64
+      "width_mm": 59.25,
+      "depth_mm": 49.45,
+      "ap_center_offset_mm": 1.62,
+      "lat_center_offset_mm": 3.13,
+      "perimeter_est_mm": 171.08,
+      "area_est_mm2": 2300.84
     },
     {
       "z_mm": 324.0,
-      "width_mm": 56.79,
-      "depth_mm": 40.81,
-      "ap_center_offset_mm": -1.18,
-      "lat_center_offset_mm": 2.81,
-      "perimeter_est_mm": 154.34,
-      "area_est_mm2": 1820.41
+      "width_mm": 60.87,
+      "depth_mm": 50.14,
+      "ap_center_offset_mm": 0.81,
+      "lat_center_offset_mm": 3.48,
+      "perimeter_est_mm": 174.79,
+      "area_est_mm2": 2397.17
     },
     {
       "z_mm": 326.0,
-      "width_mm": 56.79,
-      "depth_mm": 42.22,
-      "ap_center_offset_mm": -1.18,
-      "lat_center_offset_mm": 3.52,
-      "perimeter_est_mm": 156.37,
-      "area_est_mm2": 1883.18
+      "width_mm": 61.68,
+      "depth_mm": 50.14,
+      "ap_center_offset_mm": 0.41,
+      "lat_center_offset_mm": 4.18,
+      "perimeter_est_mm": 176.12,
+      "area_est_mm2": 2429.13
     },
     {
       "z_mm": 328.0,
-      "width_mm": 56.79,
-      "depth_mm": 43.63,
-      "ap_center_offset_mm": -1.18,
-      "lat_center_offset_mm": 4.22,
-      "perimeter_est_mm": 158.41,
-      "area_est_mm2": 1945.96
+      "width_mm": 62.49,
+      "depth_mm": 49.45,
+      "ap_center_offset_mm": 0.81,
+      "lat_center_offset_mm": 5.92,
+      "perimeter_est_mm": 176.43,
+      "area_est_mm2": 2426.92
     },
     {
       "z_mm": 330.0,
-      "width_mm": 57.58,
-      "depth_mm": 46.44,
-      "ap_center_offset_mm": -1.58,
-      "lat_center_offset_mm": 4.22,
-      "perimeter_est_mm": 163.87,
-      "area_est_mm2": 2100.27
+      "width_mm": 63.3,
+      "depth_mm": 50.14,
+      "ap_center_offset_mm": 0.41,
+      "lat_center_offset_mm": 6.27,
+      "perimeter_est_mm": 178.8,
+      "area_est_mm2": 2493.06
     },
     {
       "z_mm": 332.0,
-      "width_mm": 57.58,
-      "depth_mm": 45.04,
-      "ap_center_offset_mm": -1.58,
-      "lat_center_offset_mm": 4.93,
-      "perimeter_est_mm": 161.79,
-      "area_est_mm2": 2036.63
+      "width_mm": 63.3,
+      "depth_mm": 50.84,
+      "ap_center_offset_mm": 0.41,
+      "lat_center_offset_mm": 6.62,
+      "perimeter_est_mm": 179.83,
+      "area_est_mm2": 2527.69
     },
     {
       "z_mm": 334.0,
-      "width_mm": 57.58,
-      "depth_mm": 45.04,
-      "ap_center_offset_mm": -1.58,
-      "lat_center_offset_mm": 4.93,
-      "perimeter_est_mm": 161.79,
-      "area_est_mm2": 2036.63
+      "width_mm": 63.3,
+      "depth_mm": 52.23,
+      "ap_center_offset_mm": -0.41,
+      "lat_center_offset_mm": 6.62,
+      "perimeter_est_mm": 181.9,
+      "area_est_mm2": 2596.94
     },
     {
       "z_mm": 336.0,
-      "width_mm": 58.37,
-      "depth_mm": 46.44,
-      "ap_center_offset_mm": -1.97,
-      "lat_center_offset_mm": 5.63,
-      "perimeter_est_mm": 165.17,
-      "area_est_mm2": 2129.04
+      "width_mm": 64.93,
+      "depth_mm": 53.63,
+      "ap_center_offset_mm": -2.84,
+      "lat_center_offset_mm": 6.62,
+      "perimeter_est_mm": 186.65,
+      "area_est_mm2": 2734.55
     },
     {
       "z_mm": 338.0,
-      "width_mm": 58.37,
-      "depth_mm": 47.85,
-      "ap_center_offset_mm": -1.97,
-      "lat_center_offset_mm": 6.33,
-      "perimeter_est_mm": 167.26,
-      "area_est_mm2": 2193.56
+      "width_mm": 65.74,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": -3.25,
+      "lat_center_offset_mm": 6.62,
+      "perimeter_est_mm": 190.06,
+      "area_est_mm2": 2840.65
     },
     {
       "z_mm": 340.0,
-      "width_mm": 58.37,
-      "depth_mm": 50.67,
-      "ap_center_offset_mm": -1.97,
-      "lat_center_offset_mm": 6.33,
-      "perimeter_est_mm": 171.48,
-      "area_est_mm2": 2322.59
+      "width_mm": 64.93,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": -4.46,
+      "lat_center_offset_mm": 6.27,
+      "perimeter_est_mm": 191.89,
+      "area_est_mm2": 2912.12
     },
     {
       "z_mm": 342.0,
-      "width_mm": 59.15,
-      "depth_mm": 52.07,
-      "ap_center_offset_mm": -2.37,
-      "lat_center_offset_mm": 7.04,
-      "perimeter_est_mm": 174.9,
-      "area_est_mm2": 2419.37
+      "width_mm": 64.12,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 5.92,
+      "perimeter_est_mm": 191.64,
+      "area_est_mm2": 2910.79
     },
     {
       "z_mm": 344.0,
-      "width_mm": 59.15,
-      "depth_mm": 53.48,
-      "ap_center_offset_mm": -2.37,
-      "lat_center_offset_mm": 7.74,
-      "perimeter_est_mm": 177.04,
-      "area_est_mm2": 2484.76
+      "width_mm": 64.12,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 5.22,
+      "perimeter_est_mm": 191.64,
+      "area_est_mm2": 2910.79
     },
     {
       "z_mm": 346.0,
-      "width_mm": 60.73,
-      "depth_mm": 54.89,
-      "ap_center_offset_mm": -2.37,
-      "lat_center_offset_mm": 8.44,
-      "perimeter_est_mm": 181.73,
-      "area_est_mm2": 2618.15
+      "width_mm": 65.74,
+      "depth_mm": 58.5,
+      "ap_center_offset_mm": -5.68,
+      "lat_center_offset_mm": 4.88,
+      "perimeter_est_mm": 195.32,
+      "area_est_mm2": 3020.44
     },
     {
       "z_mm": 348.0,
-      "width_mm": 61.52,
-      "depth_mm": 59.11,
-      "ap_center_offset_mm": -2.76,
-      "lat_center_offset_mm": 9.15,
-      "perimeter_est_mm": 189.51,
-      "area_est_mm2": 2856.16
+      "width_mm": 79.54,
+      "depth_mm": 58.5,
+      "ap_center_offset_mm": -0.41,
+      "lat_center_offset_mm": 4.18,
+      "perimeter_est_mm": 218.09,
+      "area_est_mm2": 3654.36
     },
     {
       "z_mm": 350.0,
-      "width_mm": 61.52,
-      "depth_mm": 61.93,
-      "ap_center_offset_mm": -2.76,
-      "lat_center_offset_mm": 9.15,
-      "perimeter_est_mm": 193.91,
-      "area_est_mm2": 2992.17
+      "width_mm": 81.16,
+      "depth_mm": 59.2,
+      "ap_center_offset_mm": 0.41,
+      "lat_center_offset_mm": 3.83,
+      "perimeter_est_mm": 221.82,
+      "area_est_mm2": 3773.33
     },
     {
       "z_mm": 352.0,
-      "width_mm": 62.31,
-      "depth_mm": 63.33,
-      "ap_center_offset_mm": -2.37,
-      "lat_center_offset_mm": 9.85,
-      "perimeter_est_mm": 197.36,
-      "area_est_mm2": 3099.41
+      "width_mm": 84.41,
+      "depth_mm": 58.5,
+      "ap_center_offset_mm": 1.22,
+      "lat_center_offset_mm": 3.48,
+      "perimeter_est_mm": 226.32,
+      "area_est_mm2": 3878.09
     },
     {
       "z_mm": 354.0,
-      "width_mm": 63.89,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": -3.15,
-      "lat_center_offset_mm": 11.26,
-      "perimeter_est_mm": 204.27,
-      "area_est_mm2": 3319.11
+      "width_mm": 87.65,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": 2.03,
+      "lat_center_offset_mm": 3.13,
+      "perimeter_est_mm": 230.89,
+      "area_est_mm2": 3979.31
     },
     {
       "z_mm": 356.0,
-      "width_mm": 65.46,
-      "depth_mm": 68.96,
-      "ap_center_offset_mm": -3.15,
-      "lat_center_offset_mm": 11.26,
-      "perimeter_est_mm": 211.19,
-      "area_est_mm2": 3545.79
+      "width_mm": 90.9,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": 2.84,
+      "lat_center_offset_mm": 2.44,
+      "perimeter_est_mm": 236.48,
+      "area_est_mm2": 4126.69
     },
     {
       "z_mm": 358.0,
-      "width_mm": 65.46,
-      "depth_mm": 70.37,
-      "ap_center_offset_mm": -3.15,
-      "lat_center_offset_mm": 11.96,
-      "perimeter_est_mm": 213.44,
-      "area_est_mm2": 3618.15
+      "width_mm": 92.52,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": 2.84,
+      "lat_center_offset_mm": 2.44,
+      "perimeter_est_mm": 239.29,
+      "area_est_mm2": 4200.38
     },
     {
       "z_mm": 360.0,
-      "width_mm": 65.46,
-      "depth_mm": 76.0,
-      "ap_center_offset_mm": -3.15,
-      "lat_center_offset_mm": 14.78,
-      "perimeter_est_mm": 222.52,
-      "area_est_mm2": 3907.61
+      "width_mm": 95.77,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": 2.84,
+      "lat_center_offset_mm": 2.09,
+      "perimeter_est_mm": 243.99,
+      "area_est_mm2": 4295.38
     },
     {
       "z_mm": 362.0,
-      "width_mm": 65.46,
-      "depth_mm": 78.81,
-      "ap_center_offset_mm": -3.15,
-      "lat_center_offset_mm": 17.59,
-      "perimeter_est_mm": 227.12,
-      "area_est_mm2": 4052.33
+      "width_mm": 98.2,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": 3.25,
+      "lat_center_offset_mm": 2.09,
+      "perimeter_est_mm": 248.25,
+      "area_est_mm2": 4404.58
     },
     {
       "z_mm": 364.0,
-      "width_mm": 65.46,
-      "depth_mm": 77.41,
-      "ap_center_offset_mm": -3.15,
-      "lat_center_offset_mm": 18.3,
-      "perimeter_est_mm": 224.82,
-      "area_est_mm2": 3979.97
+      "width_mm": 101.45,
+      "depth_mm": 56.41,
+      "ap_center_offset_mm": 4.06,
+      "lat_center_offset_mm": 1.74,
+      "perimeter_est_mm": 253.04,
+      "area_est_mm2": 4494.7
     },
     {
       "z_mm": 366.0,
-      "width_mm": 64.68,
-      "depth_mm": 77.41,
-      "ap_center_offset_mm": -2.76,
-      "lat_center_offset_mm": 19.7,
-      "perimeter_est_mm": 223.63,
-      "area_est_mm2": 3932.02
+      "width_mm": 103.88,
+      "depth_mm": 55.71,
+      "ap_center_offset_mm": 4.46,
+      "lat_center_offset_mm": 1.39,
+      "perimeter_est_mm": 256.44,
+      "area_est_mm2": 4545.75
     },
     {
       "z_mm": 368.0,
-      "width_mm": 63.89,
-      "depth_mm": 77.41,
-      "ap_center_offset_mm": -2.37,
-      "lat_center_offset_mm": 19.7,
-      "perimeter_est_mm": 222.45,
-      "area_est_mm2": 3884.07
+      "width_mm": 107.13,
+      "depth_mm": 55.71,
+      "ap_center_offset_mm": 5.28,
+      "lat_center_offset_mm": 1.39,
+      "perimeter_est_mm": 262.21,
+      "area_est_mm2": 4687.8
     },
     {
       "z_mm": 370.0,
-      "width_mm": 63.1,
-      "depth_mm": 77.41,
-      "ap_center_offset_mm": -1.97,
-      "lat_center_offset_mm": 19.7,
-      "perimeter_est_mm": 221.28,
-      "area_est_mm2": 3836.12
+      "width_mm": 110.38,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": 6.09,
+      "lat_center_offset_mm": 1.04,
+      "perimeter_est_mm": 267.13,
+      "area_est_mm2": 4769.49
     },
     {
       "z_mm": 372.0,
-      "width_mm": 59.15,
-      "depth_mm": 70.37,
-      "ap_center_offset_mm": -0.79,
-      "lat_center_offset_mm": 21.81,
-      "perimeter_est_mm": 203.84,
-      "area_est_mm2": 3269.42
+      "width_mm": 112.81,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": 7.3,
+      "lat_center_offset_mm": 1.04,
+      "perimeter_est_mm": 271.5,
+      "area_est_mm2": 4874.69
     },
     {
       "z_mm": 374.0,
-      "width_mm": 58.37,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 22.52,
-      "perimeter_est_mm": 195.78,
-      "area_est_mm2": 3032.28
+      "width_mm": 115.25,
+      "depth_mm": 53.63,
+      "ap_center_offset_mm": 7.71,
+      "lat_center_offset_mm": 0.35,
+      "perimeter_est_mm": 274.17,
+      "area_est_mm2": 4853.83
     },
     {
       "z_mm": 376.0,
-      "width_mm": 58.37,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 22.52,
-      "perimeter_est_mm": 195.78,
-      "area_est_mm2": 3032.28
+      "width_mm": 118.49,
+      "depth_mm": 53.63,
+      "ap_center_offset_mm": 8.52,
+      "lat_center_offset_mm": 0.35,
+      "perimeter_est_mm": 280.05,
+      "area_est_mm2": 4990.56
     },
     {
       "z_mm": 378.0,
-      "width_mm": 58.37,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 22.52,
-      "perimeter_est_mm": 195.78,
-      "area_est_mm2": 3032.28
+      "width_mm": 119.3,
+      "depth_mm": 53.63,
+      "ap_center_offset_mm": 8.93,
+      "lat_center_offset_mm": -0.35,
+      "perimeter_est_mm": 281.52,
+      "area_est_mm2": 5024.74
     },
     {
       "z_mm": 380.0,
-      "width_mm": 58.37,
-      "depth_mm": 66.15,
-      "ap_center_offset_mm": -1.18,
-      "lat_center_offset_mm": 21.11,
-      "perimeter_est_mm": 195.78,
-      "area_est_mm2": 3032.28
+      "width_mm": 122.55,
+      "depth_mm": 54.32,
+      "ap_center_offset_mm": 9.74,
+      "lat_center_offset_mm": 0.0,
+      "perimeter_est_mm": 288.27,
+      "area_est_mm2": 5228.5
     },
     {
       "z_mm": 382.0,
-      "width_mm": 59.15,
-      "depth_mm": 67.56,
-      "ap_center_offset_mm": -2.37,
-      "lat_center_offset_mm": 20.41,
-      "perimeter_est_mm": 199.26,
-      "area_est_mm2": 3138.64
+      "width_mm": 124.17,
+      "depth_mm": 54.32,
+      "ap_center_offset_mm": 10.55,
+      "lat_center_offset_mm": 0.0,
+      "perimeter_est_mm": 291.22,
+      "area_est_mm2": 5297.75
     },
     {
       "z_mm": 384.0,
-      "width_mm": 59.94,
-      "depth_mm": 68.96,
-      "ap_center_offset_mm": -2.76,
-      "lat_center_offset_mm": 18.3,
-      "perimeter_est_mm": 202.73,
-      "area_est_mm2": 3246.75
+      "width_mm": 128.23,
+      "depth_mm": 54.32,
+      "ap_center_offset_mm": 11.77,
+      "lat_center_offset_mm": 0.0,
+      "perimeter_est_mm": 298.63,
+      "area_est_mm2": 5470.88
     },
     {
       "z_mm": 386.0,
-      "width_mm": 59.15,
-      "depth_mm": 70.37,
-      "ap_center_offset_mm": -3.94,
-      "lat_center_offset_mm": 19.0,
-      "perimeter_est_mm": 203.84,
-      "area_est_mm2": 3269.42
+      "width_mm": 129.86,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": 12.58,
+      "lat_center_offset_mm": 0.35,
+      "perimeter_est_mm": 302.42,
+      "area_est_mm2": 5611.16
     },
     {
       "z_mm": 388.0,
-      "width_mm": 58.37,
-      "depth_mm": 76.0,
-      "ap_center_offset_mm": -5.13,
-      "lat_center_offset_mm": 20.41,
-      "perimeter_est_mm": 211.97,
-      "area_est_mm2": 3483.89
+      "width_mm": 133.1,
+      "depth_mm": 55.02,
+      "ap_center_offset_mm": 13.39,
+      "lat_center_offset_mm": 0.35,
+      "perimeter_est_mm": 308.37,
+      "area_est_mm2": 5751.44
     },
     {
       "z_mm": 390.0,
-      "width_mm": 57.58,
-      "depth_mm": 80.22,
-      "ap_center_offset_mm": -6.31,
-      "lat_center_offset_mm": 21.11,
-      "perimeter_est_mm": 217.92,
-      "area_est_mm2": 3627.75
+      "width_mm": 133.91,
+      "depth_mm": 55.71,
+      "ap_center_offset_mm": 13.8,
+      "lat_center_offset_mm": 0.0,
+      "perimeter_est_mm": 310.67,
+      "area_est_mm2": 5859.76
     },
     {
       "z_mm": 392.0,
-      "width_mm": 59.15,
-      "depth_mm": 81.63,
-      "ap_center_offset_mm": -7.1,
-      "lat_center_offset_mm": 21.81,
-      "perimeter_est_mm": 222.55,
-      "area_est_mm2": 3792.52
+      "width_mm": 134.72,
+      "depth_mm": 56.41,
+      "ap_center_offset_mm": 14.2,
+      "lat_center_offset_mm": 0.35,
+      "perimeter_est_mm": 312.97,
+      "area_est_mm2": 5968.96
     },
     {
       "z_mm": 394.0,
-      "width_mm": 59.94,
-      "depth_mm": 80.22,
-      "ap_center_offset_mm": -7.49,
-      "lat_center_offset_mm": 21.11,
-      "perimeter_est_mm": 221.33,
-      "area_est_mm2": 3776.83
+      "width_mm": 135.54,
+      "depth_mm": 56.41,
+      "ap_center_offset_mm": 13.8,
+      "lat_center_offset_mm": 0.35,
+      "perimeter_est_mm": 314.46,
+      "area_est_mm2": 6004.92
     },
     {
       "z_mm": 396.0,
-      "width_mm": 60.73,
-      "depth_mm": 83.04,
-      "ap_center_offset_mm": -7.1,
-      "lat_center_offset_mm": 21.11,
-      "perimeter_est_mm": 227.19,
-      "area_est_mm2": 3960.79
+      "width_mm": 135.54,
+      "depth_mm": 56.41,
+      "ap_center_offset_mm": 13.8,
+      "lat_center_offset_mm": 0.35,
+      "perimeter_est_mm": 314.46,
+      "area_est_mm2": 6004.92
     },
     {
       "z_mm": 398.0,
-      "width_mm": 61.52,
-      "depth_mm": 87.26,
-      "ap_center_offset_mm": -5.92,
-      "lat_center_offset_mm": 19.0,
-      "perimeter_est_mm": 235.46,
-      "area_est_mm2": 4216.24
+      "width_mm": 137.16,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": 14.61,
+      "lat_center_offset_mm": 0.7,
+      "perimeter_est_mm": 318.25,
+      "area_est_mm2": 6151.86
     },
     {
       "z_mm": 400.0,
-      "width_mm": 65.46,
-      "depth_mm": 90.07,
-      "ap_center_offset_mm": -3.15,
-      "lat_center_offset_mm": 17.59,
-      "perimeter_est_mm": 245.85,
-      "area_est_mm2": 4631.24
+      "width_mm": 138.78,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": 15.42,
+      "lat_center_offset_mm": 0.7,
+      "perimeter_est_mm": 321.23,
+      "area_est_mm2": 6224.66
     },
     {
       "z_mm": 402.0,
-      "width_mm": 66.25,
-      "depth_mm": 90.07,
-      "ap_center_offset_mm": -1.18,
-      "lat_center_offset_mm": 17.59,
-      "perimeter_est_mm": 246.99,
-      "area_est_mm2": 4687.04
+      "width_mm": 139.59,
+      "depth_mm": 57.11,
+      "ap_center_offset_mm": 15.83,
+      "lat_center_offset_mm": 0.7,
+      "perimeter_est_mm": 322.72,
+      "area_est_mm2": 6261.06
     },
     {
       "z_mm": 404.0,
-      "width_mm": 66.25,
-      "depth_mm": 91.48,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 16.89,
-      "perimeter_est_mm": 249.36,
-      "area_est_mm2": 4760.27
+      "width_mm": 140.41,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": 17.04,
+      "lat_center_offset_mm": 1.04,
+      "perimeter_est_mm": 325.02,
+      "area_est_mm2": 6374.26
     },
     {
       "z_mm": 406.0,
-      "width_mm": 66.25,
-      "depth_mm": 97.11,
-      "ap_center_offset_mm": -0.39,
-      "lat_center_offset_mm": 19.7,
-      "perimeter_est_mm": 258.91,
-      "area_est_mm2": 5053.21
+      "width_mm": 137.97,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": 18.26,
+      "lat_center_offset_mm": 1.04,
+      "perimeter_est_mm": 320.55,
+      "area_est_mm2": 6263.72
     },
     {
       "z_mm": 408.0,
-      "width_mm": 67.04,
-      "depth_mm": 101.33,
-      "ap_center_offset_mm": 0.0,
-      "lat_center_offset_mm": 21.81,
-      "perimeter_est_mm": 267.23,
-      "area_est_mm2": 5335.69
+      "width_mm": 136.35,
+      "depth_mm": 57.8,
+      "ap_center_offset_mm": 20.7,
+      "lat_center_offset_mm": 1.04,
+      "perimeter_est_mm": 317.58,
+      "area_est_mm2": 6190.03
     },
     {
       "z_mm": 410.0,
-      "width_mm": 68.62,
-      "depth_mm": 104.15,
-      "ap_center_offset_mm": 0.79,
-      "lat_center_offset_mm": 21.81,
-      "perimeter_est_mm": 274.26,
-      "area_est_mm2": 5612.94
+      "width_mm": 136.35,
+      "depth_mm": 59.2,
+      "ap_center_offset_mm": 20.7,
+      "lat_center_offset_mm": 1.74,
+      "perimeter_est_mm": 319.24,
+      "area_est_mm2": 6339.19
     },
     {
       "z_mm": 412.0,
-      "width_mm": 73.35,
-      "depth_mm": 104.15,
-      "ap_center_offset_mm": 3.15,
-      "lat_center_offset_mm": 21.81,
-      "perimeter_est_mm": 280.92,
-      "area_est_mm2": 6000.03
+      "width_mm": 138.78,
+      "depth_mm": 59.2,
+      "ap_center_offset_mm": 21.1,
+      "lat_center_offset_mm": 1.74,
+      "perimeter_est_mm": 323.68,
+      "area_est_mm2": 6452.39
     },
     {
       "z_mm": 414.0,
-      "width_mm": 78.87,
-      "depth_mm": 104.15,
-      "ap_center_offset_mm": 4.34,
-      "lat_center_offset_mm": 21.81,
-      "perimeter_est_mm": 288.86,
-      "area_est_mm2": 6451.65
+      "width_mm": 142.03,
+      "depth_mm": 59.89,
+      "ap_center_offset_mm": 21.1,
+      "lat_center_offset_mm": 2.09,
+      "perimeter_est_mm": 330.44,
+      "area_est_mm2": 6681.01
     },
     {
       "z_mm": 416.0,
-      "width_mm": 83.61,
-      "depth_mm": 108.37,
-      "ap_center_offset_mm": 3.55,
-      "lat_center_offset_mm": 21.11,
-      "perimeter_est_mm": 302.81,
-      "area_est_mm2": 7116.0
+      "width_mm": 143.65,
+      "depth_mm": 60.59,
+      "ap_center_offset_mm": 21.1,
+      "lat_center_offset_mm": 2.44,
+      "perimeter_est_mm": 334.23,
+      "area_est_mm2": 6835.94
     },
     {
       "z_mm": 418.0,
-      "width_mm": 85.18,
-      "depth_mm": 114.0,
-      "ap_center_offset_mm": 3.55,
-      "lat_center_offset_mm": 18.3,
-      "perimeter_est_mm": 314.52,
-      "area_est_mm2": 7626.9
+      "width_mm": 145.28,
+      "depth_mm": 60.59,
+      "ap_center_offset_mm": 21.1,
+      "lat_center_offset_mm": 2.44,
+      "perimeter_est_mm": 337.2,
+      "area_est_mm2": 6913.18
     },
     {
       "z_mm": 420.0,
-      "width_mm": 86.76,
-      "depth_mm": 114.0,
-      "ap_center_offset_mm": 3.55,
-      "lat_center_offset_mm": 18.3,
-      "perimeter_est_mm": 316.81,
-      "area_est_mm2": 7768.13
+      "width_mm": 146.09,
+      "depth_mm": 59.89,
+      "ap_center_offset_mm": 21.51,
+      "lat_center_offset_mm": 2.09,
+      "perimeter_est_mm": 337.88,
+      "area_est_mm2": 6871.89
     },
     {
       "z_mm": 422.0,
-      "width_mm": 88.34,
-      "depth_mm": 115.41,
-      "ap_center_offset_mm": 3.55,
-      "lat_center_offset_mm": 17.59,
-      "perimeter_est_mm": 321.46,
-      "area_est_mm2": 8007.02
+      "width_mm": 147.71,
+      "depth_mm": 53.63,
+      "ap_center_offset_mm": 22.32,
+      "lat_center_offset_mm": -1.04,
+      "perimeter_est_mm": 333.77,
+      "area_est_mm2": 6221.11
     },
     {
       "z_mm": 424.0,
-      "width_mm": 89.92,
-      "depth_mm": 114.0,
-      "ap_center_offset_mm": 3.55,
-      "lat_center_offset_mm": 16.89,
-      "perimeter_est_mm": 321.43,
-      "area_est_mm2": 8050.61
+      "width_mm": 150.14,
+      "depth_mm": 52.23,
+      "ap_center_offset_mm": 22.72,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 336.79,
+      "area_est_mm2": 6159.4
     },
     {
       "z_mm": 426.0,
-      "width_mm": 90.7,
-      "depth_mm": 112.59,
-      "ap_center_offset_mm": 3.94,
-      "lat_center_offset_mm": 16.19,
-      "perimeter_est_mm": 320.26,
-      "area_est_mm2": 8020.97
+      "width_mm": 151.77,
+      "depth_mm": 52.23,
+      "ap_center_offset_mm": 23.54,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 339.82,
+      "area_est_mm2": 6225.99
     },
     {
       "z_mm": 428.0,
-      "width_mm": 90.7,
-      "depth_mm": 114.0,
-      "ap_center_offset_mm": 3.94,
-      "lat_center_offset_mm": 15.48,
-      "perimeter_est_mm": 322.59,
-      "area_est_mm2": 8121.23
+      "width_mm": 153.39,
+      "depth_mm": 53.63,
+      "ap_center_offset_mm": 24.35,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 344.35,
+      "area_est_mm2": 6460.38
     },
     {
       "z_mm": 430.0,
-      "width_mm": 91.49,
-      "depth_mm": 116.81,
-      "ap_center_offset_mm": 4.34,
-      "lat_center_offset_mm": 14.07,
-      "perimeter_est_mm": 328.42,
-      "area_est_mm2": 8394.12
+      "width_mm": 155.01,
+      "depth_mm": 52.23,
+      "ap_center_offset_mm": 24.35,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 345.89,
+      "area_est_mm2": 6359.17
     },
     {
       "z_mm": 432.0,
-      "width_mm": 93.07,
-      "depth_mm": 118.22,
-      "ap_center_offset_mm": 5.13,
-      "lat_center_offset_mm": 13.37,
-      "perimeter_est_mm": 333.07,
-      "area_est_mm2": 8641.72
+      "width_mm": 157.45,
+      "depth_mm": 49.45,
+      "ap_center_offset_mm": 23.94,
+      "lat_center_offset_mm": -2.44,
+      "perimeter_est_mm": 347.54,
+      "area_est_mm2": 6114.57
     },
     {
       "z_mm": 434.0,
-      "width_mm": 93.86,
-      "depth_mm": 119.63,
-      "ap_center_offset_mm": 5.52,
-      "lat_center_offset_mm": 12.67,
-      "perimeter_est_mm": 336.57,
-      "area_est_mm2": 8818.71
+      "width_mm": 158.26,
+      "depth_mm": 47.36,
+      "ap_center_offset_mm": 23.54,
+      "lat_center_offset_mm": -3.48,
+      "perimeter_est_mm": 346.94,
+      "area_est_mm2": 5886.39
     },
     {
       "z_mm": 436.0,
-      "width_mm": 94.65,
-      "depth_mm": 121.04,
-      "ap_center_offset_mm": 5.92,
-      "lat_center_offset_mm": 11.96,
-      "perimeter_est_mm": 340.07,
-      "area_est_mm2": 8997.44
+      "width_mm": 159.88,
+      "depth_mm": 45.96,
+      "ap_center_offset_mm": 24.35,
+      "lat_center_offset_mm": -5.57,
+      "perimeter_est_mm": 348.62,
+      "area_est_mm2": 5771.86
     },
     {
       "z_mm": 438.0,
-      "width_mm": 96.23,
-      "depth_mm": 125.26,
-      "ap_center_offset_mm": 6.7,
-      "lat_center_offset_mm": 9.85,
-      "perimeter_est_mm": 349.4,
-      "area_est_mm2": 9466.49
+      "width_mm": 161.51,
+      "depth_mm": 44.57,
+      "ap_center_offset_mm": 25.16,
+      "lat_center_offset_mm": -6.96,
+      "perimeter_est_mm": 350.34,
+      "area_est_mm2": 5653.78
     },
     {
       "z_mm": 440.0,
-      "width_mm": 97.8,
-      "depth_mm": 125.26,
-      "ap_center_offset_mm": 6.7,
-      "lat_center_offset_mm": 8.44,
-      "perimeter_est_mm": 351.71,
-      "area_est_mm2": 9621.68
+      "width_mm": 161.51,
+      "depth_mm": 44.57,
+      "ap_center_offset_mm": 25.16,
+      "lat_center_offset_mm": -6.96,
+      "perimeter_est_mm": 350.34,
+      "area_est_mm2": 5653.78
     },
     {
       "z_mm": 442.0,
-      "width_mm": 98.59,
-      "depth_mm": 125.26,
-      "ap_center_offset_mm": 7.1,
-      "lat_center_offset_mm": 7.04,
-      "perimeter_est_mm": 352.87,
-      "area_est_mm2": 9699.27
+      "width_mm": 161.51,
+      "depth_mm": 45.27,
+      "ap_center_offset_mm": 25.97,
+      "lat_center_offset_mm": -6.62,
+      "perimeter_est_mm": 351.01,
+      "area_est_mm2": 5742.12
     },
     {
       "z_mm": 444.0,
-      "width_mm": 100.17,
-      "depth_mm": 126.67,
-      "ap_center_offset_mm": 7.89,
-      "lat_center_offset_mm": 4.93,
-      "perimeter_est_mm": 357.53,
-      "area_est_mm2": 9965.18
+      "width_mm": 162.32,
+      "depth_mm": 46.66,
+      "ap_center_offset_mm": 26.38,
+      "lat_center_offset_mm": -5.92,
+      "perimeter_est_mm": 353.92,
+      "area_est_mm2": 5948.54
     },
     {
       "z_mm": 446.0,
-      "width_mm": 101.75,
-      "depth_mm": 128.07,
-      "ap_center_offset_mm": 7.89,
-      "lat_center_offset_mm": 4.22,
-      "perimeter_est_mm": 362.19,
-      "area_est_mm2": 10234.58
+      "width_mm": 163.13,
+      "depth_mm": 46.66,
+      "ap_center_offset_mm": 27.59,
+      "lat_center_offset_mm": -6.62,
+      "perimeter_est_mm": 355.46,
+      "area_est_mm2": 5978.28
     },
     {
       "z_mm": 448.0,
-      "width_mm": 103.32,
-      "depth_mm": 132.3,
-      "ap_center_offset_mm": 7.89,
-      "lat_center_offset_mm": 2.11,
-      "perimeter_est_mm": 371.51,
-      "area_est_mm2": 10735.89
+      "width_mm": 163.94,
+      "depth_mm": 45.27,
+      "ap_center_offset_mm": 28.0,
+      "lat_center_offset_mm": -7.31,
+      "perimeter_est_mm": 355.64,
+      "area_est_mm2": 5828.68
     },
     {
       "z_mm": 450.0,
-      "width_mm": 105.69,
-      "depth_mm": 135.11,
-      "ap_center_offset_mm": 8.28,
-      "lat_center_offset_mm": 0.7,
-      "perimeter_est_mm": 379.66,
-      "area_est_mm2": 11215.41
+      "width_mm": 165.57,
+      "depth_mm": 45.27,
+      "ap_center_offset_mm": 28.81,
+      "lat_center_offset_mm": -7.31,
+      "perimeter_est_mm": 358.73,
+      "area_est_mm2": 5886.39
     },
     {
       "z_mm": 452.0,
-      "width_mm": 105.69,
-      "depth_mm": 139.33,
-      "ap_center_offset_mm": 8.28,
-      "lat_center_offset_mm": 0.0,
-      "perimeter_est_mm": 386.7,
-      "area_est_mm2": 11565.89
+      "width_mm": 167.19,
+      "depth_mm": 44.57,
+      "ap_center_offset_mm": 29.62,
+      "lat_center_offset_mm": -6.96,
+      "perimeter_est_mm": 361.15,
+      "area_est_mm2": 5852.65
     },
     {
       "z_mm": 454.0,
-      "width_mm": 108.06,
-      "depth_mm": 139.33,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -1.41,
-      "perimeter_est_mm": 390.15,
-      "area_est_mm2": 11824.83
+      "width_mm": 170.43,
+      "depth_mm": 42.48,
+      "ap_center_offset_mm": 30.43,
+      "lat_center_offset_mm": -5.92,
+      "perimeter_est_mm": 365.4,
+      "area_est_mm2": 5686.63
     },
     {
       "z_mm": 456.0,
-      "width_mm": 109.63,
-      "depth_mm": 142.15,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -1.41,
-      "perimeter_est_mm": 397.15,
-      "area_est_mm2": 12239.83
+      "width_mm": 172.06,
+      "depth_mm": 39.7,
+      "ap_center_offset_mm": 31.25,
+      "lat_center_offset_mm": -5.22,
+      "perimeter_est_mm": 366.0,
+      "area_est_mm2": 5364.34
     },
     {
       "z_mm": 458.0,
-      "width_mm": 111.21,
-      "depth_mm": 147.78,
-      "ap_center_offset_mm": 9.46,
-      "lat_center_offset_mm": -4.22,
-      "perimeter_est_mm": 408.85,
-      "area_est_mm2": 12907.66
+      "width_mm": 174.49,
+      "depth_mm": 39.7,
+      "ap_center_offset_mm": 31.65,
+      "lat_center_offset_mm": -5.22,
+      "perimeter_est_mm": 370.68,
+      "area_est_mm2": 5440.25
     },
     {
       "z_mm": 460.0,
-      "width_mm": 112.79,
-      "depth_mm": 150.59,
-      "ap_center_offset_mm": 9.46,
-      "lat_center_offset_mm": -5.63,
-      "perimeter_est_mm": 415.85,
-      "area_est_mm2": 13340.09
+      "width_mm": 176.12,
+      "depth_mm": 40.39,
+      "ap_center_offset_mm": 31.65,
+      "lat_center_offset_mm": -6.27,
+      "perimeter_est_mm": 374.42,
+      "area_est_mm2": 5587.19
     },
     {
       "z_mm": 462.0,
-      "width_mm": 115.15,
-      "depth_mm": 154.81,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -6.33,
-      "perimeter_est_mm": 426.36,
-      "area_est_mm2": 14001.82
+      "width_mm": 176.93,
+      "depth_mm": 41.09,
+      "ap_center_offset_mm": 31.25,
+      "lat_center_offset_mm": -6.62,
+      "perimeter_est_mm": 376.6,
+      "area_est_mm2": 5709.71
     },
     {
       "z_mm": 464.0,
-      "width_mm": 115.94,
-      "depth_mm": 154.81,
-      "ap_center_offset_mm": 10.25,
-      "lat_center_offset_mm": -7.74,
-      "perimeter_est_mm": 427.5,
-      "area_est_mm2": 14097.73
+      "width_mm": 176.93,
+      "depth_mm": 39.7,
+      "ap_center_offset_mm": 30.43,
+      "lat_center_offset_mm": -6.62,
+      "perimeter_est_mm": 375.37,
+      "area_est_mm2": 5516.16
     },
     {
       "z_mm": 466.0,
-      "width_mm": 118.31,
-      "depth_mm": 160.44,
-      "ap_center_offset_mm": 10.65,
-      "lat_center_offset_mm": -10.56,
-      "perimeter_est_mm": 440.37,
-      "area_est_mm2": 14908.54
+      "width_mm": 105.51,
+      "depth_mm": 38.3,
+      "ap_center_offset_mm": -6.9,
+      "lat_center_offset_mm": -6.62,
+      "perimeter_est_mm": 238.41,
+      "area_est_mm2": 3174.03
     },
     {
       "z_mm": 468.0,
-      "width_mm": 119.1,
-      "depth_mm": 166.07,
-      "ap_center_offset_mm": 11.04,
-      "lat_center_offset_mm": -11.96,
-      "perimeter_est_mm": 450.99,
-      "area_est_mm2": 15534.53
+      "width_mm": 105.51,
+      "depth_mm": 36.91,
+      "ap_center_offset_mm": -7.71,
+      "lat_center_offset_mm": -6.62,
+      "perimeter_est_mm": 236.88,
+      "area_est_mm2": 3058.61
     },
     {
       "z_mm": 470.0,
-      "width_mm": 120.68,
-      "depth_mm": 170.3,
-      "ap_center_offset_mm": 11.04,
-      "lat_center_offset_mm": -12.67,
-      "perimeter_est_mm": 460.39,
-      "area_est_mm2": 16140.46
+      "width_mm": 106.32,
+      "depth_mm": 35.52,
+      "ap_center_offset_mm": -8.12,
+      "lat_center_offset_mm": -6.62,
+      "perimeter_est_mm": 236.91,
+      "area_est_mm2": 2965.84
     },
     {
       "z_mm": 472.0,
-      "width_mm": 121.46,
-      "depth_mm": 175.93,
-      "ap_center_offset_mm": 10.65,
-      "lat_center_offset_mm": -15.48,
-      "perimeter_est_mm": 471.06,
-      "area_est_mm2": 16783.01
+      "width_mm": 106.32,
+      "depth_mm": 34.13,
+      "ap_center_offset_mm": -8.12,
+      "lat_center_offset_mm": -6.62,
+      "perimeter_est_mm": 235.44,
+      "area_est_mm2": 2849.53
     },
     {
       "z_mm": 474.0,
-      "width_mm": 122.25,
-      "depth_mm": 177.33,
-      "ap_center_offset_mm": 10.25,
-      "lat_center_offset_mm": -17.59,
-      "perimeter_est_mm": 474.57,
-      "area_est_mm2": 17027.12
+      "width_mm": 107.13,
+      "depth_mm": 33.43,
+      "ap_center_offset_mm": -8.52,
+      "lat_center_offset_mm": -6.27,
+      "perimeter_est_mm": 236.25,
+      "area_est_mm2": 2812.68
     },
     {
       "z_mm": 476.0,
-      "width_mm": 123.04,
-      "depth_mm": 178.74,
-      "ap_center_offset_mm": 10.65,
-      "lat_center_offset_mm": -19.7,
-      "perimeter_est_mm": 478.09,
-      "area_est_mm2": 17272.98
+      "width_mm": 107.94,
+      "depth_mm": 32.04,
+      "ap_center_offset_mm": -8.93,
+      "lat_center_offset_mm": -6.27,
+      "perimeter_est_mm": 236.36,
+      "area_est_mm2": 2715.91
     },
     {
       "z_mm": 478.0,
-      "width_mm": 123.04,
-      "depth_mm": 178.74,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -21.11,
-      "perimeter_est_mm": 478.09,
-      "area_est_mm2": 17272.98
+      "width_mm": 108.75,
+      "depth_mm": 31.34,
+      "ap_center_offset_mm": -9.33,
+      "lat_center_offset_mm": -5.92,
+      "perimeter_est_mm": 237.21,
+      "area_est_mm2": 2676.84
     },
     {
       "z_mm": 480.0,
-      "width_mm": 123.04,
-      "depth_mm": 177.33,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -21.81,
-      "perimeter_est_mm": 475.69,
-      "area_est_mm2": 17136.98
+      "width_mm": 108.75,
+      "depth_mm": 30.64,
+      "ap_center_offset_mm": -9.33,
+      "lat_center_offset_mm": -5.57,
+      "perimeter_est_mm": 236.52,
+      "area_est_mm2": 2617.36
     },
     {
       "z_mm": 482.0,
-      "width_mm": 123.83,
-      "depth_mm": 177.33,
-      "ap_center_offset_mm": 9.46,
-      "lat_center_offset_mm": -21.81,
-      "perimeter_est_mm": 476.81,
-      "area_est_mm2": 17246.83
+      "width_mm": 108.75,
+      "depth_mm": 29.25,
+      "ap_center_offset_mm": -9.33,
+      "lat_center_offset_mm": -6.27,
+      "perimeter_est_mm": 235.17,
+      "area_est_mm2": 2498.39
     },
     {
       "z_mm": 484.0,
-      "width_mm": 126.2,
-      "depth_mm": 174.52,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -24.63,
-      "perimeter_est_mm": 475.42,
-      "area_est_mm2": 17297.4
+      "width_mm": 108.75,
+      "depth_mm": 27.16,
+      "ap_center_offset_mm": -8.52,
+      "lat_center_offset_mm": -6.62,
+      "perimeter_est_mm": 233.21,
+      "area_est_mm2": 2319.93
     },
     {
       "z_mm": 486.0,
-      "width_mm": 127.77,
-      "depth_mm": 177.33,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -26.04,
-      "perimeter_est_mm": 482.43,
-      "area_est_mm2": 17796.09
+      "width_mm": 108.75,
+      "depth_mm": 26.46,
+      "ap_center_offset_mm": -8.52,
+      "lat_center_offset_mm": -6.27,
+      "perimeter_est_mm": 232.57,
+      "area_est_mm2": 2260.45
     },
     {
       "z_mm": 488.0,
-      "width_mm": 128.56,
-      "depth_mm": 177.33,
-      "ap_center_offset_mm": 9.46,
-      "lat_center_offset_mm": -26.04,
-      "perimeter_est_mm": 483.56,
-      "area_est_mm2": 17905.94
+      "width_mm": 108.75,
+      "depth_mm": 27.16,
+      "ap_center_offset_mm": -8.52,
+      "lat_center_offset_mm": -5.92,
+      "perimeter_est_mm": 233.21,
+      "area_est_mm2": 2319.93
     },
     {
       "z_mm": 490.0,
-      "width_mm": 130.14,
-      "depth_mm": 180.15,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -26.04,
-      "perimeter_est_mm": 490.57,
-      "area_est_mm2": 18413.36
+      "width_mm": 110.38,
+      "depth_mm": 27.16,
+      "ap_center_offset_mm": -8.52,
+      "lat_center_offset_mm": -5.22,
+      "perimeter_est_mm": 236.32,
+      "area_est_mm2": 2354.56
     },
     {
       "z_mm": 492.0,
-      "width_mm": 131.72,
-      "depth_mm": 180.15,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -26.04,
-      "perimeter_est_mm": 492.84,
-      "area_est_mm2": 18636.55
+      "width_mm": 111.19,
+      "depth_mm": 27.16,
+      "ap_center_offset_mm": -8.93,
+      "lat_center_offset_mm": -4.53,
+      "perimeter_est_mm": 237.87,
+      "area_est_mm2": 2371.87
     },
     {
       "z_mm": 494.0,
-      "width_mm": 131.72,
-      "depth_mm": 175.93,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -26.74,
-      "perimeter_est_mm": 485.74,
-      "area_est_mm2": 18199.75
+      "width_mm": 113.62,
+      "depth_mm": 26.46,
+      "ap_center_offset_mm": -9.33,
+      "lat_center_offset_mm": -4.18,
+      "perimeter_est_mm": 241.92,
+      "area_est_mm2": 2361.66
     },
     {
       "z_mm": 496.0,
-      "width_mm": 131.72,
-      "depth_mm": 175.93,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -28.15,
-      "perimeter_est_mm": 485.74,
-      "area_est_mm2": 18199.75
+      "width_mm": 115.25,
+      "depth_mm": 27.16,
+      "ap_center_offset_mm": -9.33,
+      "lat_center_offset_mm": -3.83,
+      "perimeter_est_mm": 245.66,
+      "area_est_mm2": 2458.43
     },
     {
       "z_mm": 498.0,
-      "width_mm": 131.72,
-      "depth_mm": 171.7,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -31.67,
-      "perimeter_est_mm": 478.69,
-      "area_est_mm2": 17762.96
+      "width_mm": 116.06,
+      "depth_mm": 26.46,
+      "ap_center_offset_mm": -9.74,
+      "lat_center_offset_mm": -3.48,
+      "perimeter_est_mm": 246.6,
+      "area_est_mm2": 2412.27
     },
     {
       "z_mm": 500.0,
-      "width_mm": 131.72,
-      "depth_mm": 171.7,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -33.07,
-      "perimeter_est_mm": 478.69,
-      "area_est_mm2": 17762.96
+      "width_mm": 116.06,
+      "depth_mm": 26.46,
+      "ap_center_offset_mm": -10.55,
+      "lat_center_offset_mm": -2.79,
+      "perimeter_est_mm": 246.6,
+      "area_est_mm2": 2412.27
     },
     {
       "z_mm": 502.0,
-      "width_mm": 132.51,
-      "depth_mm": 171.7,
-      "ap_center_offset_mm": 9.07,
-      "lat_center_offset_mm": -34.48,
-      "perimeter_est_mm": 479.84,
-      "area_est_mm2": 17869.33
+      "width_mm": 116.87,
+      "depth_mm": 26.46,
+      "ap_center_offset_mm": -10.96,
+      "lat_center_offset_mm": -2.79,
+      "perimeter_est_mm": 248.16,
+      "area_est_mm2": 2429.13
     },
     {
       "z_mm": 504.0,
-      "width_mm": 132.51,
-      "depth_mm": 173.11,
-      "ap_center_offset_mm": 9.07,
-      "lat_center_offset_mm": -36.59,
-      "perimeter_est_mm": 482.18,
-      "area_est_mm2": 18015.8
+      "width_mm": 117.68,
+      "depth_mm": 25.77,
+      "ap_center_offset_mm": -11.36,
+      "lat_center_offset_mm": -2.44,
+      "perimeter_est_mm": 249.12,
+      "area_est_mm2": 2381.64
     },
     {
       "z_mm": 506.0,
-      "width_mm": 132.51,
-      "depth_mm": 171.7,
-      "ap_center_offset_mm": 9.07,
-      "lat_center_offset_mm": -37.3,
-      "perimeter_est_mm": 479.84,
-      "area_est_mm2": 17869.33
+      "width_mm": 118.49,
+      "depth_mm": 25.07,
+      "ap_center_offset_mm": -10.96,
+      "lat_center_offset_mm": -2.09,
+      "perimeter_est_mm": 250.1,
+      "area_est_mm2": 2333.25
     },
     {
       "z_mm": 508.0,
-      "width_mm": 133.3,
-      "depth_mm": 170.3,
-      "ap_center_offset_mm": 9.46,
-      "lat_center_offset_mm": -38.0,
-      "perimeter_est_mm": 478.65,
-      "area_est_mm2": 17828.35
+      "width_mm": 119.3,
+      "depth_mm": 24.38,
+      "ap_center_offset_mm": -10.55,
+      "lat_center_offset_mm": -2.44,
+      "perimeter_est_mm": 251.08,
+      "area_est_mm2": 2283.97
     },
     {
       "z_mm": 510.0,
-      "width_mm": 135.66,
-      "depth_mm": 168.89,
-      "ap_center_offset_mm": 9.07,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 479.81,
-      "area_est_mm2": 17994.87
+      "width_mm": 118.49,
+      "depth_mm": 23.68,
+      "ap_center_offset_mm": -10.14,
+      "lat_center_offset_mm": -2.09,
+      "perimeter_est_mm": 248.94,
+      "area_est_mm2": 2203.62
     },
     {
       "z_mm": 512.0,
-      "width_mm": 136.45,
-      "depth_mm": 164.67,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -39.41,
-      "perimeter_est_mm": 474.03,
-      "area_est_mm2": 17647.01
+      "width_mm": 117.68,
+      "depth_mm": 22.98,
+      "ap_center_offset_mm": -10.55,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 246.8,
+      "area_est_mm2": 2124.16
     },
     {
       "z_mm": 514.0,
-      "width_mm": 138.03,
-      "depth_mm": 161.85,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -39.41,
-      "perimeter_est_mm": 471.79,
-      "area_est_mm2": 17545.87
+      "width_mm": 116.87,
+      "depth_mm": 22.98,
+      "ap_center_offset_mm": -10.96,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 245.22,
+      "area_est_mm2": 2109.51
     },
     {
       "z_mm": 516.0,
-      "width_mm": 138.03,
-      "depth_mm": 160.44,
-      "ap_center_offset_mm": 8.68,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 469.5,
-      "area_est_mm2": 17393.3
+      "width_mm": 116.87,
+      "depth_mm": 22.29,
+      "ap_center_offset_mm": -10.96,
+      "lat_center_offset_mm": -1.39,
+      "perimeter_est_mm": 244.66,
+      "area_est_mm2": 2045.59
     },
     {
       "z_mm": 518.0,
-      "width_mm": 138.82,
-      "depth_mm": 157.63,
-      "ap_center_offset_mm": 9.07,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 466.13,
-      "area_est_mm2": 17185.8
+      "width_mm": 116.87,
+      "depth_mm": 20.89,
+      "ap_center_offset_mm": -11.77,
+      "lat_center_offset_mm": -1.39,
+      "perimeter_est_mm": 243.57,
+      "area_est_mm2": 1917.74
     },
     {
       "z_mm": 520.0,
-      "width_mm": 138.82,
-      "depth_mm": 156.22,
-      "ap_center_offset_mm": 9.07,
-      "lat_center_offset_mm": -38.0,
-      "perimeter_est_mm": 463.85,
-      "area_est_mm2": 17032.35
+      "width_mm": 117.68,
+      "depth_mm": 20.2,
+      "ap_center_offset_mm": -12.17,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 244.62,
+      "area_est_mm2": 1866.69
     },
     {
       "z_mm": 522.0,
-      "width_mm": 138.82,
-      "depth_mm": 152.0,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 457.05,
-      "area_est_mm2": 16572.02
+      "width_mm": 117.68,
+      "depth_mm": 19.5,
+      "ap_center_offset_mm": -12.99,
+      "lat_center_offset_mm": -1.39,
+      "perimeter_est_mm": 244.1,
+      "area_est_mm2": 1802.32
     },
     {
       "z_mm": 524.0,
-      "width_mm": 138.82,
-      "depth_mm": 152.0,
-      "ap_center_offset_mm": 10.65,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 457.05,
-      "area_est_mm2": 16572.02
+      "width_mm": 117.68,
+      "depth_mm": 19.5,
+      "ap_center_offset_mm": -12.99,
+      "lat_center_offset_mm": -1.39,
+      "perimeter_est_mm": 244.1,
+      "area_est_mm2": 1802.32
     },
     {
       "z_mm": 526.0,
-      "width_mm": 138.03,
-      "depth_mm": 149.19,
-      "ap_center_offset_mm": 11.04,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 451.32,
-      "area_est_mm2": 16172.72
+      "width_mm": 116.87,
+      "depth_mm": 18.8,
+      "ap_center_offset_mm": -12.58,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 242.01,
+      "area_est_mm2": 1725.96
     },
     {
       "z_mm": 528.0,
-      "width_mm": 138.82,
-      "depth_mm": 149.19,
-      "ap_center_offset_mm": 11.44,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 452.54,
-      "area_est_mm2": 16265.13
+      "width_mm": 116.06,
+      "depth_mm": 18.8,
+      "ap_center_offset_mm": -11.36,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 240.42,
+      "area_est_mm2": 1713.98
     },
     {
       "z_mm": 530.0,
-      "width_mm": 139.61,
-      "depth_mm": 147.78,
-      "ap_center_offset_mm": 11.83,
-      "lat_center_offset_mm": -38.0,
-      "perimeter_est_mm": 451.51,
-      "area_est_mm2": 16203.23
+      "width_mm": 74.67,
+      "depth_mm": 17.41,
+      "ap_center_offset_mm": 10.14,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 158.99,
+      "area_est_mm2": 1021.02
     },
     {
       "z_mm": 532.0,
-      "width_mm": 139.61,
-      "depth_mm": 143.56,
-      "ap_center_offset_mm": 12.62,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 444.81,
-      "area_est_mm2": 15740.28
+      "width_mm": 76.29,
+      "depth_mm": 17.41,
+      "ap_center_offset_mm": 10.14,
+      "lat_center_offset_mm": -1.74,
+      "perimeter_est_mm": 162.11,
+      "area_est_mm2": 1043.21
     },
     {
       "z_mm": 534.0,
-      "width_mm": 139.61,
-      "depth_mm": 143.56,
-      "ap_center_offset_mm": 12.62,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 444.81,
-      "area_est_mm2": 15740.28
+      "width_mm": 77.1,
+      "depth_mm": 16.71,
+      "ap_center_offset_mm": 9.74,
+      "lat_center_offset_mm": -1.39,
+      "perimeter_est_mm": 163.07,
+      "area_est_mm2": 1012.14
     },
     {
       "z_mm": 536.0,
-      "width_mm": 140.39,
-      "depth_mm": 143.56,
-      "ap_center_offset_mm": 13.01,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 446.04,
-      "area_est_mm2": 15829.21
+      "width_mm": 77.1,
+      "depth_mm": 16.71,
+      "ap_center_offset_mm": 9.74,
+      "lat_center_offset_mm": -0.7,
+      "perimeter_est_mm": 163.07,
+      "area_est_mm2": 1012.14
     },
     {
       "z_mm": 538.0,
-      "width_mm": 141.18,
-      "depth_mm": 142.15,
-      "ap_center_offset_mm": 13.41,
-      "lat_center_offset_mm": -38.0,
-      "perimeter_est_mm": 445.06,
-      "area_est_mm2": 15762.08
+      "width_mm": 77.1,
+      "depth_mm": 16.02,
+      "ap_center_offset_mm": 9.74,
+      "lat_center_offset_mm": 0.35,
+      "perimeter_est_mm": 162.48,
+      "area_est_mm2": 969.97
     },
     {
       "z_mm": 540.0,
-      "width_mm": 141.18,
-      "depth_mm": 142.15,
-      "ap_center_offset_mm": 13.41,
-      "lat_center_offset_mm": -38.0,
-      "perimeter_est_mm": 445.06,
-      "area_est_mm2": 15762.08
+      "width_mm": 78.72,
+      "depth_mm": 16.02,
+      "ap_center_offset_mm": 9.74,
+      "lat_center_offset_mm": 1.04,
+      "perimeter_est_mm": 165.63,
+      "area_est_mm2": 990.39
     },
     {
       "z_mm": 542.0,
-      "width_mm": 140.39,
-      "depth_mm": 140.74,
-      "ap_center_offset_mm": 13.01,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 441.61,
-      "area_est_mm2": 15518.83
+      "width_mm": 79.54,
+      "depth_mm": 16.02,
+      "ap_center_offset_mm": 10.14,
+      "lat_center_offset_mm": 1.74,
+      "perimeter_est_mm": 167.2,
+      "area_est_mm2": 1000.6
     },
     {
       "z_mm": 544.0,
-      "width_mm": 138.82,
-      "depth_mm": 139.33,
-      "ap_center_offset_mm": 12.23,
-      "lat_center_offset_mm": -38.0,
-      "perimeter_est_mm": 436.92,
-      "area_est_mm2": 15191.02
+      "width_mm": 79.54,
+      "depth_mm": 15.32,
+      "ap_center_offset_mm": 10.14,
+      "lat_center_offset_mm": 2.09,
+      "perimeter_est_mm": 166.63,
+      "area_est_mm2": 957.09
     },
     {
       "z_mm": 546.0,
-      "width_mm": 138.82,
-      "depth_mm": 140.74,
-      "ap_center_offset_mm": 12.23,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 439.13,
-      "area_est_mm2": 15344.46
+      "width_mm": 79.54,
+      "depth_mm": 14.63,
+      "ap_center_offset_mm": 10.14,
+      "lat_center_offset_mm": 2.44,
+      "perimeter_est_mm": 166.08,
+      "area_est_mm2": 913.59
     },
     {
       "z_mm": 548.0,
-      "width_mm": 138.82,
-      "depth_mm": 140.74,
-      "ap_center_offset_mm": 12.23,
-      "lat_center_offset_mm": -37.3,
-      "perimeter_est_mm": 439.13,
-      "area_est_mm2": 15344.46
+      "width_mm": 79.54,
+      "depth_mm": 13.93,
+      "ap_center_offset_mm": 9.33,
+      "lat_center_offset_mm": 2.79,
+      "perimeter_est_mm": 165.54,
+      "area_est_mm2": 870.08
     },
     {
       "z_mm": 550.0,
-      "width_mm": 139.61,
-      "depth_mm": 140.74,
-      "ap_center_offset_mm": 11.83,
-      "lat_center_offset_mm": -37.3,
-      "perimeter_est_mm": 440.37,
-      "area_est_mm2": 15431.65
+      "width_mm": 79.54,
+      "depth_mm": 13.23,
+      "ap_center_offset_mm": 9.33,
+      "lat_center_offset_mm": 3.13,
+      "perimeter_est_mm": 165.02,
+      "area_est_mm2": 826.58
     },
     {
       "z_mm": 552.0,
-      "width_mm": 138.82,
-      "depth_mm": 139.33,
-      "ap_center_offset_mm": 11.44,
-      "lat_center_offset_mm": -38.0,
-      "perimeter_est_mm": 436.92,
-      "area_est_mm2": 15191.02
+      "width_mm": 79.54,
+      "depth_mm": 13.23,
+      "ap_center_offset_mm": 9.33,
+      "lat_center_offset_mm": 3.83,
+      "perimeter_est_mm": 165.02,
+      "area_est_mm2": 826.58
     },
     {
       "z_mm": 554.0,
-      "width_mm": 138.82,
-      "depth_mm": 136.52,
-      "ap_center_offset_mm": 11.44,
-      "lat_center_offset_mm": -38.0,
-      "perimeter_est_mm": 432.5,
-      "area_est_mm2": 14884.13
+      "width_mm": 78.72,
+      "depth_mm": 12.54,
+      "ap_center_offset_mm": 8.93,
+      "lat_center_offset_mm": 3.48,
+      "perimeter_est_mm": 162.93,
+      "area_est_mm2": 775.09
     },
     {
       "z_mm": 556.0,
-      "width_mm": 138.03,
-      "depth_mm": 136.52,
-      "ap_center_offset_mm": 11.04,
-      "lat_center_offset_mm": -39.41,
-      "perimeter_est_mm": 431.26,
-      "area_est_mm2": 14799.56
+      "width_mm": 78.72,
+      "depth_mm": 12.54,
+      "ap_center_offset_mm": 8.93,
+      "lat_center_offset_mm": 3.48,
+      "perimeter_est_mm": 162.93,
+      "area_est_mm2": 775.09
     },
     {
       "z_mm": 558.0,
-      "width_mm": 137.24,
-      "depth_mm": 135.11,
-      "ap_center_offset_mm": 10.65,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 427.81,
-      "area_est_mm2": 14563.29
+      "width_mm": 77.91,
+      "depth_mm": 11.14,
+      "ap_center_offset_mm": 8.52,
+      "lat_center_offset_mm": 3.48,
+      "perimeter_est_mm": 160.36,
+      "area_est_mm2": 681.86
     },
     {
       "z_mm": 560.0,
-      "width_mm": 137.24,
-      "depth_mm": 135.11,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -38.7,
-      "perimeter_est_mm": 427.81,
-      "area_est_mm2": 14563.29
+      "width_mm": 77.91,
+      "depth_mm": 9.75,
+      "ap_center_offset_mm": 7.71,
+      "lat_center_offset_mm": 3.48,
+      "perimeter_est_mm": 159.46,
+      "area_est_mm2": 596.63
     },
     {
       "z_mm": 562.0,
-      "width_mm": 137.24,
-      "depth_mm": 133.7,
-      "ap_center_offset_mm": 9.86,
-      "lat_center_offset_mm": -39.41,
-      "perimeter_est_mm": 425.61,
-      "area_est_mm2": 14411.59
+      "width_mm": 77.1,
+      "depth_mm": 9.05,
+      "ap_center_offset_mm": 7.3,
+      "lat_center_offset_mm": 3.83,
+      "perimeter_est_mm": 157.43,
+      "area_est_mm2": 548.24
     },
     {
       "z_mm": 564.0,
-      "width_mm": 88.34,
-      "depth_mm": 133.7,
-      "ap_center_offset_mm": -14.59,
-      "lat_center_offset_mm": -39.41,
-      "perimeter_est_mm": 352.43,
-      "area_est_mm2": 9276.43
+      "width_mm": 76.29,
+      "depth_mm": 11.14,
+      "ap_center_offset_mm": 7.71,
+      "lat_center_offset_mm": 4.18,
+      "perimeter_est_mm": 157.18,
+      "area_est_mm2": 667.66
     },
     {
       "z_mm": 566.0,
-      "width_mm": 89.13,
-      "depth_mm": 132.3,
-      "ap_center_offset_mm": -14.99,
-      "lat_center_offset_mm": -40.11,
-      "perimeter_est_mm": 351.12,
-      "area_est_mm2": 9260.73
+      "width_mm": 77.91,
+      "depth_mm": 12.54,
+      "ap_center_offset_mm": 8.52,
+      "lat_center_offset_mm": 4.88,
+      "perimeter_est_mm": 161.34,
+      "area_est_mm2": 767.1
     },
     {
       "z_mm": 568.0,
-      "width_mm": 89.92,
-      "depth_mm": 130.89,
-      "ap_center_offset_mm": -15.38,
-      "lat_center_offset_mm": -40.81,
-      "perimeter_est_mm": 349.83,
-      "area_est_mm2": 9243.3
+      "width_mm": 95.77,
+      "depth_mm": 13.93,
+      "ap_center_offset_mm": 16.64,
+      "lat_center_offset_mm": 5.57,
+      "perimeter_est_mm": 197.27,
+      "area_est_mm2": 1047.65
     },
     {
       "z_mm": 570.0,
-      "width_mm": 89.13,
-      "depth_mm": 129.48,
-      "ap_center_offset_mm": -15.77,
-      "lat_center_offset_mm": -41.52,
-      "perimeter_est_mm": 346.32,
-      "area_est_mm2": 9063.7
+      "width_mm": 99.83,
+      "depth_mm": 13.23,
+      "ap_center_offset_mm": 14.61,
+      "lat_center_offset_mm": 5.92,
+      "perimeter_est_mm": 204.78,
+      "area_est_mm2": 1037.44
     },
     {
       "z_mm": 572.0,
-      "width_mm": 89.13,
-      "depth_mm": 126.67,
-      "ap_center_offset_mm": -15.77,
-      "lat_center_offset_mm": -42.93,
-      "perimeter_est_mm": 341.54,
-      "area_est_mm2": 8866.66
+      "width_mm": 102.26,
+      "depth_mm": 13.23,
+      "ap_center_offset_mm": 13.39,
+      "lat_center_offset_mm": 5.92,
+      "perimeter_est_mm": 209.56,
+      "area_est_mm2": 1062.75
     },
     {
       "z_mm": 574.0,
-      "width_mm": 89.13,
-      "depth_mm": 125.26,
-      "ap_center_offset_mm": -15.77,
-      "lat_center_offset_mm": -43.63,
-      "perimeter_est_mm": 339.15,
-      "area_est_mm2": 8768.14
+      "width_mm": 103.07,
+      "depth_mm": 13.23,
+      "ap_center_offset_mm": 12.99,
+      "lat_center_offset_mm": 5.92,
+      "perimeter_est_mm": 211.16,
+      "area_est_mm2": 1071.18
     },
     {
       "z_mm": 576.0,
-      "width_mm": 89.13,
-      "depth_mm": 123.85,
-      "ap_center_offset_mm": -15.77,
-      "lat_center_offset_mm": -44.33,
-      "perimeter_est_mm": 336.77,
-      "area_est_mm2": 8669.62
+      "width_mm": 102.26,
+      "depth_mm": 13.23,
+      "ap_center_offset_mm": 13.39,
+      "lat_center_offset_mm": 5.92,
+      "perimeter_est_mm": 209.56,
+      "area_est_mm2": 1062.75
     },
     {
       "z_mm": 578.0,
-      "width_mm": 89.13,
-      "depth_mm": 123.85,
-      "ap_center_offset_mm": -15.77,
-      "lat_center_offset_mm": -44.33,
-      "perimeter_est_mm": 336.77,
-      "area_est_mm2": 8669.62
+      "width_mm": 100.64,
+      "depth_mm": 13.23,
+      "ap_center_offset_mm": 14.2,
+      "lat_center_offset_mm": 5.92,
+      "perimeter_est_mm": 206.37,
+      "area_est_mm2": 1045.88
     },
     {
       "z_mm": 580.0,
-      "width_mm": 89.13,
-      "depth_mm": 121.04,
-      "ap_center_offset_mm": -15.77,
-      "lat_center_offset_mm": -45.74,
-      "perimeter_est_mm": 332.03,
-      "area_est_mm2": 8472.59
+      "width_mm": 99.83,
+      "depth_mm": 12.54,
+      "ap_center_offset_mm": 14.61,
+      "lat_center_offset_mm": 6.27,
+      "perimeter_est_mm": 204.33,
+      "area_est_mm2": 982.84
     },
     {
       "z_mm": 582.0,
-      "width_mm": 89.13,
-      "depth_mm": 121.04,
-      "ap_center_offset_mm": -15.77,
-      "lat_center_offset_mm": -45.74,
-      "perimeter_est_mm": 332.03,
-      "area_est_mm2": 8472.59
+      "width_mm": 159.07,
+      "depth_mm": 11.84,
+      "ap_center_offset_mm": 46.67,
+      "lat_center_offset_mm": 6.62,
+      "perimeter_est_mm": 321.21,
+      "area_est_mm2": 1479.14
     },
     {
       "z_mm": 584.0,
-      "width_mm": 89.92,
-      "depth_mm": 119.63,
-      "ap_center_offset_mm": -16.17,
-      "lat_center_offset_mm": -46.44,
-      "perimeter_est_mm": 330.81,
-      "area_est_mm2": 8448.17
+      "width_mm": 156.64,
+      "depth_mm": 11.14,
+      "ap_center_offset_mm": 46.26,
+      "lat_center_offset_mm": 6.27,
+      "perimeter_est_mm": 316.07,
+      "area_est_mm2": 1370.83
     },
     {
       "z_mm": 586.0,
-      "width_mm": 89.92,
-      "depth_mm": 119.63,
-      "ap_center_offset_mm": -16.17,
-      "lat_center_offset_mm": -46.44,
-      "perimeter_est_mm": 330.81,
-      "area_est_mm2": 8448.17
-    },
-    {
-      "z_mm": 588.0,
-      "width_mm": 89.13,
-      "depth_mm": 118.22,
-      "ap_center_offset_mm": -15.77,
-      "lat_center_offset_mm": -47.15,
-      "perimeter_est_mm": 327.31,
-      "area_est_mm2": 8275.55
-    },
-    {
-      "z_mm": 590.0,
-      "width_mm": 88.34,
-      "depth_mm": 118.22,
-      "ap_center_offset_mm": -15.38,
-      "lat_center_offset_mm": -48.56,
-      "perimeter_est_mm": 326.16,
-      "area_est_mm2": 8202.31
-    },
-    {
-      "z_mm": 592.0,
-      "width_mm": 88.34,
-      "depth_mm": 116.81,
-      "ap_center_offset_mm": -15.38,
-      "lat_center_offset_mm": -49.26,
-      "perimeter_est_mm": 323.81,
-      "area_est_mm2": 8104.67
-    },
-    {
-      "z_mm": 594.0,
-      "width_mm": 88.34,
-      "depth_mm": 116.81,
-      "ap_center_offset_mm": -15.38,
-      "lat_center_offset_mm": -49.26,
-      "perimeter_est_mm": 323.81,
-      "area_est_mm2": 8104.67
-    },
-    {
-      "z_mm": 596.0,
-      "width_mm": 87.55,
-      "depth_mm": 116.81,
-      "ap_center_offset_mm": -14.99,
-      "lat_center_offset_mm": -49.26,
-      "perimeter_est_mm": 322.66,
-      "area_est_mm2": 8032.3
-    },
-    {
-      "z_mm": 598.0,
-      "width_mm": 88.34,
-      "depth_mm": 116.81,
-      "ap_center_offset_mm": -14.59,
-      "lat_center_offset_mm": -49.26,
-      "perimeter_est_mm": 323.81,
-      "area_est_mm2": 8104.67
-    },
-    {
-      "z_mm": 600.0,
-      "width_mm": 88.34,
-      "depth_mm": 116.81,
-      "ap_center_offset_mm": -14.59,
-      "lat_center_offset_mm": -49.26,
-      "perimeter_est_mm": 323.81,
-      "area_est_mm2": 8104.67
-    },
-    {
-      "z_mm": 602.0,
-      "width_mm": 89.13,
-      "depth_mm": 115.41,
-      "ap_center_offset_mm": -14.2,
-      "lat_center_offset_mm": -48.56,
-      "perimeter_est_mm": 322.61,
-      "area_est_mm2": 8078.51
-    },
-    {
-      "z_mm": 604.0,
-      "width_mm": 89.13,
-      "depth_mm": 115.41,
-      "ap_center_offset_mm": -14.2,
-      "lat_center_offset_mm": -48.56,
-      "perimeter_est_mm": 322.61,
-      "area_est_mm2": 8078.51
-    },
-    {
-      "z_mm": 606.0,
-      "width_mm": 88.34,
-      "depth_mm": 115.41,
-      "ap_center_offset_mm": -13.8,
-      "lat_center_offset_mm": -49.96,
-      "perimeter_est_mm": 321.46,
-      "area_est_mm2": 8007.02
-    },
-    {
-      "z_mm": 608.0,
-      "width_mm": 88.34,
-      "depth_mm": 112.59,
-      "ap_center_offset_mm": -13.8,
-      "lat_center_offset_mm": -51.37,
-      "perimeter_est_mm": 316.77,
-      "area_est_mm2": 7811.73
-    },
-    {
-      "z_mm": 610.0,
-      "width_mm": 87.55,
-      "depth_mm": 32.37,
-      "ap_center_offset_mm": -14.2,
-      "lat_center_offset_mm": -92.89,
-      "perimeter_est_mm": 198.48,
-      "area_est_mm2": 2225.82
-    },
-    {
-      "z_mm": 612.0,
-      "width_mm": 87.55,
-      "depth_mm": 32.37,
-      "ap_center_offset_mm": -14.2,
-      "lat_center_offset_mm": -92.89,
-      "perimeter_est_mm": 198.48,
-      "area_est_mm2": 2225.82
-    },
-    {
-      "z_mm": 614.0,
-      "width_mm": 87.55,
-      "depth_mm": 38.0,
-      "ap_center_offset_mm": -14.99,
-      "lat_center_offset_mm": -91.48,
-      "perimeter_est_mm": 204.97,
-      "area_est_mm2": 2612.92
-    },
-    {
-      "z_mm": 616.0,
-      "width_mm": 87.55,
-      "depth_mm": 36.59,
-      "ap_center_offset_mm": -14.99,
-      "lat_center_offset_mm": -90.78,
-      "perimeter_est_mm": 203.31,
-      "area_est_mm2": 2516.14
-    },
-    {
-      "z_mm": 618.0,
-      "width_mm": 87.55,
-      "depth_mm": 32.37,
-      "ap_center_offset_mm": -14.2,
-      "lat_center_offset_mm": -88.67,
-      "perimeter_est_mm": 198.48,
-      "area_est_mm2": 2225.82
-    },
-    {
-      "z_mm": 620.0,
-      "width_mm": 87.55,
-      "depth_mm": 28.15,
-      "ap_center_offset_mm": -13.41,
-      "lat_center_offset_mm": -87.96,
-      "perimeter_est_mm": 193.93,
-      "area_est_mm2": 1935.49
-    },
-    {
-      "z_mm": 622.0,
-      "width_mm": 87.55,
-      "depth_mm": 26.74,
-      "ap_center_offset_mm": -13.41,
-      "lat_center_offset_mm": -87.26,
-      "perimeter_est_mm": 192.47,
-      "area_est_mm2": 1838.72
-    },
-    {
-      "z_mm": 624.0,
-      "width_mm": 86.76,
-      "depth_mm": 25.33,
-      "ap_center_offset_mm": -13.8,
-      "lat_center_offset_mm": -86.56,
-      "perimeter_est_mm": 189.56,
-      "area_est_mm2": 1726.25
-    },
-    {
-      "z_mm": 626.0,
-      "width_mm": 85.18,
-      "depth_mm": 23.93,
-      "ap_center_offset_mm": -13.8,
-      "lat_center_offset_mm": -87.26,
-      "perimeter_est_mm": 185.18,
-      "area_est_mm2": 1600.71
-    },
-    {
-      "z_mm": 628.0,
-      "width_mm": 84.39,
-      "depth_mm": 23.93,
-      "ap_center_offset_mm": -14.2,
-      "lat_center_offset_mm": -87.26,
-      "perimeter_est_mm": 183.69,
-      "area_est_mm2": 1585.89
-    },
-    {
-      "z_mm": 630.0,
-      "width_mm": 63.89,
-      "depth_mm": 23.93,
-      "ap_center_offset_mm": -3.94,
-      "lat_center_offset_mm": -87.26,
-      "perimeter_est_mm": 145.18,
-      "area_est_mm2": 1200.53
-    },
-    {
-      "z_mm": 632.0,
-      "width_mm": 63.1,
-      "depth_mm": 23.93,
-      "ap_center_offset_mm": -4.34,
-      "lat_center_offset_mm": -85.85,
-      "perimeter_est_mm": 143.71,
-      "area_est_mm2": 1185.71
-    },
-    {
-      "z_mm": 634.0,
-      "width_mm": 62.31,
-      "depth_mm": 22.52,
-      "ap_center_offset_mm": -4.73,
-      "lat_center_offset_mm": -85.15,
-      "perimeter_est_mm": 140.68,
-      "area_est_mm2": 1102.01
-    },
-    {
-      "z_mm": 636.0,
-      "width_mm": 62.31,
-      "depth_mm": 21.11,
-      "ap_center_offset_mm": -4.73,
-      "lat_center_offset_mm": -85.85,
-      "perimeter_est_mm": 139.16,
-      "area_est_mm2": 1033.14
-    },
-    {
-      "z_mm": 638.0,
-      "width_mm": 62.31,
-      "depth_mm": 21.11,
-      "ap_center_offset_mm": -4.73,
-      "lat_center_offset_mm": -84.44,
-      "perimeter_est_mm": 139.16,
-      "area_est_mm2": 1033.14
-    },
-    {
-      "z_mm": 640.0,
-      "width_mm": 60.73,
-      "depth_mm": 21.11,
-      "ap_center_offset_mm": -4.73,
-      "lat_center_offset_mm": -84.44,
-      "perimeter_est_mm": 136.21,
-      "area_est_mm2": 1006.98
-    },
-    {
-      "z_mm": 642.0,
-      "width_mm": 60.73,
-      "depth_mm": 21.11,
-      "ap_center_offset_mm": -4.73,
-      "lat_center_offset_mm": -83.04,
-      "perimeter_est_mm": 136.21,
-      "area_est_mm2": 1006.98
-    },
-    {
-      "z_mm": 644.0,
-      "width_mm": 59.94,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.13,
-      "lat_center_offset_mm": -82.33,
-      "perimeter_est_mm": 133.23,
-      "area_est_mm2": 927.64
-    },
-    {
-      "z_mm": 646.0,
-      "width_mm": 59.94,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.13,
-      "lat_center_offset_mm": -82.33,
-      "perimeter_est_mm": 133.23,
-      "area_est_mm2": 927.64
-    },
-    {
-      "z_mm": 648.0,
-      "width_mm": 59.94,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.13,
-      "lat_center_offset_mm": -82.33,
-      "perimeter_est_mm": 133.23,
-      "area_est_mm2": 927.64
-    },
-    {
-      "z_mm": 650.0,
-      "width_mm": 60.73,
-      "depth_mm": 18.3,
-      "ap_center_offset_mm": -5.52,
-      "lat_center_offset_mm": -81.63,
-      "perimeter_est_mm": 133.26,
-      "area_est_mm2": 872.72
-    },
-    {
-      "z_mm": 652.0,
-      "width_mm": 60.73,
-      "depth_mm": 18.3,
-      "ap_center_offset_mm": -5.52,
-      "lat_center_offset_mm": -80.22,
-      "perimeter_est_mm": 133.26,
-      "area_est_mm2": 872.72
-    },
-    {
-      "z_mm": 654.0,
-      "width_mm": 60.73,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.52,
-      "lat_center_offset_mm": -79.52,
-      "perimeter_est_mm": 134.71,
-      "area_est_mm2": 939.85
-    },
-    {
-      "z_mm": 656.0,
-      "width_mm": 60.73,
-      "depth_mm": 18.3,
-      "ap_center_offset_mm": -5.52,
-      "lat_center_offset_mm": -80.22,
-      "perimeter_est_mm": 133.26,
-      "area_est_mm2": 872.72
-    },
-    {
-      "z_mm": 658.0,
-      "width_mm": 59.94,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.13,
-      "lat_center_offset_mm": -79.52,
-      "perimeter_est_mm": 133.23,
-      "area_est_mm2": 927.64
-    },
-    {
-      "z_mm": 660.0,
-      "width_mm": 58.37,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.13,
-      "lat_center_offset_mm": -78.11,
-      "perimeter_est_mm": 130.27,
-      "area_est_mm2": 903.23
-    },
-    {
-      "z_mm": 662.0,
-      "width_mm": 57.58,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.52,
-      "lat_center_offset_mm": -76.7,
-      "perimeter_est_mm": 128.8,
-      "area_est_mm2": 891.03
-    },
-    {
-      "z_mm": 664.0,
-      "width_mm": 57.58,
-      "depth_mm": 18.3,
-      "ap_center_offset_mm": -5.52,
-      "lat_center_offset_mm": -74.59,
-      "perimeter_est_mm": 127.31,
-      "area_est_mm2": 827.38
-    },
-    {
-      "z_mm": 666.0,
-      "width_mm": 56.0,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.52,
-      "lat_center_offset_mm": -75.3,
-      "perimeter_est_mm": 125.85,
-      "area_est_mm2": 866.61
-    },
-    {
-      "z_mm": 668.0,
-      "width_mm": 11.04,
-      "depth_mm": 21.11,
-      "ap_center_offset_mm": -5.92,
-      "lat_center_offset_mm": -74.59,
-      "perimeter_est_mm": 51.75,
-      "area_est_mm2": 183.09
-    },
-    {
-      "z_mm": 670.0,
-      "width_mm": 11.04,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.92,
-      "lat_center_offset_mm": -73.89,
-      "perimeter_est_mm": 49.26,
-      "area_est_mm2": 170.88
-    },
-    {
-      "z_mm": 672.0,
-      "width_mm": 11.04,
-      "depth_mm": 18.3,
-      "ap_center_offset_mm": -5.92,
-      "lat_center_offset_mm": -73.19,
-      "perimeter_est_mm": 46.79,
-      "area_est_mm2": 158.68
-    },
-    {
-      "z_mm": 674.0,
-      "width_mm": 11.04,
-      "depth_mm": 18.3,
-      "ap_center_offset_mm": -5.92,
-      "lat_center_offset_mm": -73.19,
-      "perimeter_est_mm": 46.79,
-      "area_est_mm2": 158.68
-    },
-    {
-      "z_mm": 676.0,
-      "width_mm": 9.46,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.92,
-      "lat_center_offset_mm": -73.89,
-      "perimeter_est_mm": 47.24,
-      "area_est_mm2": 146.47
-    },
-    {
-      "z_mm": 678.0,
-      "width_mm": 9.46,
-      "depth_mm": 19.7,
-      "ap_center_offset_mm": -5.92,
-      "lat_center_offset_mm": -72.48,
-      "perimeter_est_mm": 47.24,
-      "area_est_mm2": 146.47
-    },
-    {
-      "z_mm": 680.0,
-      "width_mm": 9.46,
-      "depth_mm": 16.89,
-      "ap_center_offset_mm": -5.92,
-      "lat_center_offset_mm": -69.67,
-      "perimeter_est_mm": 42.22,
-      "area_est_mm2": 125.55
-    },
-    {
-      "z_mm": 682.0,
-      "width_mm": 9.46,
-      "depth_mm": 14.07,
-      "ap_center_offset_mm": -5.92,
-      "lat_center_offset_mm": -68.26,
-      "perimeter_est_mm": 37.33,
-      "area_est_mm2": 104.62
-    },
-    {
-      "z_mm": 684.0,
-      "width_mm": 8.68,
-      "depth_mm": 11.26,
-      "ap_center_offset_mm": -5.52,
-      "lat_center_offset_mm": -66.85,
-      "perimeter_est_mm": 31.45,
-      "area_est_mm2": 76.72
-    },
-    {
-      "z_mm": 686.0,
-      "width_mm": 6.31,
-      "depth_mm": 8.44,
-      "ap_center_offset_mm": -5.13,
-      "lat_center_offset_mm": -68.26,
-      "perimeter_est_mm": 23.3,
-      "area_est_mm2": 41.85
-    },
-    {
-      "z_mm": 688.0,
-      "width_mm": 0.79,
-      "depth_mm": 1.41,
-      "ap_center_offset_mm": -4.73,
-      "lat_center_offset_mm": -68.26,
-      "perimeter_est_mm": 3.52,
-      "area_est_mm2": 0.87
+      "width_mm": 150.96,
+      "depth_mm": 9.75,
+      "ap_center_offset_mm": 45.86,
+      "lat_center_offset_mm": 6.27,
+      "perimeter_est_mm": 304.19,
+      "area_est_mm2": 1155.97
     }
   ],
   "artifacts": {

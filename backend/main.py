@@ -81,6 +81,7 @@ async def reconstruct_wrist_endpoint(
     wrist_width_mm: float = Form(56.0),
     wrist_depth_mm: float = Form(38.0),
     wrist_circumference_mm: float = Form(150.0),
+    palm_thickness_mm: Optional[float] = Form(26.0),
     trim_height_mm: float = Form(6.0)
 ):
     try:
@@ -102,7 +103,8 @@ async def reconstruct_wrist_endpoint(
         measurements = PhysicalMeasurements(
             wrist_width_mm=wrist_width_mm,
             wrist_depth_mm=wrist_depth_mm,
-            wrist_circumference_mm=wrist_circumference_mm
+            wrist_circumference_mm=wrist_circumference_mm,
+            palm_thickness_mm=palm_thickness_mm
         )
         anchor_engine = MeasurementAnchorEngine()
         step1_res = anchor_engine.process(
@@ -181,7 +183,12 @@ async def reconstruct_wrist_endpoint(
                 "target_depth_mm": step3_calip["target_depth_mm"],
                 "mesh_depth_mm": step3_calip["mesh_depth_mm"],
                 "depth_error_mm": step3_calip["depth_error_mm"],
-                "verdict_1mm": "PASSED (< 1 mm Error)" if (round(step3_calip["width_error_mm"], 4) <= 1.0 and round(step3_calip["depth_error_mm"], 4) <= 1.0) else "FAILED",
+                "target_palm_thickness_mm": step3_calip.get("target_palm_thickness_mm"),
+                "mesh_palm_thickness_mm": step3_calip.get("mesh_palm_thickness_mm"),
+                "palm_thickness_error_mm": step3_calip.get("palm_thickness_error_mm"),
+                "target_palm_width_mm": step3_calip.get("target_palm_width_mm"),
+                "mesh_palm_width_mm": step3_calip.get("mesh_palm_width_mm"),
+                "verdict_1mm": "PASSED (< 1 mm Error)" if (round(step3_calip["width_error_mm"], 4) <= 1.0 and round(step3_calip["depth_error_mm"], 4) <= 1.0 and (step3_calip.get("palm_thickness_error_mm") is None or round(step3_calip["palm_thickness_error_mm"], 4) <= 1.0)) else "FAILED",
                 "inspection_plane_z_mm": step3_calip["inspection_level_z_mm"],
                 "inspection_plane_ratio": round(step3_calip["inspection_level_z_mm"] / max(1.0, mesh_stats["bounding_box_mm"][2]), 4),
                 "handedness": step3_res["report"].get("handedness", "RIGHT")

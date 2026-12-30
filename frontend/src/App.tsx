@@ -24,6 +24,11 @@ interface AccuracyReport {
   target_depth_mm: number;
   mesh_depth_mm: number;
   depth_error_mm: number;
+  target_palm_thickness_mm?: number | null;
+  mesh_palm_thickness_mm?: number | null;
+  palm_thickness_error_mm?: number | null;
+  target_palm_width_mm?: number | null;
+  mesh_palm_width_mm?: number | null;
   verdict_1mm: string;
   inspection_plane_z_mm: number;
   inspection_plane_ratio?: number;
@@ -80,6 +85,7 @@ export default function App() {
   const [wristWidth, setWristWidth] = useState<number>(56.0);
   const [wristDepth, setWristDepth] = useState<number>(38.0);
   const [wristCircumference, setWristCircumference] = useState<number>(150.0);
+  const [palmThickness, setPalmThickness] = useState<number>(26.0);
 
   const [loading, setLoading] = useState(false);
   const [currentStep, setCurrentStep] = useState<string>('');
@@ -106,6 +112,7 @@ export default function App() {
       setWristWidth(56.0);
       setWristDepth(38.0);
       setWristCircumference(150.0);
+      setPalmThickness(26.0);
     } catch (err) {
       console.error('Failed to load sample data:', err);
     }
@@ -148,6 +155,7 @@ export default function App() {
       formData.append('wrist_width_mm', wristWidth.toString());
       formData.append('wrist_depth_mm', wristDepth.toString());
       formData.append('wrist_circumference_mm', wristCircumference.toString());
+      formData.append('palm_thickness_mm', palmThickness.toString());
       formData.append('trim_height_mm', '6.0');
 
       const response = await axios.post<ReconstructionResponse>(`${API_BASE}/reconstruct`, formData);
@@ -346,6 +354,32 @@ export default function App() {
                   </div>
                 </div>
 
+                {/* Palm / Knuckle Thickness */}
+                <div>
+                  <div className="flex justify-between text-xs text-gray-300 mb-1">
+                    <span>Palm / Knuckle Thickness</span>
+                    <span className="font-mono text-sky-400 font-semibold">{palmThickness.toFixed(1)} mm</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="range"
+                      min="18"
+                      max="42"
+                      step="0.5"
+                      value={palmThickness}
+                      onChange={(e) => setPalmThickness(parseFloat(e.target.value))}
+                      className="w-full accent-sky-500"
+                    />
+                    <input
+                      type="number"
+                      step="0.5"
+                      value={palmThickness}
+                      onChange={(e) => setPalmThickness(parseFloat(e.target.value) || 0)}
+                      className="w-16 rounded border border-gray-700 bg-gray-900 px-2 py-0.5 text-xs text-right font-mono text-white"
+                    />
+                  </div>
+                </div>
+
                 {/* Live Ellipse Consistency Badge */}
                 <div className="mt-2 rounded-lg bg-gray-900/80 p-2.5 border border-gray-800 text-[11px] text-gray-300 flex items-center justify-between">
                   <span>Theoretical Perimeter: <strong className="text-white font-mono">{theoreticalPerimeter.toFixed(1)} mm</strong></span>
@@ -511,13 +545,16 @@ export default function App() {
 
                     {/* Scale Bounding Box */}
                     <div className="rounded-xl border border-gray-800 bg-gray-900/60 p-3.5">
-                      <span className="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Physical Bounding Box</span>
+                      <span className="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Knuckle Fit &amp; Bounds</span>
                       <div className="mt-1 text-xs text-gray-300 font-mono space-y-0.5">
-                        <div>W: {result.mesh_statistics.bounding_box_mm[0].toFixed(1)} mm</div>
-                        <div>D: {result.mesh_statistics.bounding_box_mm[1].toFixed(1)} mm</div>
-                        <div>H: {result.mesh_statistics.bounding_box_mm[2].toFixed(1)} mm</div>
+                        {result.caliper_accuracy.mesh_palm_thickness_mm != null && (
+                          <div>Knuckle D: <strong className="text-sky-300">{result.caliper_accuracy.mesh_palm_thickness_mm.toFixed(1)} mm</strong></div>
+                        )}
+                        {result.caliper_accuracy.mesh_palm_width_mm != null && (
+                          <div>Palm W: <strong className="text-emerald-300">{result.caliper_accuracy.mesh_palm_width_mm.toFixed(1)} mm</strong></div>
+                        )}
+                        <div>Box: {result.mesh_statistics.bounding_box_mm[0].toFixed(0)} × {result.mesh_statistics.bounding_box_mm[1].toFixed(0)} × {result.mesh_statistics.bounding_box_mm[2].toFixed(0)} mm</div>
                       </div>
-                      <div className="mt-1 text-[11px] text-gray-400">Flush Cut Base at Z = 0.0 mm</div>
                     </div>
                   </div>
                 )}

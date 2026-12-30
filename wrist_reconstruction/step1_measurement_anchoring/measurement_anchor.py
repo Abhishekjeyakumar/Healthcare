@@ -29,6 +29,7 @@ class PhysicalMeasurements:
     wrist_width_mm: float           # Measured across radial to ulnar styloid (AP plane)
     wrist_depth_mm: float           # Measured palmar to dorsal at wrist crease (Lateral plane)
     wrist_circumference_mm: Optional[float] = None  # Measured with flexible tape
+    palm_thickness_mm: Optional[float] = None       # Measured dorsal-palmar at knuckles (MCP)
     forearm_length_mm: Optional[float] = None       # Optional reference length
 
     def validate(self) -> Dict[str, Any]:
@@ -166,6 +167,28 @@ def segment_arm_mask(img_gray: np.ndarray, view_name: str = "AP") -> np.ndarray:
     else:
         solid_mask = mask
 
+    # Suppress bright horizontal scanner-edge glare at the extreme top edge (<= 7% height)
+    ys_fg = np.where(np.any(solid_mask > 0, axis=1))[0]
+    if len(ys_fg) >= 20:
+        y0, y1 = int(ys_fg[0]), int(ys_fg[-1])
+        span = y1 - y0
+        ref_ws = [
+            int(np.ptp(np.where(solid_mask[y] > 0)[0]))
+            for y in range(y0 + int(0.08 * span), y0 + int(0.18 * span))
+            if np.any(solid_mask[y] > 0)
+        ]
+        if ref_ws:
+            max_finger_w = max(ref_ws)
+            ref_cols = np.where(solid_mask[y0 + int(0.08 * span)] > 0)[0]
+            if len(ref_cols) > 0:
+                cx_lo = max(0, int(ref_cols[0]) - 20)
+                cx_hi = min(w, int(ref_cols[-1]) + 20)
+                for y in range(y0, min(y1, y0 + int(0.07 * span))):
+                    cols = np.where(solid_mask[y] > 0)[0]
+                    if len(cols) > 0 and (cols[-1] - cols[0]) > 1.35 * max_finger_w:
+                        solid_mask[y, :cx_lo] = 0
+                        solid_mask[y, cx_hi:] = 0
+
     return solid_mask
 
 
@@ -233,7 +256,15 @@ def find_wrist_crease_row(mask: np.ndarray) -> Tuple[int, int, int]:
         mid_y = int(h * 0.75)
         return mid_y, int(w * 0.25), int(w * 0.75)
 
-    palm_cands = [r for r in solid_rows if r[0] <= y0 + int(0.78 * span)]
+    # On full-forearm X-rays (especially Lateral view), the proximal forearm at the
+    # bottom can be wider than the palm. Restrict palm search to the upper half when
+    # a wide forearm base is detected.
+    mid_ws = [r[3] for r in solid_rows if y0 + int(0.45 * span) <= r[0] <= y0 + int(0.65 * span)]
+    bot_ws = [r[3] for r in solid_rows if y0 + int(0.80 * span) <= r[0] <= y0 + int(0.95 * span)]
+    has_wide_forearm_bot = bool(mid_ws and bot_ws and np.median(bot_ws) > 1.25 * np.median(mid_ws))
+
+    palm_max_frac = 0.52 if has_wide_forearm_bot else 0.78
+    palm_cands = [r for r in solid_rows if r[0] <= y0 + int(palm_max_frac * span)]
     if not palm_cands:
         palm_cands = solid_rows
     y_palm = max(palm_cands, key=lambda r: r[3])[0]
@@ -242,7 +273,14 @@ def find_wrist_crease_row(mask: np.ndarray) -> Tuple[int, int, int]:
     if not wrist_cands:
         wrist_cands = [r for r in solid_rows if r[0] >= y_palm]
 
-    wrist_row = min(wrist_cands, key=lambda r: r[3])
+    widths = np.array([r[3] for r in wrist_cands], dtype=np.float64)
+    if len(widths) >= 7:
+        kernel = np.ones(5, dtype=np.float64) / 5.0
+        padded = np.pad(widths, (2, 2), mode="edge")
+        smoothed = np.convolve(padded, kernel, mode="valid")
+        wrist_row = wrist_cands[int(np.argmin(smoothed))]
+    else:
+        wrist_row = min(wrist_cands, key=lambda r: r[3])
     return wrist_row[0], wrist_row[1], wrist_row[2]
 
 
